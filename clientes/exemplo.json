@@ -1,0 +1,220 @@
+{
+  "slug": "exemplo",
+  "demo": true,
+  "vitrine": true,
+  "tema": "caseiro",
+  "nome": "Sabor da Terra",
+  "tipo": {
+    "pt": "Restaurante brasileiro",
+    "es": "Restaurante brasileño",
+    "ja": "ブラジル料理レストラン",
+    "en": "Brazilian restaurant"
+  },
+  "slogan": {
+    "pt": "Comida caseira brasileira, feita com carinho no Japão.",
+    "es": "Comida casera brasileña, hecha con cariño en Japón.",
+    "ja": "日本で味わう、心のこもったブラジルの家庭料理。",
+    "en": "Homemade Brazilian food, made with love in Japan."
+  },
+  "idiomas": [
+    "pt",
+    "ja",
+    "es",
+    "en"
+  ],
+  "idioma_padrao": "pt",
+  "cores": {
+    "primaria": "#1f6f4a",
+    "fundo": "#fffaf3",
+    "destaque": "#f2b705"
+  },
+  "capa": "",
+  "logo": "",
+  "endereco": "Hamamatsu, Shizuoka",
+  "mapa_busca": "Hamamatsu Station, Shizuoka",
+  "horarios": {
+    "pt": "Ter–Dom 11:00–21:00\nSegunda: fechado",
+    "es": "Mar–Dom 11:00–21:00\nLunes: cerrado",
+    "ja": "火〜日 11:00–21:00\n月曜定休",
+    "en": "Tue–Sun 11:00–21:00\nClosed Mondays"
+  },
+  "contato": {
+    "whatsapp": "",
+    "line": "",
+    "instagram": "",
+    "telefone": ""
+  },
+  "pedidos": {
+    "ativo": true
+  },
+  "categorias": [
+    {
+      "nome": {
+        "pt": "Pratos do dia",
+        "es": "Platos del día",
+        "ja": "日替わり",
+        "en": "Daily specials"
+      },
+      "emoji": "🍛",
+      "itens": [
+        {
+          "nome": {
+            "pt": "Feijoada completa",
+            "es": "Feijoada completa",
+            "ja": "フェイジョアーダ（セット）",
+            "en": "Feijoada (full plate)"
+          },
+          "descricao": {
+            "pt": "Arroz, couve, farofa, laranja e torresmo.",
+            "es": "Arroz, col, farofa, naranja y chicharrón.",
+            "ja": "ライス、ケール、ファロファ、オレンジ、トヘズモ付き。",
+            "en": "Rice, collard greens, farofa, orange and pork crackling."
+          },
+          "preco": 1500,
+          "emoji": "🍲",
+          "tags": [
+            {
+              "pt": "Mais pedido",
+              "es": "Más pedido",
+              "ja": "人気No.1",
+              "en": "Best seller"
+            }
+          ]
+        },
+        {
+          "nome": {
+            "pt": "Prato feito de picanha",
+            "es": "Plato de picaña",
+            "ja": "ピッカーニャ定食",
+            "en": "Picanha plate"
+          },
+          "descricao": {
+            "pt": "Picanha grelhada, arroz, feijão, salada e fritas.",
+            "es": "Picaña a la parrilla, arroz, frijoles, ensalada y papas.",
+            "ja": "グリルしたピッカーニャ、ライス、豆、サラダ、ポテト。",
+            "en": "Grilled picanha, rice, beans, salad and fries."
+          },
+          "preco": 1800,
+          "emoji": "🥩"
+        },
+        {
+          "nome": {
+            "pt": "Strogonoff de frango",
+            "es": "Strogonoff de pollo",
+            "ja": "チキンストロガノフ",
+            "en": "Chicken stroganoff"
+          },
+          "descricao": {
+            "pt": "Com arroz e batata palha.",
+            "es": "Con arroz y papas paja.",
+            "ja": "ライスとポテトスティック付き。",
+            "en": "With rice and shoestring potatoes."
+          },
+          "preco": 1300,
+          "emoji": "🍗"
+        }
+      ]
+    },
+    {
+      "nome": {
+        "pt": "Salgados",
+        "es": "Bocadillos",
+        "ja": "軽食",
+        "en": "Snacks"
+      },
+      "emoji": "🥟",
+      "itens": [
+        {
+          "nome": {
+            "pt": "Coxinha",
+            "es": "Coxinha",
+            "ja": "コシーニャ",
+            "en": "Coxinha"
+          },
+          "descricao": {
+            "pt": "Frango com catupiry.",
+            "es": "Pollo con queso crema.",
+            "ja": "チキン＆クリームチーズ。",
+            "en": "Chicken and cream cheese."
+          },
+          "preco": 300,
+          "emoji": "🍗"
+        },
+        {
+          "nome": {
+            "pt": "Pão de queijo (6 un.)",
+            "es": "Pan de queso (6 u.)",
+            "ja": "ポンデケージョ（6個）",
+            "en": "Cheese bread (6 pcs)"
+          },
+          "preco": 500,
+          "emoji": "🧀"
+        },
+        {
+          "nome": {
+            "pt": "Pastel de carne",
+            "es": "Pastel de carne",
+            "ja": "パステル（牛肉）",
+            "en": "Beef pastel"
+          },
+          "preco": 450,
+          "emoji": "🥟"
+        }
+      ]
+    },
+    {
+      "nome": {
+        "pt": "Bebidas e sobremesas",
+        "es": "Bebidas y postres",
+        "ja": "ドリンク・デザート",
+        "en": "Drinks & desserts"
+      },
+      "emoji": "🥤",
+      "itens": [
+        {
+          "nome": {
+            "pt": "Guaraná Antarctica",
+            "es": "Guaraná Antarctica",
+            "ja": "ガラナ",
+            "en": "Guaraná soda"
+          },
+          "preco": 250,
+          "emoji": "🥤"
+        },
+        {
+          "nome": {
+            "pt": "Suco natural",
+            "es": "Jugo natural",
+            "ja": "フレッシュジュース",
+            "en": "Fresh juice"
+          },
+          "descricao": {
+            "pt": "Maracujá, manga ou acerola.",
+            "es": "Maracuyá, mango o acerola.",
+            "ja": "パッションフルーツ、マンゴー、アセロラ。",
+            "en": "Passion fruit, mango or acerola."
+          },
+          "preco": 400,
+          "emoji": "🧃"
+        },
+        {
+          "nome": {
+            "pt": "Brigadeiro (3 un.)",
+            "es": "Brigadeiro (3 u.)",
+            "ja": "ブリガデイロ（3個）",
+            "en": "Brigadeiro (3 pcs)"
+          },
+          "preco": 350,
+          "emoji": "🍫"
+        }
+      ]
+    }
+  ],
+  "sobre": {
+    "pt": "Somos uma família brasileira que trouxe para o Japão os sabores de casa. Tudo é preparado no dia, com receitas de família.",
+    "es": "Somos una familia brasileña que trajo a Japón los sabores de casa. Todo se prepara en el día, con recetas familiares.",
+    "ja": "ブラジル出身の家族が、故郷の味を日本にお届けしています。すべて家族のレシピで、毎日手作りしています。",
+    "en": "We are a Brazilian family that brought the flavors of home to Japan. Everything is made fresh daily from family recipes."
+  },
+  "creditos_url": "https://nuvio1.com"
+}

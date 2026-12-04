@@ -1,0 +1,252 @@
+{
+  "slug": "tropical-acai",
+  "demo": true,
+  "vitrine": true,
+  "tema": "vibrante",
+  "nome": "Tropical Açaí & Burger",
+  "tipo": {
+    "pt": "Açaí e hambúrguer",
+    "es": "Açaí y hamburguesas",
+    "ja": "アサイー＆ハンバーガー",
+    "en": "Açaí & burgers"
+  },
+  "slogan": {
+    "pt": "Monte seu açaí do seu jeito e peça pelo celular!",
+    "es": "¡Arma tu açaí a tu gusto y pide desde el celular!",
+    "ja": "好きなトッピングでアサイーを。スマホで簡単注文！",
+    "en": "Build your açaí your way and order from your phone!"
+  },
+  "idiomas": [
+    "pt",
+    "ja",
+    "es",
+    "en"
+  ],
+  "idioma_padrao": "pt",
+  "cores": {
+    "primaria": "#7c4dff",
+    "fundo": "#fff7ec",
+    "destaque": "#ffd400"
+  },
+  "capa": "",
+  "logo": "",
+  "endereco": "Hamamatsu, Shizuoka",
+  "mapa_busca": "Hamamatsu, Shizuoka",
+  "horarios": {
+    "pt": "Todos os dias 11:00–22:00",
+    "es": "Todos los días 11:00–22:00",
+    "ja": "毎日 11:00–22:00",
+    "en": "Every day 11:00–22:00"
+  },
+  "contato": {
+    "whatsapp": "",
+    "line": "",
+    "instagram": "",
+    "telefone": ""
+  },
+  "pedidos": {
+    "ativo": true
+  },
+  "categorias": [
+    {
+      "nome": {
+        "pt": "Açaí",
+        "es": "Açaí",
+        "ja": "アサイー",
+        "en": "Açaí"
+      },
+      "emoji": "🍇",
+      "itens": [
+        {
+          "nome": {
+            "pt": "Açaí 300 ml",
+            "es": "Açaí 300 ml",
+            "ja": "アサイー 300ml",
+            "en": "Açaí 300 ml"
+          },
+          "descricao": {
+            "pt": "Com granola, banana e leite condensado.",
+            "es": "Con granola, plátano y leche condensada.",
+            "ja": "グラノーラ、バナナ、練乳入り。",
+            "en": "With granola, banana and condensed milk."
+          },
+          "preco": 780,
+          "emoji": "🍇"
+        },
+        {
+          "nome": {
+            "pt": "Açaí 500 ml",
+            "es": "Açaí 500 ml",
+            "ja": "アサイー 500ml",
+            "en": "Açaí 500 ml"
+          },
+          "descricao": {
+            "pt": "Escolha 3 acompanhamentos.",
+            "es": "Elige 3 acompañamientos.",
+            "ja": "トッピング3種選べます。",
+            "en": "Pick 3 toppings."
+          },
+          "preco": 1180,
+          "emoji": "🍓",
+          "tags": [
+            {
+              "pt": "Mais pedido",
+              "es": "Más pedido",
+              "ja": "人気No.1",
+              "en": "Best seller"
+            }
+          ]
+        },
+        {
+          "nome": {
+            "pt": "Açaí 700 ml",
+            "es": "Açaí 700 ml",
+            "ja": "アサイー 700ml",
+            "en": "Açaí 700 ml"
+          },
+          "descricao": {
+            "pt": "Escolha 5 acompanhamentos.",
+            "es": "Elige 5 acompañamientos.",
+            "ja": "トッピング5種選べます。",
+            "en": "Pick 5 toppings."
+          },
+          "preco": 1480,
+          "emoji": "🥥"
+        }
+      ]
+    },
+    {
+      "nome": {
+        "pt": "Hambúrgueres",
+        "es": "Hamburguesas",
+        "ja": "ハンバーガー",
+        "en": "Burgers"
+      },
+      "emoji": "🍔",
+      "itens": [
+        {
+          "nome": {
+            "pt": "X-Tudo",
+            "es": "X-Tudo",
+            "ja": "エックス・トゥード",
+            "en": "X-Tudo"
+          },
+          "descricao": {
+            "pt": "Carne, ovo, bacon, presunto, queijo, alface e tomate.",
+            "es": "Carne, huevo, tocino, jamón, queso, lechuga y tomate.",
+            "ja": "パティ、卵、ベーコン、ハム、チーズ、レタス、トマト。",
+            "en": "Beef, egg, bacon, ham, cheese, lettuce and tomato."
+          },
+          "preco": 1280,
+          "emoji": "🍔",
+          "tags": [
+            {
+              "pt": "Gigante",
+              "es": "Gigante",
+              "ja": "ボリューム満点",
+              "en": "Huge"
+            }
+          ]
+        },
+        {
+          "nome": {
+            "pt": "X-Salada",
+            "es": "X-Salada",
+            "ja": "エックス・サラダ",
+            "en": "X-Salada"
+          },
+          "descricao": {
+            "pt": "Carne, queijo, alface e tomate.",
+            "es": "Carne, queso, lechuga y tomate.",
+            "ja": "パティ、チーズ、レタス、トマト。",
+            "en": "Beef, cheese, lettuce and tomato."
+          },
+          "preco": 980,
+          "emoji": "🥬"
+        },
+        {
+          "nome": {
+            "pt": "Batata frita",
+            "es": "Papas fritas",
+            "ja": "フライドポテト",
+            "en": "French fries"
+          },
+          "descricao": {
+            "pt": "Porção média.",
+            "es": "Porción mediana.",
+            "ja": "Mサイズ。",
+            "en": "Medium portion."
+          },
+          "preco": 480,
+          "emoji": "🍟"
+        }
+      ]
+    },
+    {
+      "nome": {
+        "pt": "Bebidas",
+        "es": "Bebidas",
+        "ja": "ドリンク",
+        "en": "Drinks"
+      },
+      "emoji": "🥤",
+      "itens": [
+        {
+          "nome": {
+            "pt": "Suco de maracujá",
+            "es": "Jugo de maracuyá",
+            "ja": "パッションフルーツジュース",
+            "en": "Passion fruit juice"
+          },
+          "descricao": {
+            "pt": "Natural, 400 ml.",
+            "es": "Natural, 400 ml.",
+            "ja": "フレッシュ 400ml。",
+            "en": "Fresh, 400 ml."
+          },
+          "preco": 480,
+          "emoji": "🥭"
+        },
+        {
+          "nome": {
+            "pt": "Milkshake de morango",
+            "es": "Batido de fresa",
+            "ja": "いちごミルクシェイク",
+            "en": "Strawberry milkshake"
+          },
+          "descricao": {
+            "pt": "400 ml.",
+            "es": "400 ml.",
+            "ja": "400ml。",
+            "en": "400 ml."
+          },
+          "preco": 580,
+          "emoji": "🍓"
+        },
+        {
+          "nome": {
+            "pt": "Guaraná",
+            "es": "Guaraná",
+            "ja": "ガラナ",
+            "en": "Guaraná"
+          },
+          "descricao": {
+            "pt": "Lata 350 ml.",
+            "es": "Lata 350 ml.",
+            "ja": "缶 350ml。",
+            "en": "350 ml can."
+          },
+          "preco": 250,
+          "emoji": "🥤"
+        }
+      ]
+    }
+  ],
+  "sobre": {
+    "pt": "Açaí cremoso e hambúrguer artesanal com o sabor do Brasil. Peça pelo celular e retire no balcão.",
+    "es": "Açaí cremoso y hamburguesa artesanal con el sabor de Brasil. Pide desde el celular y recoge en el mostrador.",
+    "ja": "クリーミーなアサイーと手作りバーガー。スマホで注文してカウンターで受け取り。",
+    "en": "Creamy açaí and handmade burgers with a Brazilian taste. Order on your phone, pick up at the counter."
+  },
+  "creditos_url": "https://nuvio1.com"
+}

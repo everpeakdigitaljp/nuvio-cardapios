@@ -1,0 +1,244 @@
+{
+  "slug": "brasa-nobre",
+  "demo": true,
+  "vitrine": true,
+  "tema": "noite",
+  "nome": "Brasa Nobre",
+  "tipo": {
+    "pt": "Churrascaria rodízio",
+    "es": "Churrasquería rodizio",
+    "ja": "シュラスコ食べ放題",
+    "en": "Brazilian steakhouse"
+  },
+  "slogan": {
+    "pt": "O churrasco gaúcho servido na sua mesa, do jeito certo.",
+    "es": "El churrasco gaúcho servido en tu mesa, como debe ser.",
+    "ja": "本場ガウチョのシュラスコを、テーブルで。",
+    "en": "Southern Brazilian barbecue, served right at your table."
+  },
+  "idiomas": [
+    "pt",
+    "ja",
+    "es",
+    "en"
+  ],
+  "idioma_padrao": "pt",
+  "cores": {
+    "primaria": "#c9a24b",
+    "fundo": "#0f0d0b",
+    "destaque": "#c9a24b"
+  },
+  "capa": "",
+  "logo": "",
+  "endereco": "Toyota, Aichi",
+  "mapa_busca": "Toyota-shi Station, Aichi",
+  "horarios": {
+    "pt": "Qua–Seg 17:30–23:00\nSáb e Dom também 11:30–14:30\nTerça: fechado",
+    "es": "Mié–Lun 17:30–23:00\nSáb y Dom también 11:30–14:30\nMartes: cerrado",
+    "ja": "水〜月 17:30–23:00\n土日は 11:30–14:30 も営業\n火曜定休",
+    "en": "Wed–Mon 17:30–23:00\nSat & Sun also 11:30–14:30\nClosed Tuesdays"
+  },
+  "contato": {
+    "whatsapp": "",
+    "line": "",
+    "instagram": "",
+    "telefone": ""
+  },
+  "pedidos": {
+    "ativo": true
+  },
+  "categorias": [
+    {
+      "nome": {
+        "pt": "Rodízio",
+        "es": "Rodizio",
+        "ja": "食べ放題",
+        "en": "All-you-can-eat"
+      },
+      "emoji": "🔥",
+      "itens": [
+        {
+          "nome": {
+            "pt": "Rodízio completo",
+            "es": "Rodizio completo",
+            "ja": "シュラスコ食べ放題（フル）",
+            "en": "Full rodízio"
+          },
+          "descricao": {
+            "pt": "15 cortes na espada, buffet de saladas e acompanhamentos. Tempo: 100 minutos.",
+            "es": "15 cortes al espadín, buffet de ensaladas y acompañamientos. 100 minutos.",
+            "ja": "串焼き肉15種、サラダバー・サイド付き。100分制。",
+            "en": "15 skewered cuts, salad bar and sides. 100 minutes."
+          },
+          "preco": 4980,
+          "emoji": "🥩",
+          "tags": [
+            {
+              "pt": "Mais pedido",
+              "es": "Más pedido",
+              "ja": "人気No.1",
+              "en": "Best seller"
+            }
+          ]
+        },
+        {
+          "nome": {
+            "pt": "Rodízio almoço",
+            "es": "Rodizio almuerzo",
+            "ja": "ランチ食べ放題",
+            "en": "Lunch rodízio"
+          },
+          "descricao": {
+            "pt": "8 cortes, buffet de saladas. Sábados e domingos.",
+            "es": "8 cortes, buffet de ensaladas. Sábados y domingos.",
+            "ja": "肉8種、サラダバー付き。土日限定。",
+            "en": "8 cuts and salad bar. Weekends only."
+          },
+          "preco": 2980,
+          "emoji": "🍖"
+        },
+        {
+          "nome": {
+            "pt": "Rodízio infantil (6–12 anos)",
+            "es": "Rodizio infantil (6–12 años)",
+            "ja": "お子様（6〜12歳）",
+            "en": "Kids rodízio (6–12)"
+          },
+          "descricao": {
+            "pt": "Mesmo rodízio, preço especial.",
+            "es": "Mismo rodizio, precio especial.",
+            "ja": "同じ内容をお子様料金で。",
+            "en": "Same rodízio, kids price."
+          },
+          "preco": 2480,
+          "emoji": "🧒"
+        }
+      ]
+    },
+    {
+      "nome": {
+        "pt": "Cortes à la carte",
+        "es": "Cortes a la carta",
+        "ja": "単品メニュー",
+        "en": "À la carte cuts"
+      },
+      "emoji": "🥩",
+      "itens": [
+        {
+          "nome": {
+            "pt": "Picanha na brasa (300 g)",
+            "es": "Picaña a la brasa (300 g)",
+            "ja": "ピッカーニャ（300g）",
+            "en": "Grilled picanha (300 g)"
+          },
+          "descricao": {
+            "pt": "Com arroz, farofa e vinagrete.",
+            "es": "Con arroz, farofa y vinagreta.",
+            "ja": "ライス、ファロファ、ビナグレッチ付き。",
+            "en": "With rice, farofa and vinaigrette."
+          },
+          "preco": 3200,
+          "emoji": "🥩"
+        },
+        {
+          "nome": {
+            "pt": "Costela no fogo de chão (400 g)",
+            "es": "Costilla al fuego (400 g)",
+            "ja": "牛リブの炭火焼き（400g）",
+            "en": "Fire-roasted beef ribs (400 g)"
+          },
+          "descricao": {
+            "pt": "12 horas de fogo lento.",
+            "es": "12 horas a fuego lento.",
+            "ja": "12時間かけてじっくり焼き上げ。",
+            "en": "Slow-cooked for 12 hours."
+          },
+          "preco": 3600,
+          "emoji": "🍖"
+        },
+        {
+          "nome": {
+            "pt": "Linguiça toscana",
+            "es": "Chorizo toscano",
+            "ja": "トスカーナ風ソーセージ",
+            "en": "Tuscan sausage"
+          },
+          "descricao": {
+            "pt": "Porção para compartilhar.",
+            "es": "Porción para compartir.",
+            "ja": "シェア用。",
+            "en": "Sharing plate."
+          },
+          "preco": 980,
+          "emoji": "🌭"
+        }
+      ]
+    },
+    {
+      "nome": {
+        "pt": "Bebidas",
+        "es": "Bebidas",
+        "ja": "ドリンク",
+        "en": "Drinks"
+      },
+      "emoji": "🍷",
+      "itens": [
+        {
+          "nome": {
+            "pt": "Caipirinha de limão",
+            "es": "Caipiriña de limón",
+            "ja": "カイピリーニャ（ライム）",
+            "en": "Lime caipirinha"
+          },
+          "descricao": {
+            "pt": "Cachaça, limão e açúcar.",
+            "es": "Cachaça, limón y azúcar.",
+            "ja": "カシャーサ、ライム、砂糖。",
+            "en": "Cachaça, lime and sugar."
+          },
+          "preco": 780,
+          "emoji": "🍸"
+        },
+        {
+          "nome": {
+            "pt": "Vinho tinto (taça)",
+            "es": "Vino tinto (copa)",
+            "ja": "赤ワイン（グラス）",
+            "en": "Red wine (glass)"
+          },
+          "descricao": {
+            "pt": "Seleção da casa.",
+            "es": "Selección de la casa.",
+            "ja": "ハウスワイン。",
+            "en": "House selection."
+          },
+          "preco": 680,
+          "emoji": "🍷"
+        },
+        {
+          "nome": {
+            "pt": "Guaraná Antarctica",
+            "es": "Guaraná Antarctica",
+            "ja": "ガラナ・アンタルチカ",
+            "en": "Guaraná Antarctica"
+          },
+          "descricao": {
+            "pt": "Lata 350 ml.",
+            "es": "Lata 350 ml.",
+            "ja": "缶 350ml。",
+            "en": "350 ml can."
+          },
+          "preco": 300,
+          "emoji": "🥤"
+        }
+      ]
+    }
+  ],
+  "sobre": {
+    "pt": "Churrasco feito como no Sul do Brasil: carne de qualidade, sal grosso e fogo de verdade. Ambiente para família, amigos e comemorações.",
+    "es": "Churrasco como en el sur de Brasil: carne de calidad, sal gruesa y fuego de verdad. Ambiente para familias, amigos y celebraciones.",
+    "ja": "ブラジル南部伝統のシュラスコ。上質な肉を岩塩と本物の炭火で。ご家族、ご友人、お祝いの席に。",
+    "en": "Barbecue the southern Brazilian way: quality meat, coarse salt and real fire. Perfect for families, friends and celebrations."
+  },
+  "creditos_url": "https://nuvio1.com"
+}
