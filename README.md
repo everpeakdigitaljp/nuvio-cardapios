@@ -40,3 +40,23 @@ Ao tocar em "Enviar pelo WhatsApp", aparece um cupom com o pedido somado e um n�
 ## Fotos
 
 As fotos das demos são do Pexels (licença gratuita, uso comercial permitido). Quando o restaurante virar cliente, troque pelas fotos reais dos pratos dele.
+
+## Sites (landing pages)
+
+Cada site é **um arquivo** na pasta `sites/`. O link é `https://nuvio-cardapios.vercel.app/site/<nome-do-arquivo>`.
+
+| Arquivo | Estilo | Link |
+|---|---|---|
+| `sites/brasa-nobre.json` | Editorial (escuro, sofisticado) | `/site/brasa-nobre` |
+| `sites/tropical-acai.json` | Pop (colorido, com movimento) | `/site/tropical-acai` |
+| `sites/sabor-da-terra.json` | Leve (creme, calmo) | `/site/sabor-da-terra` |
+
+- Trocar o estilo pelo link: `?estilo=editorial`, `?estilo=pop` ou `?estilo=leve`.
+- `cardapio`: link para o cardápio do mesmo cliente (ex.: `/brasa-nobre`).
+- Nos títulos, `*palavra*` vira destaque em itálico/cor.
+- `depoimentos.exemplo: true` mostra o aviso de que são depoimentos de exemplo. **Antes de entregar ao cliente, troque pelos depoimentos reais e mude para `false`.**
+- O formulário de reserva mostra um cupom e envia pelo WhatsApp. `reserva.msg` muda a frase de abertura da mensagem.
+
+## Vitrine
+
+`https://nuvio-cardapios.vercel.app/demos` lista todos os cardápios e sites, com botões para abrir, copiar o link e enviar pelo WhatsApp. Ela se atualiza sozinha quando um arquivo novo entra em `clientes/` ou `sites/`.

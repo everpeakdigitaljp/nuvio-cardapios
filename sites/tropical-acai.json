@@ -1,0 +1,305 @@
+{
+  "demo": true,
+  "vitrine": true,
+  "idiomas": [
+    "pt",
+    "ja",
+    "es",
+    "en"
+  ],
+  "idioma_padrao": "pt",
+  "contato": {
+    "whatsapp": "",
+    "line": "",
+    "instagram": "",
+    "telefone": ""
+  },
+  "creditos_url": "#",
+  "creditos_fotos": "Fotos de demonstração: Pexels (pexels.com), licença gratuita. Trocar pelas fotos reais do cliente.",
+  "slug": "tropical-acai",
+  "estilo": "pop",
+  "nome": "Tropical Açaí & Burger",
+  "tipo": {
+    "pt": "Açaí & burger",
+    "ja": "アサイー＆バーガー",
+    "es": "Açaí y burger",
+    "en": "Açaí & burgers"
+  },
+  "titulo": {
+    "pt": "Açaí do seu jeito!",
+    "ja": "好きなように、アサイー！",
+    "es": "¡Açaí a tu manera!",
+    "en": "Açaí your way!"
+  },
+  "slogan": {
+    "pt": "Monte seu açaí com mais de 20 complementos, peça pelo celular e retire no balcão. Tem hambúrguer artesanal também!",
+    "ja": "20種類以上のトッピングで自分だけのアサイーを。スマホで注文、店頭で受け取り。手作りバーガーも！",
+    "es": "Arma tu açaí con más de 20 complementos, pide desde el celular y retira en el mostrador. ¡También hay hamburguesas!",
+    "en": "Build your açaí with 20+ toppings, order on your phone and pick up at the counter. Handmade burgers too!"
+  },
+  "cores": {
+    "primaria": "#7c4dff",
+    "destaque": "#ffd400"
+  },
+  "selo": {
+    "pt": "Monte o seu!",
+    "ja": "カスタム自由！",
+    "es": "¡Ármalo!",
+    "en": "Build yours!"
+  },
+  "emojis": [
+    "🍓",
+    "🍌",
+    "🥝",
+    "🍇",
+    "🥥",
+    "🍍"
+  ],
+  "capa": "https://images.pexels.com/photos/12273052/pexels-photo-12273052.jpeg?auto=compress&cs=tinysrgb&w=1000",
+  "cardapio": "/tropical-acai",
+  "endereco": "Hamamatsu, Shizuoka",
+  "mapa_busca": "Hamamatsu, Shizuoka",
+  "horarios": {
+    "pt": "Todos os dias 11:00–22:00",
+    "ja": "毎日 11:00–22:00",
+    "es": "Todos los días 11:00–22:00",
+    "en": "Every day 11am–10pm"
+  },
+  "destaques": [
+    {
+      "numero": "20+",
+      "texto": {
+        "pt": "complementos",
+        "ja": "種類のトッピング",
+        "es": "complementos",
+        "en": "toppings"
+      }
+    },
+    {
+      "numero": "5 min",
+      "texto": {
+        "pt": "e está pronto",
+        "ja": "でできあがり",
+        "es": "y está listo",
+        "en": "and it's ready"
+      }
+    },
+    {
+      "numero": "4",
+      "texto": {
+        "pt": "idiomas no cardápio",
+        "ja": "言語のメニュー",
+        "es": "idiomas en el menú",
+        "en": "menu languages"
+      }
+    }
+  ],
+  "sobre": {
+    "titulo": {
+      "pt": "Um pedacinho do *Brasil* gelado",
+      "ja": "冷たい*ブラジル*をひとくち",
+      "es": "Un pedacito de *Brasil* helado",
+      "en": "A frozen little piece of *Brazil*"
+    },
+    "texto": {
+      "pt": "Açaí cremoso batido na hora, frutas frescas e hambúrguer artesanal com o sabor de casa. Tudo feito para você montar do seu jeito e pedir em segundos pelo celular.",
+      "ja": "注文ごとに作るクリーミーなアサイー、新鮮なフルーツ、手作りバーガー。スマホで数秒で注文できます。",
+      "es": "Açaí cremoso batido al momento, frutas frescas y hamburguesa artesanal con sabor de casa. Todo para armarlo a tu manera y pedir en segundos.",
+      "en": "Creamy açaí blended to order, fresh fruit and handmade burgers that taste like home. Build it your way and order in seconds."
+    },
+    "foto": "https://images.pexels.com/photos/32695688/pexels-photo-32695688.jpeg?auto=compress&cs=tinysrgb&w=900"
+  },
+  "servicos": {
+    "titulo": {
+      "pt": "Os *queridinhos* da casa",
+      "ja": "*人気*メニュー",
+      "es": "Los *favoritos* de la casa",
+      "en": "House *favorites*"
+    },
+    "itens": [
+      {
+        "nome": {
+          "pt": "Monte seu açaí",
+          "ja": "カスタム・アサイー",
+          "es": "Arma tu açaí",
+          "en": "Build your açaí"
+        },
+        "texto": {
+          "pt": "300, 500 ou 700 ml. Escolha frutas, complementos, cobertura e adicionais.",
+          "ja": "300・500・700ml。フルーツ、トッピング、ソースを選べます。",
+          "es": "300, 500 o 700 ml. Elige frutas, complementos y cobertura.",
+          "en": "300, 500 or 700 ml. Pick fruits, toppings and sauce."
+        },
+        "preco": {
+          "pt": "a partir de ¥780",
+          "ja": "¥780〜",
+          "es": "desde ¥780",
+          "en": "from ¥780"
+        },
+        "foto": "https://images.pexels.com/photos/1334129/pexels-photo-1334129.jpeg?auto=compress&cs=tinysrgb&w=700"
+      },
+      {
+        "nome": {
+          "pt": "X-Tudo gigante",
+          "ja": "ジャンボ・バーガー",
+          "es": "X-Tudo gigante",
+          "en": "The giant X-Tudo"
+        },
+        "texto": {
+          "pt": "Carne, ovo, bacon, presunto, queijo, alface e tomate.",
+          "ja": "パティ、卵、ベーコン、ハム、チーズ、レタス、トマト。",
+          "es": "Carne, huevo, tocino, jamón, queso, lechuga y tomate.",
+          "en": "Beef, egg, bacon, ham, cheese, lettuce and tomato."
+        },
+        "preco": "¥1,280",
+        "foto": "https://images.pexels.com/photos/27905923/pexels-photo-27905923.jpeg?auto=compress&cs=tinysrgb&w=700"
+      },
+      {
+        "nome": {
+          "pt": "Milkshakes e sucos",
+          "ja": "ミルクシェイク＆ジュース",
+          "es": "Batidos y jugos",
+          "en": "Shakes & juices"
+        },
+        "texto": {
+          "pt": "Milkshake de morango, suco de maracujá natural e muito mais.",
+          "ja": "いちごミルクシェイク、パッションフルーツジュースなど。",
+          "es": "Batido de fresa, jugo natural de maracuyá y más.",
+          "en": "Strawberry milkshake, fresh passion fruit juice and more."
+        },
+        "preco": {
+          "pt": "a partir de ¥480",
+          "ja": "¥480〜",
+          "es": "desde ¥480",
+          "en": "from ¥480"
+        },
+        "foto": "https://images.pexels.com/photos/10066812/pexels-photo-10066812.jpeg?auto=compress&cs=tinysrgb&w=700"
+      }
+    ]
+  },
+  "galeria": [
+    "https://images.pexels.com/photos/3035261/pexels-photo-3035261.jpeg?auto=compress&cs=tinysrgb&w=1000",
+    "https://images.pexels.com/photos/11519272/pexels-photo-11519272.jpeg?auto=compress&cs=tinysrgb&w=600",
+    "https://images.pexels.com/photos/6990114/pexels-photo-6990114.jpeg?auto=compress&cs=tinysrgb&w=600",
+    "https://images.pexels.com/photos/4113804/pexels-photo-4113804.jpeg?auto=compress&cs=tinysrgb&w=600",
+    "https://images.pexels.com/photos/29150162/pexels-photo-29150162.jpeg?auto=compress&cs=tinysrgb&w=600",
+    "https://images.pexels.com/photos/16288338/pexels-photo-16288338.jpeg?auto=compress&cs=tinysrgb&w=600"
+  ],
+  "depoimentos": {
+    "exemplo": true,
+    "itens": [
+      {
+        "nome": "Juliana P.",
+        "texto": {
+          "pt": "O melhor açaí que já comi no Japão! Pedir pelo celular é muito prático.",
+          "ja": "日本で食べた中で一番のアサイー！スマホ注文が便利。",
+          "es": "¡El mejor açaí que he comido en Japón! Pedir por el celular es muy práctico.",
+          "en": "Best açaí I've had in Japan! Ordering on my phone is so easy."
+        }
+      },
+      {
+        "nome": "Yuki T.",
+        "texto": {
+          "pt": "Meus filhos adoram montar o próprio açaí. Voltamos toda semana.",
+          "ja": "子どもたちが自分でトッピングを選ぶのが大好き。毎週来ています。",
+          "es": "A mis hijos les encanta armar su propio açaí. Volvemos cada semana.",
+          "en": "My kids love building their own açaí. We come back every week."
+        }
+      },
+      {
+        "nome": "Diego R.",
+        "texto": {
+          "pt": "O X-Tudo é enorme e muito bem feito. Vale cada iene.",
+          "ja": "X-Tudoはボリューム満点。",
+          "es": "El X-Tudo es enorme y muy bien hecho. Vale cada yen.",
+          "en": "The X-Tudo is huge and well made. Worth every yen."
+        }
+      }
+    ]
+  },
+  "reserva": {
+    "ativo": true,
+    "titulo": {
+      "pt": "Encomendas e *festas*",
+      "ja": "パーティー・*大量注文*",
+      "es": "Pedidos y *fiestas*",
+      "en": "Parties & *big orders*"
+    },
+    "texto": {
+      "pt": "Vai fazer uma festa? Encomende açaí e lanches para o seu grupo.",
+      "ja": "パーティーのご予定は？グループ向けのご注文を承ります。",
+      "es": "¿Vas a hacer una fiesta? Pide açaí y snacks para tu grupo.",
+      "en": "Throwing a party? Order açaí and snacks for your group."
+    },
+    "botao": {
+      "pt": "Fazer encomenda",
+      "ja": "注文を相談",
+      "es": "Hacer pedido",
+      "en": "Request an order"
+    },
+    "msg": {
+      "pt": "Olá! Gostaria de fazer uma encomenda:",
+      "ja": "こんにちは！注文の相談をお願いします：",
+      "es": "¡Hola! Quisiera hacer un pedido:",
+      "en": "Hello! I'd like to place an order:"
+    }
+  },
+  "faq": [
+    {
+      "p": {
+        "pt": "Posso pedir pelo celular e retirar?",
+        "ja": "スマホで注文して受け取れますか？",
+        "es": "¿Puedo pedir por celular y retirar?",
+        "en": "Can I order online and pick up?"
+      },
+      "r": {
+        "pt": "Sim! Monte seu pedido no cardápio digital, envie pelo WhatsApp e retire no balcão.",
+        "ja": "はい！デジタルメニューで注文し、WhatsAppで送信、店頭で受け取れます。",
+        "es": "¡Sí! Arma tu pedido en el menú digital, envíalo por WhatsApp y retíralo.",
+        "en": "Yes! Build your order on the digital menu, send it on WhatsApp and pick it up."
+      }
+    },
+    {
+      "p": {
+        "pt": "Tem opção sem açúcar?",
+        "ja": "砂糖なしはありますか？",
+        "es": "¿Hay opción sin azúcar?",
+        "en": "Is there a sugar-free option?"
+      },
+      "r": {
+        "pt": "Sim, temos açaí puro, sem xarope, por encomenda no balcão.",
+        "ja": "はい、シロップなしのピュアアサイーがあります。",
+        "es": "Sí, tenemos açaí puro, sin jarabe.",
+        "en": "Yes, we have pure açaí without syrup."
+      }
+    },
+    {
+      "p": {
+        "pt": "Fazem entrega?",
+        "ja": "配達はありますか？",
+        "es": "¿Hacen entregas?",
+        "en": "Do you deliver?"
+      },
+      "r": {
+        "pt": "Para encomendas de festa, sim. Fale com a gente pelo WhatsApp.",
+        "ja": "パーティー注文は配達可能です。WhatsAppでご相談ください。",
+        "es": "Para pedidos de fiesta, sí. Escríbenos por WhatsApp.",
+        "en": "For party orders, yes. Message us on WhatsApp."
+      }
+    }
+  ],
+  "chamada": {
+    "titulo": {
+      "pt": "Bateu a vontade de *açaí*?",
+      "ja": "*アサイー*が食べたくなった？",
+      "es": "¿Antojo de *açaí*?",
+      "en": "Craving *açaí*?"
+    },
+    "texto": {
+      "pt": "Abra o cardápio, monte o seu e peça em segundos.",
+      "ja": "メニューを開いて、数秒で注文。",
+      "es": "Abre el menú, arma el tuyo y pide en segundos.",
+      "en": "Open the menu, build yours and order in seconds."
+    }
+  }
+}

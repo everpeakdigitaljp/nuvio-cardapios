@@ -1,0 +1,291 @@
+{
+  "demo": true,
+  "vitrine": true,
+  "idiomas": [
+    "pt",
+    "ja",
+    "es",
+    "en"
+  ],
+  "idioma_padrao": "pt",
+  "contato": {
+    "whatsapp": "",
+    "line": "",
+    "instagram": "",
+    "telefone": ""
+  },
+  "creditos_url": "#",
+  "creditos_fotos": "Fotos de demonstração: Pexels (pexels.com), licença gratuita. Trocar pelas fotos reais do cliente.",
+  "slug": "sabor-da-terra",
+  "estilo": "leve",
+  "nome": "Sabor da Terra",
+  "tipo": {
+    "pt": "Comida caseira brasileira",
+    "ja": "ブラジル家庭料理",
+    "es": "Comida casera brasileña",
+    "en": "Brazilian home cooking"
+  },
+  "titulo": {
+    "pt": "Comida de mãe, longe de casa.",
+    "ja": "遠く離れても、母の味。",
+    "es": "Comida de mamá, lejos de casa.",
+    "en": "Mom's cooking, far from home."
+  },
+  "slogan": {
+    "pt": "Feijoada, prato feito e salgados preparados todo dia com receitas de família, em Hamamatsu.",
+    "ja": "フェイジョアーダ、定食、軽食を毎日手作り。浜松の家族経営のお店です。",
+    "es": "Feijoada, platos del día y bocadillos hechos cada día con recetas de familia, en Hamamatsu.",
+    "en": "Feijoada, daily plates and snacks made fresh every day from family recipes, in Hamamatsu."
+  },
+  "cores": {
+    "primaria": "#1f6f4a",
+    "destaque": "#f2b705"
+  },
+  "capa": "https://images.pexels.com/photos/34195320/pexels-photo-34195320.jpeg?auto=compress&cs=tinysrgb&w=1000",
+  "cardapio": "/",
+  "endereco": "Hamamatsu, Shizuoka",
+  "mapa_busca": "Hamamatsu, Shizuoka",
+  "horarios": {
+    "pt": "Ter–Dom 11:00–21:00\nSegunda: fechado",
+    "ja": "火〜日 11:00–21:00\n月曜定休",
+    "es": "Mar–Dom 11:00–21:00\nLunes: cerrado",
+    "en": "Tue–Sun 11am–9pm\nClosed Mondays"
+  },
+  "destaques": [
+    {
+      "numero": "Desde 2012",
+      "texto": {
+        "pt": "cozinhando com carinho",
+        "ja": "心を込めて",
+        "es": "cocinando con cariño",
+        "en": "cooking with love"
+      }
+    },
+    {
+      "numero": "Todo dia",
+      "texto": {
+        "pt": "comida feita na hora",
+        "ja": "毎日手作り",
+        "es": "comida hecha al momento",
+        "en": "made fresh daily"
+      }
+    },
+    {
+      "numero": "¥1,500",
+      "texto": {
+        "pt": "feijoada completa",
+        "ja": "フェイジョアーダ",
+        "es": "feijoada completa",
+        "en": "full feijoada"
+      }
+    }
+  ],
+  "sobre": {
+    "titulo": {
+      "pt": "Uma família, uma *cozinha* e muita saudade",
+      "ja": "家族と*台所*と、ふるさとの味",
+      "es": "Una familia, una *cocina* y mucha nostalgia",
+      "en": "One family, one *kitchen*, lots of saudade"
+    },
+    "texto": {
+      "pt": "Somos uma família brasileira que trouxe para o Japão os sabores de casa. O feijão é cozido devagar, o tempero é feito por nós e o pão de queijo sai quentinho toda manhã.\n\nAqui você come como se estivesse na casa da sua mãe.",
+      "ja": "日本にふるさとの味を届けたいブラジル人家族のお店です。豆はじっくり煮込み、調味料も手作り。ポン・デ・ケージョは毎朝焼きたて。",
+      "es": "Somos una familia brasileña que trajo a Japón los sabores de casa. Los frijoles se cocinan despacio y el pão de queijo sale caliente cada mañana.\n\nAquí comes como en casa de tu mamá.",
+      "en": "We're a Brazilian family who brought the flavors of home to Japan. Beans slow-cooked, seasoning made by us, and cheese bread fresh out of the oven every morning.\n\nHere you eat like you're at mom's."
+    },
+    "foto": "https://images.pexels.com/photos/11254187/pexels-photo-11254187.jpeg?auto=compress&cs=tinysrgb&w=900"
+  },
+  "servicos": {
+    "titulo": {
+      "pt": "O que tem *hoje*",
+      "ja": "*本日*のおすすめ",
+      "es": "Lo que hay *hoy*",
+      "en": "What's on *today*"
+    },
+    "itens": [
+      {
+        "nome": {
+          "pt": "Feijoada completa",
+          "ja": "フェイジョアーダ",
+          "es": "Feijoada completa",
+          "en": "Full feijoada"
+        },
+        "texto": {
+          "pt": "Com arroz, couve, farofa, laranja e torresmo. Aos sábados, em dobro.",
+          "ja": "ライス、ケール、ファロファ、オレンジ付き。",
+          "es": "Con arroz, col, farofa, naranja y chicharrón.",
+          "en": "With rice, collard greens, farofa, orange and crackling."
+        },
+        "preco": "¥1,500",
+        "foto": "https://images.pexels.com/photos/34195321/pexels-photo-34195321.jpeg?auto=compress&cs=tinysrgb&w=700"
+      },
+      {
+        "nome": {
+          "pt": "Prato feito",
+          "ja": "日替わり定食",
+          "es": "Plato del día",
+          "en": "Daily plate"
+        },
+        "texto": {
+          "pt": "Arroz, feijão, salada, fritas e a carne do dia.",
+          "ja": "ライス、豆、サラダ、ポテト、本日のお肉。",
+          "es": "Arroz, frijoles, ensalada, papas y la carne del día.",
+          "en": "Rice, beans, salad, fries and the meat of the day."
+        },
+        "preco": {
+          "pt": "a partir de ¥1,300",
+          "ja": "¥1,300〜",
+          "es": "desde ¥1,300",
+          "en": "from ¥1,300"
+        },
+        "foto": "https://images.pexels.com/photos/19781592/pexels-photo-19781592.jpeg?auto=compress&cs=tinysrgb&w=700"
+      },
+      {
+        "nome": {
+          "pt": "Salgados e doces",
+          "ja": "軽食とスイーツ",
+          "es": "Bocadillos y dulces",
+          "en": "Snacks & sweets"
+        },
+        "texto": {
+          "pt": "Coxinha, pastel, pão de queijo e brigadeiro. Fazemos encomendas para festas.",
+          "ja": "コシーニャ、パステル、ポン・デ・ケージョ、ブリガデイロ。パーティー用のご注文も。",
+          "es": "Coxinha, pastel, pão de queijo y brigadeiro. Hacemos pedidos para fiestas.",
+          "en": "Coxinha, pastel, cheese bread and brigadeiro. Party orders welcome."
+        },
+        "preco": {
+          "pt": "a partir de ¥300",
+          "ja": "¥300〜",
+          "es": "desde ¥300",
+          "en": "from ¥300"
+        },
+        "foto": "https://images.pexels.com/photos/4842865/pexels-photo-4842865.jpeg?auto=compress&cs=tinysrgb&w=700"
+      }
+    ]
+  },
+  "galeria": [
+    "https://images.pexels.com/photos/19654219/pexels-photo-19654219.jpeg?auto=compress&cs=tinysrgb&w=1000",
+    "https://images.pexels.com/photos/37778433/pexels-photo-37778433.jpeg?auto=compress&cs=tinysrgb&w=600",
+    "https://images.pexels.com/photos/33158039/pexels-photo-33158039.jpeg?auto=compress&cs=tinysrgb&w=600",
+    "https://images.pexels.com/photos/29935503/pexels-photo-29935503.jpeg?auto=compress&cs=tinysrgb&w=600",
+    "https://images.pexels.com/photos/17612801/pexels-photo-17612801.jpeg?auto=compress&cs=tinysrgb&w=600",
+    "https://images.pexels.com/photos/13012152/pexels-photo-13012152.jpeg?auto=compress&cs=tinysrgb&w=600"
+  ],
+  "depoimentos": {
+    "exemplo": true,
+    "itens": [
+      {
+        "nome": "Fernanda L.",
+        "texto": {
+          "pt": "A feijoada de sábado me lembra a da minha avó. Virou tradição da família.",
+          "ja": "土曜のフェイジョアーダは祖母の味。家族の恒例です。",
+          "es": "La feijoada del sábado me recuerda a la de mi abuela.",
+          "en": "Saturday's feijoada reminds me of my grandma's. It's now a family tradition."
+        }
+      },
+      {
+        "nome": "Hiroshi M.",
+        "texto": {
+          "pt": "Comida simples, farta e muito saborosa. O atendimento é como de família.",
+          "ja": "シンプルでボリューム満点、とても美味しい。家族のような接客。",
+          "es": "Comida sencilla, abundante y muy sabrosa.",
+          "en": "Simple, generous and delicious food. They treat you like family."
+        }
+      },
+      {
+        "nome": "Patrícia A.",
+        "texto": {
+          "pt": "Encomendei salgados para o aniversário do meu filho. Todo mundo amou!",
+          "ja": "息子の誕生日に軽食を注文。みんな大喜びでした！",
+          "es": "Pedí bocadillos para el cumpleaños de mi hijo. ¡A todos les encantó!",
+          "en": "Ordered snacks for my son's birthday. Everyone loved them!"
+        }
+      }
+    ]
+  },
+  "reserva": {
+    "ativo": true,
+    "titulo": {
+      "pt": "Reserve ou *encomende*",
+      "ja": "ご予約・*ご注文*",
+      "es": "Reserva o *encarga*",
+      "en": "Book or *pre-order*"
+    },
+    "texto": {
+      "pt": "Mesa para a família ou salgados para a sua festa. Confirmamos pelo WhatsApp.",
+      "ja": "ご家族でのご予約やパーティー用の軽食も。WhatsAppで確認します。",
+      "es": "Mesa para la familia o bocadillos para tu fiesta.",
+      "en": "A table for the family or snacks for your party. We confirm on WhatsApp."
+    },
+    "botao": {
+      "pt": "Reservar",
+      "ja": "予約する",
+      "es": "Reservar",
+      "en": "Book"
+    }
+  },
+  "faq": [
+    {
+      "p": {
+        "pt": "Vocês fazem salgados para festa?",
+        "ja": "パーティー用の軽食はありますか？",
+        "es": "¿Hacen bocadillos para fiestas?",
+        "en": "Do you make party snacks?"
+      },
+      "r": {
+        "pt": "Sim! Cento de coxinha, kibe e bolinha de queijo. Peça com 3 dias de antecedência.",
+        "ja": "はい！3日前までにご注文ください。",
+        "es": "¡Sí! Pide con 3 días de anticipación.",
+        "en": "Yes! Please order 3 days in advance."
+      }
+    },
+    {
+      "p": {
+        "pt": "Tem marmita para viagem?",
+        "ja": "持ち帰り弁当はありますか？",
+        "es": "¿Hay comida para llevar?",
+        "en": "Do you have take-away boxes?"
+      },
+      "r": {
+        "pt": "Sim, todos os pratos podem ser levados em marmita.",
+        "ja": "全メニューお持ち帰りできます。",
+        "es": "Sí, todos los platos se pueden llevar.",
+        "en": "Yes, every dish is available to take away."
+      }
+    },
+    {
+      "p": {
+        "pt": "Aceitam cartão?",
+        "ja": "カードは使えますか？",
+        "es": "¿Aceptan tarjeta?",
+        "en": "Do you take cards?"
+      },
+      "r": {
+        "pt": "Aceitamos dinheiro, cartão e PayPay.",
+        "ja": "現金、カード、PayPayが使えます。",
+        "es": "Aceptamos efectivo, tarjeta y PayPay.",
+        "en": "Cash, card and PayPay accepted."
+      }
+    }
+  ],
+  "chamada": {
+    "titulo": {
+      "pt": "Tá com *fome* de casa?",
+      "ja": "ふるさとの味が*恋しい*？",
+      "es": "¿Hambre de *casa*?",
+      "en": "Hungry for *home*?"
+    },
+    "texto": {
+      "pt": "Veja o cardápio do dia e faça seu pedido pelo WhatsApp.",
+      "ja": "本日のメニューを見て、WhatsAppで注文。",
+      "es": "Mira el menú del día y pide por WhatsApp.",
+      "en": "See today's menu and order on WhatsApp."
+    }
+  },
+  "badge": {
+    "pt": "Feijoada todo sábado",
+    "ja": "毎週土曜はフェイジョアーダ",
+    "es": "Feijoada todos los sábados",
+    "en": "Feijoada every Saturday"
+  }
+}

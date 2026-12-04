@@ -1,6 +1,18 @@
 {
   "rewrites": [
     {
+      "source": "/demos",
+      "destination": "/demos.html"
+    },
+    {
+      "source": "/site/:slug",
+      "destination": "/site.html"
+    },
+    {
+      "source": "/site",
+      "destination": "/site.html"
+    },
+    {
       "source": "/:slug",
       "destination": "/index.html"
     }
@@ -8,6 +20,15 @@
   "headers": [
     {
       "source": "/clientes/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        }
+      ]
+    },
+    {
+      "source": "/sites/(.*)",
       "headers": [
         {
           "key": "Cache-Control",

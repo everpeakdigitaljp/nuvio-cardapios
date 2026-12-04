@@ -1,0 +1,291 @@
+{
+  "demo": true,
+  "vitrine": true,
+  "idiomas": [
+    "pt",
+    "ja",
+    "es",
+    "en"
+  ],
+  "idioma_padrao": "pt",
+  "contato": {
+    "whatsapp": "",
+    "line": "",
+    "instagram": "",
+    "telefone": ""
+  },
+  "creditos_url": "#",
+  "creditos_fotos": "Fotos de demonstração: Pexels (pexels.com), licença gratuita. Trocar pelas fotos reais do cliente.",
+  "slug": "brasa-nobre",
+  "estilo": "editorial",
+  "nome": "Brasa Nobre",
+  "tipo": {
+    "pt": "Churrascaria",
+    "ja": "シュハスカリア",
+    "es": "Churrasquería",
+    "en": "Brazilian steakhouse"
+  },
+  "titulo": {
+    "pt": "Brasa Nobre",
+    "ja": "Brasa Nobre",
+    "es": "Brasa Nobre",
+    "en": "Brasa Nobre"
+  },
+  "slogan": {
+    "pt": "O churrasco do Sul do Brasil, servido na espada, no coração do Japão.",
+    "ja": "南ブラジル伝統のシュハスコを、日本で。",
+    "es": "El churrasco del sur de Brasil, servido en espada, en el corazón de Japón.",
+    "en": "Southern Brazilian churrasco, carved tableside, in the heart of Japan."
+  },
+  "cores": {
+    "primaria": "#c9a24b",
+    "destaque": "#c9a24b"
+  },
+  "capa": "https://images.pexels.com/photos/36782569/pexels-photo-36782569.jpeg?auto=compress&cs=tinysrgb&w=1600",
+  "cardapio": "/brasa-nobre",
+  "endereco": "Ota, Gunma",
+  "mapa_busca": "Ota, Gunma",
+  "horarios": {
+    "pt": "Ter–Sex 17:00–23:00\nSáb–Dom 11:30–23:00\nSegunda: fechado",
+    "ja": "火〜金 17:00–23:00\n土日 11:30–23:00\n月曜定休",
+    "es": "Mar–Vie 17:00–23:00\nSáb–Dom 11:30–23:00\nLunes: cerrado",
+    "en": "Tue–Fri 5pm–11pm\nSat–Sun 11:30am–11pm\nClosed Mondays"
+  },
+  "destaques": [
+    {
+      "numero": "15",
+      "texto": {
+        "pt": "cortes no rodízio",
+        "ja": "種類のお肉",
+        "es": "cortes en el rodizio",
+        "en": "cuts on the rodízio"
+      }
+    },
+    {
+      "numero": "12 h",
+      "texto": {
+        "pt": "de fogo na costela",
+        "ja": "かけて焼くリブ",
+        "es": "de fuego en la costilla",
+        "en": "slow-fired ribs"
+      }
+    },
+    {
+      "numero": "100%",
+      "texto": {
+        "pt": "brasa de verdade",
+        "ja": "本物の炭火",
+        "es": "brasa de verdad",
+        "en": "real charcoal"
+      }
+    }
+  ],
+  "sobre": {
+    "titulo": {
+      "pt": "Fogo, sal grosso e *tempo*.",
+      "ja": "炭火、岩塩、そして*時間*。",
+      "es": "Fuego, sal gruesa y *tiempo*.",
+      "en": "Fire, coarse salt and *time*."
+    },
+    "texto": {
+      "pt": "Nascemos da saudade do churrasco de domingo no Rio Grande do Sul. Aqui a carne é escolhida a dedo, temperada só com sal grosso e assada devagar, do jeito que aprendemos em casa.\n\nUm lugar para comemorar com a família, fechar um negócio ou simplesmente matar a saudade do Brasil.",
+      "ja": "リオグランデ・ド・スルの日曜のシュハスコへの想いから生まれた店です。厳選したお肉を岩塩だけで味付けし、じっくり焼き上げます。\n\nご家族のお祝い、商談、ブラジルの味が恋しい時に。",
+      "es": "Nacimos de la nostalgia del churrasco de domingo en Rio Grande do Sul. La carne se elige a mano, se sazona solo con sal gruesa y se asa despacio.\n\nUn lugar para celebrar en familia, cerrar un negocio o extrañar un poco menos a Brasil.",
+      "en": "Born from missing Sunday churrasco in southern Brazil. Every cut is hand-picked, seasoned only with coarse salt and slow-roasted the way we learned at home.\n\nA place to celebrate with family, close a deal, or simply feel a little closer to Brazil."
+    },
+    "foto": "https://images.pexels.com/photos/36734939/pexels-photo-36734939.jpeg?auto=compress&cs=tinysrgb&w=900"
+  },
+  "servicos": {
+    "titulo": {
+      "pt": "A experiência *Brasa Nobre*",
+      "ja": "*Brasa Nobre*の楽しみ方",
+      "es": "La experiencia *Brasa Nobre*",
+      "en": "The *Brasa Nobre* experience"
+    },
+    "texto": {
+      "pt": "Três jeitos de viver o churrasco.",
+      "ja": "3つの楽しみ方。",
+      "es": "Tres formas de vivir el churrasco.",
+      "en": "Three ways to enjoy churrasco."
+    },
+    "itens": [
+      {
+        "nome": {
+          "pt": "Rodízio completo",
+          "ja": "フル・ロジージオ",
+          "es": "Rodizio completo",
+          "en": "Full rodízio"
+        },
+        "texto": {
+          "pt": "15 cortes servidos na espada, buffet de saladas e acompanhamentos. 100 minutos.",
+          "ja": "15種類のお肉を目の前で切り分け。サラダバー付き、100分。",
+          "es": "15 cortes servidos en espada, buffet de ensaladas y acompañamientos. 100 minutos.",
+          "en": "15 cuts carved at your table, salad bar and sides. 100 minutes."
+        },
+        "preco": "¥4,980",
+        "foto": "https://images.pexels.com/photos/40646202/pexels-photo-40646202.jpeg?auto=compress&cs=tinysrgb&w=700"
+      },
+      {
+        "nome": {
+          "pt": "Cortes à la carte",
+          "ja": "アラカルト",
+          "es": "Cortes a la carta",
+          "en": "À la carte cuts"
+        },
+        "texto": {
+          "pt": "Picanha, costela de 12 horas e linguiça toscana, com arroz, farofa e vinagrete.",
+          "ja": "ピッカーニャ、12時間焼いたリブ、トスカーナソーセージ。",
+          "es": "Picaña, costilla de 12 horas y chorizo toscano, con arroz, farofa y vinagreta.",
+          "en": "Picanha, 12-hour ribs and Tuscan sausage, with rice, farofa and vinaigrette."
+        },
+        "preco": {
+          "pt": "a partir de ¥980",
+          "ja": "¥980〜",
+          "es": "desde ¥980",
+          "en": "from ¥980"
+        },
+        "foto": "https://images.pexels.com/photos/4253617/pexels-photo-4253617.jpeg?auto=compress&cs=tinysrgb&w=700"
+      },
+      {
+        "nome": {
+          "pt": "Eventos e grupos",
+          "ja": "宴会・団体",
+          "es": "Eventos y grupos",
+          "en": "Events & groups"
+        },
+        "texto": {
+          "pt": "Aniversários, confraternizações de empresa e festas. Salão para até 40 pessoas.",
+          "ja": "誕生日会、会社の宴会など。最大40名まで。",
+          "es": "Cumpleaños, reuniones de empresa y fiestas. Salón para hasta 40 personas.",
+          "en": "Birthdays, company parties and celebrations. Room for up to 40 guests."
+        },
+        "preco": {
+          "pt": "sob consulta",
+          "ja": "要相談",
+          "es": "a consultar",
+          "en": "on request"
+        },
+        "foto": "https://images.pexels.com/photos/32978258/pexels-photo-32978258.jpeg?auto=compress&cs=tinysrgb&w=700"
+      }
+    ]
+  },
+  "galeria": [
+    "https://images.pexels.com/photos/40646907/pexels-photo-40646907.jpeg?auto=compress&cs=tinysrgb&w=1000",
+    "https://images.pexels.com/photos/28893439/pexels-photo-28893439.jpeg?auto=compress&cs=tinysrgb&w=600",
+    "https://images.pexels.com/photos/13059626/pexels-photo-13059626.jpeg?auto=compress&cs=tinysrgb&w=600",
+    "https://images.pexels.com/photos/36543117/pexels-photo-36543117.jpeg?auto=compress&cs=tinysrgb&w=600",
+    "https://images.pexels.com/photos/14465764/pexels-photo-14465764.jpeg?auto=compress&cs=tinysrgb&w=600",
+    "https://images.pexels.com/photos/4055116/pexels-photo-4055116.jpeg?auto=compress&cs=tinysrgb&w=600"
+  ],
+  "depoimentos": {
+    "exemplo": true,
+    "itens": [
+      {
+        "nome": "Carla M.",
+        "texto": {
+          "pt": "A picanha é igualzinha à do Sul. Comemoramos o aniversário do meu pai e foi perfeito.",
+          "ja": "ピッカーニャが本場の味。父の誕生日に最高でした。",
+          "es": "La picaña es igual a la del sur de Brasil. Celebramos el cumpleaños de mi papá y fue perfecto.",
+          "en": "The picanha tastes just like back home. We celebrated my dad's birthday here — perfect."
+        }
+      },
+      {
+        "nome": "Takeshi K.",
+        "texto": {
+          "pt": "Primeira vez num rodízio brasileiro. Atendimento caprichado e carne excelente.",
+          "ja": "初めてのシュハスコ。サービスもお肉も最高でした。",
+          "es": "Primera vez en un rodizio brasileño. Atención esmerada y carne excelente.",
+          "en": "My first Brazilian rodízio. Great service and excellent meat."
+        }
+      },
+      {
+        "nome": "Rafael S.",
+        "texto": {
+          "pt": "Levei clientes da empresa e todos saíram impressionados. Voltaremos.",
+          "ja": "取引先を連れて行き、皆大満足でした。",
+          "es": "Llevé clientes de la empresa y todos salieron impresionados.",
+          "en": "Took business clients here and everyone was impressed."
+        }
+      }
+    ]
+  },
+  "reserva": {
+    "ativo": true,
+    "titulo": {
+      "pt": "Reserve sua *mesa*",
+      "ja": "お席の*ご予約*",
+      "es": "Reserva tu *mesa*",
+      "en": "Book your *table*"
+    },
+    "texto": {
+      "pt": "Escolha o dia e o horário. Confirmamos pelo WhatsApp.",
+      "ja": "日時をお選びください。WhatsAppで確認のご連絡をします。",
+      "es": "Elige el día y la hora. Confirmamos por WhatsApp.",
+      "en": "Pick a day and time. We'll confirm on WhatsApp."
+    },
+    "botao": {
+      "pt": "Reservar mesa",
+      "ja": "予約する",
+      "es": "Reservar mesa",
+      "en": "Book a table"
+    }
+  },
+  "faq": [
+    {
+      "p": {
+        "pt": "Precisa reservar?",
+        "ja": "予約は必要ですか？",
+        "es": "¿Hay que reservar?",
+        "en": "Do I need a reservation?"
+      },
+      "r": {
+        "pt": "Nos fins de semana, sim. Durante a semana costuma haver mesa, mas a reserva garante seu lugar.",
+        "ja": "週末はご予約をおすすめします。",
+        "es": "Los fines de semana, sí. Entre semana suele haber mesa.",
+        "en": "On weekends, yes. Weekdays usually have tables, but booking guarantees a spot."
+      }
+    },
+    {
+      "p": {
+        "pt": "Tem opção para crianças?",
+        "ja": "子ども料金はありますか？",
+        "es": "¿Hay opción para niños?",
+        "en": "Is there a kids' price?"
+      },
+      "r": {
+        "pt": "Sim. Rodízio infantil de 6 a 12 anos por ¥2,480. Menores de 6 não pagam.",
+        "ja": "6〜12歳は¥2,480、6歳未満は無料です。",
+        "es": "Sí. Rodizio infantil de 6 a 12 años por ¥2,480. Menores de 6 no pagan.",
+        "en": "Yes. Kids 6–12 are ¥2,480; under 6 eat free."
+      }
+    },
+    {
+      "p": {
+        "pt": "Tem estacionamento?",
+        "ja": "駐車場はありますか？",
+        "es": "¿Hay estacionamiento?",
+        "en": "Is there parking?"
+      },
+      "r": {
+        "pt": "Sim, 20 vagas gratuitas em frente ao restaurante.",
+        "ja": "店舗前に無料駐車場20台。",
+        "es": "Sí, 20 plazas gratuitas frente al restaurante.",
+        "en": "Yes, 20 free spaces in front of the restaurant."
+      }
+    }
+  ],
+  "chamada": {
+    "titulo": {
+      "pt": "A brasa está *acesa*.",
+      "ja": "炭火の準備は*できています*。",
+      "es": "La brasa está *encendida*.",
+      "en": "The fire is *lit*."
+    },
+    "texto": {
+      "pt": "Veja o cardápio completo ou reserve sua mesa agora.",
+      "ja": "メニューを見るか、今すぐご予約を。",
+      "es": "Mira el menú completo o reserva tu mesa ahora.",
+      "en": "See the full menu or book your table now."
+    }
+  }
+}
