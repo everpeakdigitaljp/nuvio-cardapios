@@ -4,9 +4,9 @@ Cada restaurante é **um arquivo** na pasta `clientes/`. O link dele é o nome d
 
 | Arquivo | Link |
 |---|---|
-| `clientes/brasa-nobre.json` | `https://SEU-SITE/brasa-nobre` |
-| `clientes/tropical-acai.json` | `https://SEU-SITE/tropical-acai` |
-| `clientes/exemplo.json` | `https://SEU-SITE/` (página inicial) |
+| `clientes/brasa-nobre.json` | `https://nuvio-cardapios.vercel.app/brasa-nobre` |
+| `clientes/tropical-acai.json` | `https://nuvio-cardapios.vercel.app/tropical-acai` |
+| `clientes/exemplo.json` | `https://nuvio-cardapios.vercel.app/` (página inicial) |
 
 ## Publicar uma demo nova (2 minutos, pelo navegador)
 
@@ -24,3 +24,19 @@ Cada restaurante é **um arquivo** na pasta `clientes/`. O link dele é o nome d
 - **Capa:** `"capa": "https://...jpg"` (foto do restaurante, horizontal).
 - **Preço desconhecido:** `"preco": null` (não aparece preço).
 - **Número do Japão:** pode escrever `090-1234-5678`; o sistema converte para +81 sozinho.
+
+## Monte o seu (açaí, poke, lanche…)
+
+Um item com `"montagem"` vira um montador: o cliente escolhe o tamanho e os complementos, e o preço soma sozinho. Veja o exemplo em `clientes/tropical-acai.json` (item "Monte seu açaí").
+
+- `tamanhos`: lista de `{ "nome": "500 ml", "preco": 1080 }`.
+- `grupos`: cada grupo tem `nome`, `max` (quantos pode escolher; `1` = escolha única) e `opcoes`.
+- Cada opção: `nome`, `emoji` e, se for paga, `preco` (o valor a mais). Sem `preco` = grátis.
+
+## Recibo
+
+Ao tocar em "Enviar pelo WhatsApp", aparece um cupom com o pedido somado e um número de pedido. O cliente confere e só então confirma o envio.
+
+## Fotos
+
+As fotos das demos são do Pexels (licença gratuita, uso comercial permitido). Quando o restaurante virar cliente, troque pelas fotos reais dos pratos dele.

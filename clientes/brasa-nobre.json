@@ -28,7 +28,7 @@
     "fundo": "#0f0d0b",
     "destaque": "#c9a24b"
   },
-  "capa": "",
+  "capa": "https://images.pexels.com/photos/40646907/pexels-photo-40646907.jpeg?auto=compress&cs=tinysrgb&w=1200",
   "logo": "",
   "endereco": "Toyota, Aichi",
   "mapa_busca": "Toyota-shi Station, Aichi",
@@ -79,7 +79,8 @@
               "ja": "人気No.1",
               "en": "Best seller"
             }
-          ]
+          ],
+          "foto": "https://images.pexels.com/photos/40646202/pexels-photo-40646202.jpeg?auto=compress&cs=tinysrgb&w=400"
         },
         {
           "nome": {
@@ -95,7 +96,8 @@
             "en": "8 cuts and salad bar. Weekends only."
           },
           "preco": 2980,
-          "emoji": "🍖"
+          "emoji": "🍖",
+          "foto": "https://images.pexels.com/photos/34027185/pexels-photo-34027185.jpeg?auto=compress&cs=tinysrgb&w=400"
         },
         {
           "nome": {
@@ -111,7 +113,8 @@
             "en": "Same rodízio, kids price."
           },
           "preco": 2480,
-          "emoji": "🧒"
+          "emoji": "🧒",
+          "foto": "https://images.pexels.com/photos/37035283/pexels-photo-37035283.jpeg?auto=compress&cs=tinysrgb&w=400"
         }
       ]
     },
@@ -138,7 +141,8 @@
             "en": "With rice, farofa and vinaigrette."
           },
           "preco": 3200,
-          "emoji": "🥩"
+          "emoji": "🥩",
+          "foto": "https://images.pexels.com/photos/28893439/pexels-photo-28893439.jpeg?auto=compress&cs=tinysrgb&w=400"
         },
         {
           "nome": {
@@ -154,7 +158,8 @@
             "en": "Slow-cooked for 12 hours."
           },
           "preco": 3600,
-          "emoji": "🍖"
+          "emoji": "🍖",
+          "foto": "https://images.pexels.com/photos/4253617/pexels-photo-4253617.jpeg?auto=compress&cs=tinysrgb&w=400"
         },
         {
           "nome": {
@@ -170,7 +175,8 @@
             "en": "Sharing plate."
           },
           "preco": 980,
-          "emoji": "🌭"
+          "emoji": "🌭",
+          "foto": "https://images.pexels.com/photos/4055116/pexels-photo-4055116.jpeg?auto=compress&cs=tinysrgb&w=400"
         }
       ]
     },
@@ -197,7 +203,8 @@
             "en": "Cachaça, lime and sugar."
           },
           "preco": 780,
-          "emoji": "🍸"
+          "emoji": "🍸",
+          "foto": "https://images.pexels.com/photos/13059626/pexels-photo-13059626.jpeg?auto=compress&cs=tinysrgb&w=400"
         },
         {
           "nome": {
@@ -213,7 +220,8 @@
             "en": "House selection."
           },
           "preco": 680,
-          "emoji": "🍷"
+          "emoji": "🍷",
+          "foto": "https://images.pexels.com/photos/14465764/pexels-photo-14465764.jpeg?auto=compress&cs=tinysrgb&w=400"
         },
         {
           "nome": {
@@ -229,7 +237,8 @@
             "en": "350 ml can."
           },
           "preco": 300,
-          "emoji": "🥤"
+          "emoji": "🥤",
+          "foto": "https://images.pexels.com/photos/37925075/pexels-photo-37925075.jpeg?auto=compress&cs=tinysrgb&w=400"
         }
       ]
     }
@@ -240,5 +249,6 @@
     "ja": "ブラジル南部伝統のシュラスコ。上質な肉を岩塩と本物の炭火で。ご家族、ご友人、お祝いの席に。",
     "en": "Barbecue the southern Brazilian way: quality meat, coarse salt and real fire. Perfect for families, friends and celebrations."
   },
-  "creditos_url": "https://nuvio1.com"
+  "creditos_url": "https://nuvio1.com",
+  "creditos_fotos": "Fotos de demonstração: Pexels (pexels.com), licença gratuita. Trocar pelas fotos reais do restaurante quando virar cliente."
 }

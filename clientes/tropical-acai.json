@@ -28,7 +28,7 @@
     "fundo": "#fff7ec",
     "destaque": "#ffd400"
   },
-  "capa": "",
+  "capa": "https://images.pexels.com/photos/12273052/pexels-photo-12273052.jpeg?auto=compress&cs=tinysrgb&w=1200",
   "logo": "",
   "endereco": "Hamamatsu, Shizuoka",
   "mapa_busca": "Hamamatsu, Shizuoka",
@@ -59,6 +59,286 @@
       "itens": [
         {
           "nome": {
+            "pt": "Monte seu açaí",
+            "ja": "アサイーを自分好みに",
+            "es": "Arma tu açaí",
+            "en": "Build your açaí"
+          },
+          "descricao": {
+            "pt": "Escolha o tamanho, as frutas, os complementos e a cobertura.",
+            "ja": "サイズ・フルーツ・トッピング・ソースを選べます。",
+            "es": "Elige tamaño, frutas, complementos y cobertura.",
+            "en": "Pick the size, fruits, toppings and sauce."
+          },
+          "emoji": "🍇",
+          "tags": [
+            {
+              "pt": "Monte do seu jeito",
+              "ja": "カスタム",
+              "es": "A tu gusto",
+              "en": "Your way"
+            }
+          ],
+          "montagem": {
+            "tamanhos": [
+              {
+                "nome": "300 ml",
+                "preco": 780
+              },
+              {
+                "nome": "500 ml",
+                "preco": 1080
+              },
+              {
+                "nome": "700 ml",
+                "preco": 1380
+              }
+            ],
+            "grupos": [
+              {
+                "nome": {
+                  "pt": "Frutas",
+                  "ja": "フルーツ",
+                  "es": "Frutas",
+                  "en": "Fruits"
+                },
+                "max": 3,
+                "opcoes": [
+                  {
+                    "nome": {
+                      "pt": "Banana",
+                      "ja": "バナナ",
+                      "es": "Plátano",
+                      "en": "Banana"
+                    },
+                    "emoji": "🍌"
+                  },
+                  {
+                    "nome": {
+                      "pt": "Morango",
+                      "ja": "いちご",
+                      "es": "Fresa",
+                      "en": "Strawberry"
+                    },
+                    "emoji": "🍓"
+                  },
+                  {
+                    "nome": {
+                      "pt": "Kiwi",
+                      "ja": "キウイ",
+                      "es": "Kiwi",
+                      "en": "Kiwi"
+                    },
+                    "emoji": "🥝"
+                  },
+                  {
+                    "nome": {
+                      "pt": "Manga",
+                      "ja": "マンゴー",
+                      "es": "Mango",
+                      "en": "Mango"
+                    },
+                    "emoji": "🥭"
+                  },
+                  {
+                    "nome": {
+                      "pt": "Uva",
+                      "ja": "ぶどう",
+                      "es": "Uva",
+                      "en": "Grape"
+                    },
+                    "emoji": "🍇"
+                  },
+                  {
+                    "nome": {
+                      "pt": "Abacaxi",
+                      "ja": "パイナップル",
+                      "es": "Piña",
+                      "en": "Pineapple"
+                    },
+                    "emoji": "🍍"
+                  }
+                ]
+              },
+              {
+                "nome": {
+                  "pt": "Complementos",
+                  "ja": "トッピング",
+                  "es": "Complementos",
+                  "en": "Toppings"
+                },
+                "max": 3,
+                "opcoes": [
+                  {
+                    "nome": {
+                      "pt": "Granola",
+                      "ja": "グラノーラ",
+                      "es": "Granola",
+                      "en": "Granola"
+                    },
+                    "emoji": "🥣"
+                  },
+                  {
+                    "nome": {
+                      "pt": "Leite em pó",
+                      "ja": "粉ミルク",
+                      "es": "Leche en polvo",
+                      "en": "Milk powder"
+                    },
+                    "emoji": "🥛"
+                  },
+                  {
+                    "nome": {
+                      "pt": "Paçoca",
+                      "ja": "パソカ（ピーナッツ菓子）",
+                      "es": "Paçoca",
+                      "en": "Paçoca (peanut candy)"
+                    },
+                    "emoji": "🥜"
+                  },
+                  {
+                    "nome": {
+                      "pt": "Coco ralado",
+                      "ja": "ココナッツ",
+                      "es": "Coco rallado",
+                      "en": "Grated coconut"
+                    },
+                    "emoji": "🥥"
+                  },
+                  {
+                    "nome": {
+                      "pt": "Chocoball",
+                      "ja": "チョコボール",
+                      "es": "Chocoball",
+                      "en": "Chocoball"
+                    },
+                    "emoji": "🍫"
+                  },
+                  {
+                    "nome": {
+                      "pt": "Castanha",
+                      "ja": "ナッツ",
+                      "es": "Castañas",
+                      "en": "Nuts"
+                    },
+                    "emoji": "🌰"
+                  }
+                ]
+              },
+              {
+                "nome": {
+                  "pt": "Cobertura",
+                  "ja": "ソース",
+                  "es": "Cobertura",
+                  "en": "Sauce"
+                },
+                "max": 1,
+                "opcoes": [
+                  {
+                    "nome": {
+                      "pt": "Leite condensado",
+                      "ja": "練乳",
+                      "es": "Leche condensada",
+                      "en": "Condensed milk"
+                    },
+                    "emoji": "🍯"
+                  },
+                  {
+                    "nome": {
+                      "pt": "Mel",
+                      "ja": "はちみつ",
+                      "es": "Miel",
+                      "en": "Honey"
+                    },
+                    "emoji": "🐝"
+                  },
+                  {
+                    "nome": {
+                      "pt": "Calda de chocolate",
+                      "ja": "チョコソース",
+                      "es": "Sirope de chocolate",
+                      "en": "Chocolate sauce"
+                    },
+                    "emoji": "🍫"
+                  },
+                  {
+                    "nome": {
+                      "pt": "Calda de morango",
+                      "ja": "いちごソース",
+                      "es": "Sirope de fresa",
+                      "en": "Strawberry sauce"
+                    },
+                    "emoji": "🍓"
+                  }
+                ]
+              },
+              {
+                "nome": {
+                  "pt": "Turbine (adicionais)",
+                  "ja": "追加トッピング（有料）",
+                  "es": "Extras",
+                  "en": "Extras (paid)"
+                },
+                "max": 4,
+                "opcoes": [
+                  {
+                    "nome": {
+                      "pt": "Nutella",
+                      "ja": "ヌテラ",
+                      "es": "Nutella",
+                      "en": "Nutella"
+                    },
+                    "emoji": "🌰",
+                    "preco": 200
+                  },
+                  {
+                    "nome": {
+                      "pt": "Ninho com Nutella",
+                      "ja": "ニーニョ＆ヌテラ",
+                      "es": "Ninho con Nutella",
+                      "en": "Ninho & Nutella"
+                    },
+                    "emoji": "🥛",
+                    "preco": 250
+                  },
+                  {
+                    "nome": {
+                      "pt": "Bis picado",
+                      "ja": "チョコウエハース",
+                      "es": "Bis picado",
+                      "en": "Chopped wafer"
+                    },
+                    "emoji": "🍫",
+                    "preco": 150
+                  },
+                  {
+                    "nome": {
+                      "pt": "Morango extra",
+                      "ja": "いちご増量",
+                      "es": "Fresa extra",
+                      "en": "Extra strawberry"
+                    },
+                    "emoji": "🍓",
+                    "preco": 150
+                  },
+                  {
+                    "nome": {
+                      "pt": "Creme de cupuaçu",
+                      "ja": "クプアス・クリーム",
+                      "es": "Crema de cupuazú",
+                      "en": "Cupuaçu cream"
+                    },
+                    "emoji": "🍦",
+                    "preco": 200
+                  }
+                ]
+              }
+            ]
+          },
+          "foto": "https://images.pexels.com/photos/1334129/pexels-photo-1334129.jpeg?auto=compress&cs=tinysrgb&w=600"
+        },
+        {
+          "nome": {
             "pt": "Açaí 300 ml",
             "es": "Açaí 300 ml",
             "ja": "アサイー 300ml",
@@ -71,7 +351,8 @@
             "en": "With granola, banana and condensed milk."
           },
           "preco": 780,
-          "emoji": "🍇"
+          "emoji": "🍇",
+          "foto": "https://images.pexels.com/photos/8465241/pexels-photo-8465241.jpeg?auto=compress&cs=tinysrgb&w=400"
         },
         {
           "nome": {
@@ -95,7 +376,8 @@
               "ja": "人気No.1",
               "en": "Best seller"
             }
-          ]
+          ],
+          "foto": "https://images.pexels.com/photos/3035261/pexels-photo-3035261.jpeg?auto=compress&cs=tinysrgb&w=400"
         },
         {
           "nome": {
@@ -111,7 +393,8 @@
             "en": "Pick 5 toppings."
           },
           "preco": 1480,
-          "emoji": "🥥"
+          "emoji": "🥥",
+          "foto": "https://images.pexels.com/photos/16288338/pexels-photo-16288338.jpeg?auto=compress&cs=tinysrgb&w=400"
         }
       ]
     },
@@ -146,7 +429,8 @@
               "ja": "ボリューム満点",
               "en": "Huge"
             }
-          ]
+          ],
+          "foto": "https://images.pexels.com/photos/27905923/pexels-photo-27905923.jpeg?auto=compress&cs=tinysrgb&w=400"
         },
         {
           "nome": {
@@ -162,7 +446,8 @@
             "en": "Beef, cheese, lettuce and tomato."
           },
           "preco": 980,
-          "emoji": "🥬"
+          "emoji": "🥬",
+          "foto": "https://images.pexels.com/photos/1199960/pexels-photo-1199960.jpeg?auto=compress&cs=tinysrgb&w=400"
         },
         {
           "nome": {
@@ -178,7 +463,8 @@
             "en": "Medium portion."
           },
           "preco": 480,
-          "emoji": "🍟"
+          "emoji": "🍟",
+          "foto": "https://images.pexels.com/photos/29150162/pexels-photo-29150162.jpeg?auto=compress&cs=tinysrgb&w=400"
         }
       ]
     },
@@ -205,7 +491,8 @@
             "en": "Fresh, 400 ml."
           },
           "preco": 480,
-          "emoji": "🥭"
+          "emoji": "🥭",
+          "foto": "https://images.pexels.com/photos/17612803/pexels-photo-17612803.jpeg?auto=compress&cs=tinysrgb&w=400"
         },
         {
           "nome": {
@@ -221,7 +508,8 @@
             "en": "400 ml."
           },
           "preco": 580,
-          "emoji": "🍓"
+          "emoji": "🍓",
+          "foto": "https://images.pexels.com/photos/10066812/pexels-photo-10066812.jpeg?auto=compress&cs=tinysrgb&w=400"
         },
         {
           "nome": {
@@ -237,7 +525,8 @@
             "en": "350 ml can."
           },
           "preco": 250,
-          "emoji": "🥤"
+          "emoji": "🥤",
+          "foto": "https://images.pexels.com/photos/104509/pexels-photo-104509.jpeg?auto=compress&cs=tinysrgb&w=400"
         }
       ]
     }
@@ -248,5 +537,6 @@
     "ja": "クリーミーなアサイーと手作りバーガー。スマホで注文してカウンターで受け取り。",
     "en": "Creamy açaí and handmade burgers with a Brazilian taste. Order on your phone, pick up at the counter."
   },
-  "creditos_url": "https://nuvio1.com"
+  "creditos_url": "https://nuvio1.com",
+  "creditos_fotos": "Fotos de demonstração: Pexels (pexels.com), licença gratuita. Trocar pelas fotos reais do restaurante quando virar cliente."
 }

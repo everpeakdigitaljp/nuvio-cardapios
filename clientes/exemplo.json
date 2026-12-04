@@ -28,7 +28,7 @@
     "fundo": "#fffaf3",
     "destaque": "#f2b705"
   },
-  "capa": "",
+  "capa": "https://images.pexels.com/photos/34195321/pexels-photo-34195321.jpeg?auto=compress&cs=tinysrgb&w=1200",
   "logo": "",
   "endereco": "Hamamatsu, Shizuoka",
   "mapa_busca": "Hamamatsu Station, Shizuoka",
@@ -79,7 +79,8 @@
               "ja": "人気No.1",
               "en": "Best seller"
             }
-          ]
+          ],
+          "foto": "https://images.pexels.com/photos/34195320/pexels-photo-34195320.jpeg?auto=compress&cs=tinysrgb&w=400"
         },
         {
           "nome": {
@@ -95,7 +96,8 @@
             "en": "Grilled picanha, rice, beans, salad and fries."
           },
           "preco": 1800,
-          "emoji": "🥩"
+          "emoji": "🥩",
+          "foto": "https://images.pexels.com/photos/19781592/pexels-photo-19781592.jpeg?auto=compress&cs=tinysrgb&w=400"
         },
         {
           "nome": {
@@ -111,7 +113,8 @@
             "en": "With rice and shoestring potatoes."
           },
           "preco": 1300,
-          "emoji": "🍗"
+          "emoji": "🍗",
+          "foto": "https://images.pexels.com/photos/29935503/pexels-photo-29935503.jpeg?auto=compress&cs=tinysrgb&w=400"
         }
       ]
     },
@@ -138,7 +141,8 @@
             "en": "Chicken and cream cheese."
           },
           "preco": 300,
-          "emoji": "🍗"
+          "emoji": "🍗",
+          "foto": "https://images.pexels.com/photos/4842865/pexels-photo-4842865.jpeg?auto=compress&cs=tinysrgb&w=400"
         },
         {
           "nome": {
@@ -148,7 +152,8 @@
             "en": "Cheese bread (6 pcs)"
           },
           "preco": 500,
-          "emoji": "🧀"
+          "emoji": "🧀",
+          "foto": "https://images.pexels.com/photos/37778433/pexels-photo-37778433.jpeg?auto=compress&cs=tinysrgb&w=400"
         },
         {
           "nome": {
@@ -158,7 +163,8 @@
             "en": "Beef pastel"
           },
           "preco": 450,
-          "emoji": "🥟"
+          "emoji": "🥟",
+          "foto": "https://images.pexels.com/photos/24962986/pexels-photo-24962986.jpeg?auto=compress&cs=tinysrgb&w=400"
         }
       ]
     },
@@ -179,7 +185,8 @@
             "en": "Guaraná soda"
           },
           "preco": 250,
-          "emoji": "🥤"
+          "emoji": "🥤",
+          "foto": "https://images.pexels.com/photos/33469209/pexels-photo-33469209.jpeg?auto=compress&cs=tinysrgb&w=400"
         },
         {
           "nome": {
@@ -195,7 +202,8 @@
             "en": "Passion fruit, mango or acerola."
           },
           "preco": 400,
-          "emoji": "🧃"
+          "emoji": "🧃",
+          "foto": "https://images.pexels.com/photos/17612801/pexels-photo-17612801.jpeg?auto=compress&cs=tinysrgb&w=400"
         },
         {
           "nome": {
@@ -205,7 +213,8 @@
             "en": "Brigadeiro (3 pcs)"
           },
           "preco": 350,
-          "emoji": "🍫"
+          "emoji": "🍫",
+          "foto": "https://images.pexels.com/photos/33158039/pexels-photo-33158039.jpeg?auto=compress&cs=tinysrgb&w=400"
         }
       ]
     }
@@ -216,5 +225,6 @@
     "ja": "ブラジル出身の家族が、故郷の味を日本にお届けしています。すべて家族のレシピで、毎日手作りしています。",
     "en": "We are a Brazilian family that brought the flavors of home to Japan. Everything is made fresh daily from family recipes."
   },
-  "creditos_url": "https://nuvio1.com"
+  "creditos_url": "https://nuvio1.com",
+  "creditos_fotos": "Fotos de demonstração: Pexels (pexels.com), licença gratuita. Trocar pelas fotos reais do restaurante quando virar cliente."
 }
