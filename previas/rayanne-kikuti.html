@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:,">
+<title>Rayanne Kikuti — Intérprete Empresarial & MC Bilíngue no Japão</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&family=Noto+Serif+JP:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FFFCF7; --surface:#FFFFFF; --surface2:#F6F1E7; --ink:#16211F; --muted:#5C6B68; --line:#E7DDCB;
+  --teal:#0E4A47; --teal2:#13635E; --gold:#C19A4B; --gold-light:#F3E6C8; --radius:20px;
+  --shadow:0 18px 40px rgba(14,74,71,.12);
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#0F1715; --surface:#16201E; --surface2:#1B2A27; --ink:#F2EDE3; --muted:#A8B8B3; --line:#2A3A36; --teal:#7FC8BE; --teal2:#9ADDD2; --gold:#D9B56A; --gold-light:#2E2A1E; --shadow:0 18px 40px rgba(0,0,0,.35); }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Manrope,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+a{color:inherit}
+button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]),textarea{ min-height:44px; }
+.topbar{position:sticky;top:0;z-index:20;background:color-mix(in srgb, var(--bg) 92%, transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topbar-in{max-width:1120px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px}
+.brand-mark{width:44px;height:44px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font-family:"Noto Serif JP",serif;font-weight:700;letter-spacing:.02em}
+@media(prefers-color-scheme:dark){.brand-mark{color:#0F1715}}
+.brand b{font-size:18px;letter-spacing:-.02em;line-height:1}
+.brand span{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-top:3px}
+.lang{display:flex;background:var(--surface2);border:1px solid var(--line);border-radius:999px;padding:4px;gap:4px}
+.lang button{border:0;background:transparent;padding:8px 14px;border-radius:999px;font-weight:800;font-size:13px;cursor:pointer;color:var(--muted)}
+.lang button.active{background:var(--teal);color:white}
+@media(prefers-color-scheme:dark){.lang button.active{color:#0F1715}}
+.preview-badge{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;background:var(--gold-light);color:#7A5E1F;border:1px solid #E8D5A0;padding:6px 10px;border-radius:999px}
+@media(prefers-color-scheme:dark){.preview-badge{color:var(--gold)}}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.hero{padding:42px 0 28px;display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:center}
+.eyebrow{display:inline-flex;gap:8px;align-items:center;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--teal);background:color-mix(in srgb, var(--teal) 9%, transparent);padding:8px 12px;border-radius:999px}
+.hero h1{font-family:Fraunces,serif;font-size:clamp(38px,6vw,62px);line-height:.95;letter-spacing:-.03em;margin:18px 0 16px;font-weight:700}
+.hero h1 em{font-style:normal;color:var(--teal);border-bottom:4px solid var(--gold); }
+.hero p.lead{font-size:18px;color:var(--muted);max-width:560px;margin:0}
+.hero-ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 20px;border-radius:999px;font-weight:800;text-decoration:none;font-size:15px;border:1px solid transparent;min-height:52px}
+.btn-primary{background:var(--teal);color:white}
+.btn-secondary{background:transparent;border-color:var(--line);color:var(--ink)}
+.stats{display:flex;gap:0;margin-top:28px;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--surface)}
+.stat{flex:1;padding:16px;text-align:center}
+.stat+.stat{border-left:1px solid var(--line)}
+.stat b{display:block;font-size:22px;line-height:1}
+.stat span{font-size:12px;color:var(--muted);font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.hero-img{position:relative}
+.hero-img video{width:100%;object-fit:cover;object-position:50% 22%;border-radius:24px;box-shadow:var(--shadow);aspect-ratio:4/3;display:block;background:#101613}
+.hero-card{position:relative;margin:-28px 12px 0;background:rgba(255,255,255,.98);color:#14201E;border-radius:16px;padding:14px 16px;display:flex;justify-content:space-between;gap:12px;align-items:center;box-shadow:0 10px 24px rgba(0,0,0,.12);z-index:2}
+@media(prefers-color-scheme:dark){.hero-card{background:rgba(22,32,30,.96);color:var(--ink)}}
+.hero-card b{font-size:14px;line-height:1.3}
+.hero-card span{font-size:13px;color:var(--muted)}
+.pill{white-space:nowrap;background:var(--teal);color:#fff;font-size:12px;font-weight:800;padding:8px 10px;border-radius:999px}
+.logos{padding:18px 0 6px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:12px 0 0}
+.logos p{text-align:center;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:800;margin:0 0 12px}
+.logos-row{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 22px;font-weight:800;font-size:14px;color:var(--ink);opacity:.85;text-align:center}
+section{padding:52px 0}
+.sec-head{max-width:680px}
+.sec-head h2{font-family:Fraunces,serif;font-size:clamp(28px,4vw,40px);line-height:1.05;letter-spacing:-.02em;margin:10px 0 10px}
+.sec-head p{color:var(--muted);margin:0;font-size:16px}
+.kicker{font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:800;color:var(--gold)}
+.services{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:28px}
+.service{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+.service-num{width:40px;height:40px;border-radius:12px;background:var(--surface2);display:grid;place-items:center;font-weight:800;color:var(--teal);margin-bottom:14px}
+.service h3{margin:0 0 8px;font-size:19px;line-height:1.2}
+.service p{margin:0;color:var(--muted);font-size:15px}
+.service ul{margin:14px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+.service li{font-size:12px;font-weight:700;background:var(--surface2);border:1px solid var(--line);padding:6px 9px;border-radius:999px}
+.timeline{margin-top:28px;display:grid;gap:14px}
+.event{display:grid;grid-template-columns:150px 1fr auto;gap:20px;align-items:start;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px}
+.event-date{font-weight:800;color:var(--teal);font-size:13px;letter-spacing:.06em;text-transform:uppercase;line-height:1.4}
+.event h3{margin:0 0 6px;font-size:17px}
+.event p{margin:0;color:var(--muted);font-size:14px}
+.event-tag{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;background:var(--gold-light);color:#7A5E1F;padding:7px 9px;border-radius:999px;white-space:nowrap}
+@media(prefers-color-scheme:dark){.event-tag{color:var(--gold)}}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start;background:var(--teal);color:white;border-radius:28px;padding:32px;overflow:hidden;position:relative}
+@media(prefers-color-scheme:dark){.about{color:#0F1715;background:var(--teal)} .about p{color:#22332F !important}}
+.about h2{font-family:Fraunces,serif;font-size:32px;line-height:1.05;margin:8px 0 12px}
+.about p{color:rgba(255,255,255,.88);margin:0}
+.about-box{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:18px;padding:20px}
+@media(prefers-color-scheme:dark){.about-box{background:rgba(255,255,255,.35)}}
+.about-box ul{margin:0;padding-left:18px}
+.about-box li{margin:8px 0;font-size:15px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:24px}
+.step{padding:22px;border-radius:18px;background:var(--surface2);border:1px solid var(--line)}
+.step b{font-size:28px;font-family:Fraunces,serif;color:var(--teal)}
+.step h3{margin:8px 0 6px}
+.step p{margin:0;color:var(--muted);font-size:14px}
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:24px;background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:28px}
+.contact h2{font-family:Fraunces,serif;font-size:32px;line-height:1.05;margin:8px 0 10px}
+.contact p{color:var(--muted)}
+.field{margin-bottom:12px}
+.field label{display:block;font-size:13px;font-weight:800;margin-bottom:6px}
+.field input,.field select,.field textarea{width:100%;padding:13px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:15px}
+textarea{min-height:100px;resize:vertical}
+.note{font-size:12px;color:var(--muted);margin-top:10px;line-height:1.5}
+.footer{padding:28px 0 36px;text-align:center;color:var(--muted);font-size:13px}
+.footer b{color:var(--ink)}
+.illustr-note{font-size:11px;color:var(--muted);margin-top:10px;text-align:right;line-height:1.5;padding:0 4px}
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:28px}
+.gal-item{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.gal-item a{text-decoration:none;display:block}
+.gal-item img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block}
+.gal-item figcaption{padding:11px 13px;font-size:13px;font-weight:700;line-height:1.35}
+.gal-src{font-size:12px;color:var(--muted);margin-top:12px}
+.about-id{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.about-id img{width:60px;height:60px;border-radius:50%;object-fit:cover;border:2px solid rgba(255,255,255,.55);flex:none}
+.about-id b{display:block;font-size:16px;line-height:1.2}
+.about-id span{font-size:13px;opacity:.85}
+@media(max-width:860px){
+  .hero{grid-template-columns:1fr;padding-top:24px}
+  .services,.about,.contact,.steps{grid-template-columns:1fr}
+  .gallery{grid-template-columns:1fr 1fr}
+  .event{grid-template-columns:1fr}
+  .event-tag{justify-self:start}
+  .stats{flex-direction:column}
+  .stat+.stat{border-left:0;border-top:1px solid var(--line)}
+  .topbar-in{justify-content:center;text-align:center}
+  .brand{justify-content:center}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="brand"><div class="brand-mark">RK</div><div><b>Rayanne Kikuti</b><span data-i18n="brandSub">Intérprete • MC Bilíngue • Toyohashi, Japão</span></div></div>
+    <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center">
+      <span class="preview-badge">Prévia demonstrativa</span>
+      <div class="lang" role="group" aria-label="Idioma">
+        <button class="active" data-lang="pt">PT</button>
+        <button data-lang="jp">日本語</button>
+        <button data-lang="en">EN</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- HERO -->
+  <div class="hero">
+    <div>
+      <span class="eyebrow" data-i18n="eyebrow">Português • 日本語 • English — em todo o Japão</span>
+      <h1 data-i18n="h1">Sua mensagem, <em>sem barreiras</em> entre Brasil e Japão.</h1>
+      <p class="lead" data-i18n="lead">Intérprete empresarial e apresentadora bilíngue com mais de 30 anos de Japão. Para empresas, delegações e eventos que precisam ser entendidos de verdade, nos três idiomas.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-primary" href="https://www.instagram.com/rayannekikuti" target="_blank" rel="noopener" data-i18n="cta1">Pedir orçamento no Instagram →</a>
+        <a class="btn btn-secondary" href="#trajetoria" data-i18n="cta2">Ver onde já atuei</a>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>30+</b><span data-i18n="s1">anos de Japão</span></div>
+        <div class="stat"><b>3</b><span data-i18n="s2">idiomas de trabalho</span></div>
+        <div class="stat"><b>Toyohashi</b><span data-i18n="s3">base • atende todo o Japão</span></div>
+      </div>
+    </div>
+    <div class="hero-img">
+      <video autoplay muted loop playsinline preload="auto" poster="rayanne-kikuti/poster.jpg" aria-label="Vídeo da Rayanne Kikuti trabalhando em eventos: apresentando no palco, nos bastidores e na cabine de interpretação">
+        <source src="rayanne-kikuti/video.mp4" type="video/mp4">
+      </video>
+      <div class="hero-card">
+        <div><b data-i18n="cardTitle">Expo 2025 Osaka • Business Connection • Jogos Asiáticos</b><br><span data-i18n="cardSub">Interpretação simultânea e apresentação oficial</span></div>
+        <span class="pill" data-i18n="cardPill">PT / JP / EN</span>
+      </div>
+      <p class="illustr-note" data-i18n="imgNote">Vídeo real da Rayanne trabalhando em eventos: palco, bastidores e cabine de interpretação.</p>
+    </div>
+  </div>
+
+  <div class="logos">
+    <p data-i18n="logosTitle">Onde Rayanne já atuou</p>
+    <div class="logos-row"><span>EXPO 2025 OSAKA</span><span>•</span><span>BUSINESS CONNECTION</span><span>•</span><span>JOGOS ASIÁTICOS 2026</span><span>•</span><span>SEBRAE MT</span><span>•</span><span>LIFE SUMMIT JAPAN</span><span>•</span><span>CORES DO BRASIL</span></div>
+  </div>
+
+  <!-- SERVICES -->
+  <section id="servicos">
+    <div class="sec-head">
+      <span class="kicker" data-i18n="servKicker">Serviços</span>
+      <h2 data-i18n="servTitle">Não é só traduzir palavras. É fazer a conversa acontecer.</h2>
+      <p data-i18n="servSub">Hoje, quem procura a Rayanne precisa que ela explique tudo um por um na conversa. Aqui, o cliente entende em segundos o que ela faz e já chama sabendo o que precisa.</p>
+    </div>
+    <div class="services">
+      <article class="service"><div class="service-num">01</div><h3 data-i18n="sv1t">Interpretação empresarial</h3><p data-i18n="sv1p">Reuniões, negociações, visitas técnicas e acompanhamento de executivos e delegações. Consecutiva e sussurrada, presencial ou online, com contexto cultural dos dois países.</p><ul><li>PT ↔ JP</li><li>PT ↔ EN</li><li>JP ↔ EN</li></ul></article>
+      <article class="service"><div class="service-num">02</div><h3 data-i18n="sv2t">Tradução simultânea</h3><p data-i18n="sv2p">Para conferências, seminários e transmissões ao vivo. Experiência em cabine e em palco, com preparo prévio de glossário e roteiro do evento.</p><ul><li data-i18n="tagConf">Conferências</li><li data-i18n="tagLive">Ao vivo</li><li>Expo / Feiras</li></ul></article>
+      <article class="service"><div class="service-num">03</div><h3 data-i18n="sv3t">Apresentadora / MC bilíngue</h3><p data-i18n="sv3p">Condução de eventos em dois ou três idiomas sem perder o ritmo do palco. Abertura, painéis, premiações e mediação, com leitura de público brasileiro e japonês.</p><ul><li data-i18n="tagStage">Palco</li><li data-i18n="tagPanel">Painéis</li><li data-i18n="tagCeremony">Cerimônias</li></ul></article>
+      <article class="service"><div class="service-num">04</div><h3 data-i18n="sv4t">Coordenação de equipes</h3><p data-i18n="sv4p">Montagem e gestão de equipes de intérpretes para eventos de vários dias. Sócia na Uniplace e rede de profissionais para projetos maiores.</p><ul><li data-i18n="tagTeam">Equipes</li><li data-i18n="tagDeleg">Delegações</li><li data-i18n="tagMulti">Vários dias</li></ul></article>
+    </div>
+  </section>
+
+  <!-- TRAJECTORY -->
+  <section id="trajetoria">
+    <div class="sec-head">
+      <span class="kicker" data-i18n="trajKicker">Trajetória</span>
+      <h2 data-i18n="trajTitle">Quem já confiou o palco e a palavra a ela</h2>
+      <p data-i18n="trajSub">O currículo é o maior ativo da Rayanne. Nesta página ele aparece primeiro, antes de qualquer conversa.</p>
+    </div>
+    <div class="timeline">
+      <article class="event"><div class="event-date">2025 • Osaka</div><div><h3>Expo 2025 Osaka — Women's Week</h3><p data-i18n="e1p">4 dias de tradução simultânea na Women's Week e acompanhamento da delegação do Sebrae MT. Um dos maiores palcos do mundo, em três idiomas.</p></div><span class="event-tag" data-i18n="e1tag">Simultânea</span></article>
+      <article class="event"><div class="event-date">2024 • 2025 • 2026</div><div><h3>Business Connection — Brasil-Japão</h3><p data-i18n="e2p">Intérprete e apresentadora oficial nas três edições. O principal encontro de negócios entre Brasil e Japão, conduzido por ela no palco.</p></div><span class="event-tag" data-i18n="e2tag">MC Oficial</span></article>
+      <article class="event"><div class="event-date">2026 • Aichi</div><div><h3 data-i18n="e3t">Jogos Asiáticos 2026 & Para Games</h3><p data-i18n="e3p">Meses de atuação como assistente de manager e suporte linguístico durante os Jogos Asiáticos e os Para Games.</p></div><span class="event-tag" data-i18n="e3tag">Gestão</span></article>
+      <article class="event"><div class="event-date">Japão</div><div><h3>Life Summit Japan & Cores do Brasil</h3><p data-i18n="e4p">Apresentadora bilíngue em eventos de empreendedorismo e cultura brasileira no Japão.</p></div><span class="event-tag" data-i18n="e4tag">Apresentação</span></article>
+      <article class="event"><div class="event-date">Mídia</div><div><h3>DriveCast & MipeCast</h3><p data-i18n="e5p">Participações em podcasts da comunidade brasileira no Japão, falando sobre carreira, idioma e vida entre duas culturas.</p></div><span class="event-tag">Podcast</span></article>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section id="galeria">
+    <div class="sec-head">
+      <span class="kicker" data-i18n="galKicker">Em ação</span>
+      <h2 data-i18n="galTitle">Rayanne em ação</h2>
+      <p data-i18n="galSub">Fotos reais do perfil dela no Instagram: palco, cabine de simultânea e bastidores dos eventos que ela conduz.</p>
+    </div>
+    <div class="gallery">
+      <figure class="gal-item"><a href="https://www.instagram.com/p/DOafgXsiclV/" target="_blank" rel="noopener"><img src="rayanne-kikuti/foto-expo.jpg" alt="Rayanne Kikuti na Expo 2025 Osaka, em frente à tela da Women's Week" loading="lazy"></a><figcaption data-i18n="capExpo">Expo 2025 Osaka — Women's Week</figcaption></figure>
+      <figure class="gal-item"><a href="https://www.instagram.com/p/DO5r6AkCRZP/" target="_blank" rel="noopener"><img src="rayanne-kikuti/foto-bc-apresentacao.jpg" alt="Rayanne Kikuti apresentando no Business Connection, ao microfone com tablet" loading="lazy"></a><figcaption data-i18n="capBC">Business Connection — apresentação oficial</figcaption></figure>
+      <figure class="gal-item"><a href="https://www.instagram.com/p/DO5r6AkCRZP/" target="_blank" rel="noopener"><img src="rayanne-kikuti/foto-bc-palco.jpg" alt="Rayanne Kikuti ao lado da tela principal do Business Connection Japan" loading="lazy"></a><figcaption data-i18n="capBC2">Business Connection — palco do evento</figcaption></figure>
+      <figure class="gal-item"><a href="https://www.instagram.com/p/DPlh5JCicii/" target="_blank" rel="noopener"><img src="rayanne-kikuti/foto-cabine.jpg" alt="Rayanne Kikuti na cabine de tradução simultânea, de fone, falando ao microfone" loading="lazy"></a><figcaption data-i18n="capCabine">Cabine de tradução simultânea</figcaption></figure>
+    </div>
+    <p class="gal-src" data-i18n="galSrc">Fotos: @rayannekikuti no Instagram. Toque numa foto para ver a publicação original.</p>
+  </section>
+
+  <!-- ABOUT -->
+  <section>
+    <div class="about">
+      <div>
+        <span class="kicker" style="color:var(--gold-light)" data-i18n="aboutKicker">Sobre</span>
+        <h2 data-i18n="aboutTitle">Brasileira criada no Japão. Japonesa na precisão, brasileira na conexão.</h2>
+        <p data-i18n="aboutP">Com mais de 30 anos vivendo no Japão, Rayanne não traduz só o idioma. Ela traduz intenção, formalidade e contexto, aquilo que decide uma negociação e que não está no dicionário. Base em Toyohashi (Aichi), atendimento em todo o Japão.</p>
+      </div>
+      <div class="about-box">
+        <div class="about-id"><img src="rayanne-kikuti/perfil.jpg" alt="Foto de perfil de Rayanne Kikuti"><div><b>Rayanne Kikuti</b><span>@rayannekikuti • Toyohashi, Aichi</span></div></div>
+        <ul>
+          <li data-i18n="ab1">Trilíngue nativa de contexto: português, japonês e inglês</li>
+          <li data-i18n="ab2">Intérprete empresarial freelancer, com marca pessoal</li>
+          <li data-i18n="ab3">Sócia na Uniplace, para projetos com equipe</li>
+          <li data-i18n="ab4">Cerimonialista e MC para eventos de todos os portes</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="sec-head" style="margin-top:44px">
+      <span class="kicker" data-i18n="howKicker">Como funciona</span>
+      <h2 data-i18n="howTitle">Da primeira conversa ao dia do evento, sem vai e vem desnecessário</h2>
+    </div>
+    <div class="steps">
+      <div class="step"><b>01</b><h3 data-i18n="st1t">Você conta o que precisa</h3><p data-i18n="st1p">Data, local, idiomas e tipo de evento. Pode ser por aqui, em 2 minutos, sem precisar explicar tudo no chat.</p></div>
+      <div class="step"><b>02</b><h3 data-i18n="st2t">Briefing e preparo</h3><p data-i18n="st2p">Rayanne estuda pauta, glossário e roteiro. Para simultânea e palco, o preparo é o que garante naturalidade na hora.</p></div>
+      <div class="step"><b>03</b><h3 data-i18n="st3t">Execução no dia</h3><p data-i18n="st3p">Pontualidade japonesa e presença de palco. Você cuida do evento, ela cuida para todo mundo se entender.</p></div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contato">
+    <div class="contact">
+      <div>
+        <span class="kicker" data-i18n="contactKicker">Contato</span>
+        <h2 data-i18n="contactTitle">Tem um evento, reunião ou delegação chegando?</h2>
+        <p data-i18n="contactP">Preencha ao lado e a mensagem chega pronta para a Rayanne. É exatamente o que esta página resolve: o cliente já chega sabendo o serviço, a data e o idioma. Sem ela precisar explicar tudo do zero.</p>
+        <p style="margin-top:18px"><strong>📍 Toyohashi, Aichi</strong> — <span data-i18n="contactLoc">atende todo o Japão</span><br><strong>📸 Instagram:</strong> <a href="https://www.instagram.com/rayannekikuti" target="_blank" rel="noopener">@rayannekikuti</a></p>
+        <p class="note" data-i18n="contactNote">Prévia demonstrativa criada pela Everpeak Digital / Nuvio a partir das informações públicas e da conversa com a Rayanne. As fotos são do Instagram dela. Telefone e e-mail entram na versão final com a aprovação dela.</p>
+      </div>
+      <form id="quoteForm">
+        <div class="field"><label for="name" data-i18n="fName">Seu nome / empresa</label><input id="name" required placeholder="Ex.: Empresa X"></div>
+        <div class="field"><label for="type" data-i18n="fType">O que você precisa?</label>
+          <select id="type"><option data-i18n="o1">Interpretação empresarial</option><option data-i18n="o2">Tradução simultânea</option><option data-i18n="o3">Apresentadora / MC bilíngue</option><option data-i18n="o4">Equipe de intérpretes / delegação</option><option data-i18n="o5">Outro</option></select></div>
+        <div class="field"><label for="details" data-i18n="fDetails">Data, local e idiomas</label><textarea id="details" placeholder="Ex.: 12 de outubro, Nagoya, PT ↔ JP, evento de 1 dia..."></textarea></div>
+        <button type="submit" class="btn btn-primary" style="width:100%" data-i18n="fBtn">Montar mensagem e abrir o Instagram →</button>
+        <p class="note" id="formResult" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+
+  <div class="footer">
+    <p><b>Rayanne Kikuti</b> — <span data-i18n="foot">Intérprete Empresarial & MC Bilíngue • Toyohashi, Japão</span><br><span data-i18n="foot2">Prévia de landing page • Everpeak Digital / Nuvio</span></p>
+  </div>
+</main>
+
+<script>
+const dict = {
+  pt:{brandSub:"Intérprete • MC Bilíngue • Toyohashi, Japão",eyebrow:"Português • 日本語 • English — em todo o Japão",h1:'Sua mensagem, <em>sem barreiras</em> entre Brasil e Japão.',lead:"Intérprete empresarial e apresentadora bilíngue com mais de 30 anos de Japão. Para empresas, delegações e eventos que precisam ser entendidos de verdade, nos três idiomas.",cta1:"Pedir orçamento no Instagram →",cta2:"Ver onde já atuei",s1:"anos de Japão",s2:"idiomas de trabalho",s3:"base • atende todo o Japão",cardTitle:"Expo 2025 Osaka • Business Connection • Jogos Asiáticos",cardSub:"Interpretação simultânea e apresentação oficial",cardPill:"PT / JP / EN",imgNote:"Vídeo real da Rayanne trabalhando em eventos: palco, bastidores e cabine de interpretação.",galKicker:"Em ação",galTitle:"Rayanne em ação",galSub:"Fotos reais do perfil dela no Instagram: palco, cabine de simultânea e bastidores dos eventos que ela conduz.",capExpo:"Expo 2025 Osaka — Women's Week",capBC:"Business Connection — apresentação oficial",capBC2:"Business Connection — palco do evento",capCabine:"Cabine de tradução simultânea",galSrc:"Fotos: @rayannekikuti no Instagram. Toque numa foto para ver a publicação original.",logosTitle:"Onde Rayanne já atuou",servKicker:"Serviços",servTitle:"Não é só traduzir palavras. É fazer a conversa acontecer.",servSub:"Hoje, quem procura a Rayanne precisa que ela explique tudo um por um na conversa. Aqui, o cliente entende em segundos o que ela faz e já chama sabendo o que precisa.",sv1t:"Interpretação empresarial",sv1p:"Reuniões, negociações, visitas técnicas e acompanhamento de executivos e delegações. Consecutiva e sussurrada, presencial ou online, com contexto cultural dos dois países.",sv2t:"Tradução simultânea",sv2p:"Para conferências, seminários e transmissões ao vivo. Experiência em cabine e em palco, com preparo prévio de glossário e roteiro do evento.",sv3t:"Apresentadora / MC bilíngue",sv3p:"Condução de eventos em dois ou três idiomas sem perder o ritmo do palco. Abertura, painéis, premiações e mediação, com leitura de público brasileiro e japonês.",sv4t:"Coordenação de equipes",sv4p:"Montagem e gestão de equipes de intérpretes para eventos de vários dias. Sócia na Uniplace e rede de profissionais para projetos maiores.",tagConf:"Conferências",tagLive:"Ao vivo",tagStage:"Palco",tagPanel:"Painéis",tagCeremony:"Cerimônias",tagTeam:"Equipes",tagDeleg:"Delegações",tagMulti:"Vários dias",trajKicker:"Trajetória",trajTitle:"Quem já confiou o palco e a palavra a ela",trajSub:"O currículo é o maior ativo da Rayanne. Nesta página ele aparece primeiro, antes de qualquer conversa.",e1p:"4 dias de tradução simultânea na Women's Week e acompanhamento da delegação do Sebrae MT. Um dos maiores palcos do mundo, em três idiomas.",e1tag:"Simultânea",e2p:"Intérprete e apresentadora oficial nas três edições. O principal encontro de negócios entre Brasil e Japão, conduzido por ela no palco.",e2tag:"MC Oficial",e3t:"Jogos Asiáticos 2026 & Para Games",e3p:"Meses de atuação como assistente de manager e suporte linguístico durante os Jogos Asiáticos e os Para Games.",e3tag:"Gestão",e4p:"Apresentadora bilíngue em eventos de empreendedorismo e cultura brasileira no Japão.",e4tag:"Apresentação",e5p:"Participações em podcasts da comunidade brasileira no Japão, falando sobre carreira, idioma e vida entre duas culturas.",aboutKicker:"Sobre",aboutTitle:"Brasileira criada no Japão. Japonesa na precisão, brasileira na conexão.",aboutP:"Com mais de 30 anos vivendo no Japão, Rayanne não traduz só o idioma. Ela traduz intenção, formalidade e contexto, aquilo que decide uma negociação e que não está no dicionário. Base em Toyohashi (Aichi), atendimento em todo o Japão.",ab1:"Trilíngue nativa de contexto: português, japonês e inglês",ab2:"Intérprete empresarial freelancer, com marca pessoal",ab3:"Sócia na Uniplace, para projetos com equipe",ab4:"Cerimonialista e MC para eventos de todos os portes",howKicker:"Como funciona",howTitle:"Da primeira conversa ao dia do evento, sem vai e vem desnecessário",st1t:"Você conta o que precisa",st1p:"Data, local, idiomas e tipo de evento. Pode ser por aqui, em 2 minutos, sem precisar explicar tudo no chat.",st2t:"Briefing e preparo",st2p:"Rayanne estuda pauta, glossário e roteiro. Para simultânea e palco, o preparo é o que garante naturalidade na hora.",st3t:"Execução no dia",st3p:"Pontualidade japonesa e presença de palco. Você cuida do evento, ela cuida para todo mundo se entender.",contactKicker:"Contato",contactTitle:"Tem um evento, reunião ou delegação chegando?",contactP:"Preencha ao lado e a mensagem chega pronta para a Rayanne. É exatamente o que esta página resolve: o cliente já chega sabendo o serviço, a data e o idioma. Sem ela precisar explicar tudo do zero.",contactLoc:"atende todo o Japão",contactNote:"Prévia demonstrativa criada pela Everpeak Digital / Nuvio a partir das informações públicas e da conversa com a Rayanne. As fotos são do Instagram dela. Telefone e e-mail entram na versão final com a aprovação dela.",fName:"Seu nome / empresa",fType:"O que você precisa?",o1:"Interpretação empresarial",o2:"Tradução simultânea",o3:"Apresentadora / MC bilíngue",o4:"Equipe de intérpretes / delegação",o5:"Outro",fDetails:"Data, local e idiomas",fBtn:"Montar mensagem e abrir o Instagram →",foot:"Intérprete Empresarial & MC Bilíngue • Toyohashi, Japão",foot2:"Prévia de landing page • Everpeak Digital / Nuvio"},
+  jp:{brandSub:"通訳 • バイリンガルMC • 豊橋、日本",eyebrow:"ポルトガル語 • 日本語 • English — 日本全国対応",h1:'あなたのメッセージを、<em>壁なく</em> ブラジルと日本の間で。',lead:"日本在住30年以上の企業通訳・バイリンガル司会者。企業、代表団、イベントを3言語で本当に伝わる形にします。",cta1:"Instagramで見積もりを依頼 →",cta2:"実績を見る",s1:"日本在住年数",s2:"対応言語",s3:"拠点 • 全国対応",cardTitle:"Expo 2025 大阪 • Business Connection • アジア競技大会",cardSub:"同時通訳と公式司会",cardPill:"PT / JP / EN",imgNote:"イベントで活躍するRayanne本人の実写動画です：ステージ、舞台裏、同時通訳ブース。",galKicker:"活動の様子",galTitle:"ステージとブースでのRayanne",galSub:"本人のInstagramからの実写真：イベントのステージ、同時通訳ブース、その舞台裏。",capExpo:"Expo 2025 大阪 — Women's Week",capBC:"Business Connection — 公式司会",capBC2:"Business Connection — メインステージ",capCabine:"同時通訳ブース",galSrc:"写真：Instagram @rayannekikuti。タップすると元の投稿が開きます。",logosTitle:"主な実績",servKicker:"サービス",servTitle:"言葉を訳すだけではない。会話を成立させる仕事です。",servSub:"今は問い合わせのたびに一つひとつ説明が必要ですが、このページでは数秒でサービスが伝わります。",sv1t:"企業通訳",sv1p:"会議、交渉、工場見学、経営層・代表団のアテンド。逐次通訳・ウィスパリング、対面・オンライン、両国の文化背景まで含めて対応。",sv2t:"同時通訳",sv2p:"会議、セミナー、生配信向け。ブースとステージの経験、用語集と台本の事前準備を行います。",sv3t:"バイリンガル司会 / MC",sv3p:"2〜3言語でイベントの流れを止めない進行。開会、パネル、表彰、モデレーションに対応。",sv4t:"通訳チームのコーディネート",sv4p:"複数日にわたるイベント向けに通訳チームを編成・運営。Uniplaceのパートナーとして大規模案件にも対応。",tagConf:"会議",tagLive:"ライブ",tagStage:"ステージ",tagPanel:"パネル",tagCeremony:"式典",tagTeam:"チーム",tagDeleg:"代表団",tagMulti:"複数日",trajKicker:"実績",trajTitle:"ステージと発言を任されてきた場所",trajSub:"経歴こそが最大の強みです。このページでは会話の前に、まず実績が伝わります。",e1p:"Women's Weekで4日間の同時通訳と、Sebrae MT代表団のアテンドを担当。世界最大級の舞台を3言語で。",e1tag:"同時通訳",e2p:"3回すべてで通訳と公式司会を担当。ブラジルと日本をつなぐ最大のビジネスイベントをステージで進行。",e2tag:"公式MC",e3t:"アジア競技大会2026 & パラゲームズ",e3p:"数か月にわたりマネージャーアシスタントと言語サポートを担当。",e3tag:"運営",e4p:"起業とブラジル文化のイベントでバイリンガル司会を担当。",e4tag:"司会",e5p:"在日ブラジル人コミュニティのポッドキャストに出演し、キャリアと言語、二つの文化の間で生きることについて発信。",aboutKicker:"プロフィール",aboutTitle:"日本で育ったブラジル人。日本の正確さと、ブラジルのつながる力。",aboutP:"日本在住30年以上。Rayanneが訳すのは言語だけではありません。意図、丁寧さ、文脈、交渉を決める辞書にない部分まで訳します。愛知県豊橋市拠点、全国対応。",ab1:"文脈までネイティブなトリリンガル：ポルトガル語、日本語、英語",ab2:"個人ブランドで活動するフリーランス企業通訳",ab3:"チーム案件に対応するUniplaceのパートナー",ab4:"あらゆる規模のイベントに対応する司会・MC",howKicker:"流れ",howTitle:"最初の相談から当日まで、無駄な往復なしで",st1t:"必要なことを教えてください",st1p:"日程、場所、言語、イベントの種類。チャットで全部説明しなくても、ここから2分で伝えられます。",st2t:"ブリーフィングと準備",st2p:"議題、用語集、台本を事前に確認。同時通訳とステージの自然さは準備で決まります。",st3t:"当日の実施",st3p:"日本の時間感覚とステージでの存在感。あなたはイベントに集中し、意思疎通はRayanneが担います。",contactKicker:"お問い合わせ",contactTitle:"イベント、会議、代表団の予定はありますか？",contactP:"右のフォームを入力すると、Rayanneへそのまま送れるメッセージが完成します。このページが解決するのはまさにそれです。",contactLoc:"日本全国対応",contactNote:"Everpeak Digital / Nuvioが公開情報とRayanne本人との会話をもとに作成したデモ版です。写真は本人のInstagramのものです。電話とメールは本人の承認後に最終版へ掲載します。",fName:"お名前 / 会社名",fType:"必要なサービスは？",o1:"企業通訳",o2:"同時通訳",o3:"バイリンガル司会 / MC",o4:"通訳チーム / 代表団対応",o5:"その他",fDetails:"日程、場所、言語",fBtn:"メッセージを作成してInstagramを開く →",foot:"企業通訳 & バイリンガルMC • 豊橋、日本",foot2:"ランディングページ プレビュー • Everpeak Digital / Nuvio"},
+  en:{brandSub:"Interpreter • Bilingual MC • Toyohashi, Japan",eyebrow:"Portuguese • Japanese • English — across Japan",h1:'Your message, <em>without barriers</em> between Brazil and Japan.',lead:"Business interpreter and bilingual presenter with over 30 years in Japan. For companies, delegations and events that need to be truly understood, in three languages.",cta1:"Request a quote on Instagram →",cta2:"See where she has worked",s1:"years in Japan",s2:"working languages",s3:"base • serves all Japan",cardTitle:"Expo 2025 Osaka • Business Connection • Asian Games",cardSub:"Simultaneous interpretation and official presenting",cardPill:"PT / JP / EN",imgNote:"Real video of Rayanne at work at events: stage, backstage and the interpretation booth.",galKicker:"In action",galTitle:"Rayanne in action",galSub:"Real photos from her Instagram: stages, the simultaneous interpretation booth and behind the scenes of the events she hosts.",capExpo:"Expo 2025 Osaka — Women's Week",capBC:"Business Connection — official host",capBC2:"Business Connection — main stage",capCabine:"Simultaneous interpretation booth",galSrc:"Photos: @rayannekikuti on Instagram. Tap a photo to see the original post.",logosTitle:"Where Rayanne has worked",servKicker:"Services",servTitle:"Not just translating words. Making the conversation happen.",servSub:"Today every inquiry means explaining everything one by one in chat. Here, clients understand in seconds and reach out already knowing what they need.",sv1t:"Business interpretation",sv1p:"Meetings, negotiations, technical visits and executive/delegation support. Consecutive and whispered, in person or online, with cultural context from both countries.",sv2t:"Simultaneous translation",sv2p:"For conferences, seminars and live broadcasts. Booth and stage experience, with glossary and script preparation in advance.",sv3t:"Bilingual presenter / MC",sv3p:"Hosting events in two or three languages without losing the pace of the stage. Openings, panels, awards and moderation, reading both Brazilian and Japanese audiences.",sv4t:"Interpreter team coordination",sv4p:"Building and managing interpreter teams for multi-day events. Partner at Uniplace, with a network for larger projects.",tagConf:"Conferences",tagLive:"Live",tagStage:"Stage",tagPanel:"Panels",tagCeremony:"Ceremonies",tagTeam:"Teams",tagDeleg:"Delegations",tagMulti:"Multi-day",trajKicker:"Track record",trajTitle:"Who has trusted her with the stage and the word",trajSub:"Her résumé is her strongest asset. On this page it comes first, before any conversation.",e1p:"4 days of simultaneous translation at Women's Week and support for the Sebrae MT delegation. One of the world's biggest stages, in three languages.",e1tag:"Simultaneous",e2p:"Interpreter and official presenter in all three editions. The main Brazil-Japan business meeting, hosted by her on stage.",e2tag:"Official MC",e3t:"Asian Games 2026 & Para Games",e3p:"Months working as assistant manager and language support during the Asian Games and Para Games.",e3tag:"Management",e4p:"Bilingual presenter at entrepreneurship and Brazilian culture events in Japan.",e4tag:"Presenting",e5p:"Guest on Brazilian community podcasts in Japan, talking about career, language and life between two cultures.",aboutKicker:"About",aboutTitle:"Brazilian raised in Japan. Japanese precision, Brazilian connection.",aboutP:"With over 30 years living in Japan, Rayanne translates more than language. She translates intent, formality and context, what decides a negotiation and is not in any dictionary. Based in Toyohashi (Aichi), serving all of Japan.",ab1:"Context-native trilingual: Portuguese, Japanese and English",ab2:"Freelance business interpreter with a personal brand",ab3:"Partner at Uniplace, for team projects",ab4:"Ceremony host and MC for events of all sizes",howKicker:"How it works",howTitle:"From first contact to event day, without unnecessary back-and-forth",st1t:"Tell what you need",st1p:"Date, place, languages and event type. Right here, in 2 minutes, without explaining everything in chat.",st2t:"Briefing and prep",st2p:"Rayanne studies the agenda, glossary and script. For simultaneous and stage work, preparation is what makes it sound natural.",st3t:"Delivery on the day",st3p:"Japanese punctuality and stage presence. You run the event, she makes sure everyone understands each other.",contactKicker:"Contact",contactTitle:"Have an event, meeting or delegation coming up?",contactP:"Fill in the form and the message arrives ready for Rayanne. That is exactly what this page solves: clients arrive already knowing the service, date and language.",contactLoc:"serves all of Japan",contactNote:"Demonstration preview created by Everpeak Digital / Nuvio from public information and a conversation with Rayanne. Photos are from her Instagram. Phone and email will be added to the final version with her approval.",fName:"Your name / company",fType:"What do you need?",o1:"Business interpretation",o2:"Simultaneous translation",o3:"Bilingual presenter / MC",o4:"Interpreter team / delegation",o5:"Other",fDetails:"Date, place and languages",fBtn:"Build message and open Instagram →",foot:"Business Interpreter & Bilingual MC • Toyohashi, Japan",foot2:"Landing page preview • Everpeak Digital / Nuvio"}
+};
+let cur='pt';
+function setLang(l){
+  cur=l;
+  document.querySelectorAll('[data-lang]').forEach(b=>b.classList.toggle('active', b.dataset.lang===l));
+  document.querySelectorAll('[data-i18n]').forEach(el=>{
+    const k=el.dataset.i18n; if(dict[l] && dict[l][k]!==undefined) el.innerHTML=dict[l][k];
+  });
+  document.documentElement.lang = l==='jp'?'ja':(l==='en'?'en':'pt-BR');
+}
+document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.lang)));
+const heroVideo=document.querySelector('.hero-img video');
+if(heroVideo && window.matchMedia('(prefers-reduced-motion: reduce)').matches){ heroVideo.removeAttribute('autoplay'); heroVideo.pause(); heroVideo.setAttribute('controls',''); }
+document.getElementById('quoteForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  const name=document.getElementById('name').value.trim();
+  const type=document.getElementById('type').value;
+  const details=document.getElementById('details').value.trim();
+  const msg = cur==='jp' ? `こんにちは、Rayanneさん。${name}です。${type}について相談したいです。${details}` : cur==='en' ? `Hello Rayanne, I'm ${name}. I'd like to ask about: ${type}. ${details}` : `Olá, Rayanne! Sou ${name}. Quero pedir um orçamento de: ${type}. ${details}`;
+  const res=document.getElementById('formResult');
+  res.textContent = (cur==='jp'?'メッセージを作成しました。Instagramが開きます： ':'Mensagem pronta. Abrindo o Instagram: ') + msg;
+  if(navigator.clipboard) navigator.clipboard.writeText(msg).catch(()=>{});
+  window.open('https://www.instagram.com/rayannekikuti','_blank');
+});
+</script>
+</body>
+</html>
