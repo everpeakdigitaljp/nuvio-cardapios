@@ -8,7 +8,17 @@ Suas respostas serão FALADAS em voz alta: use 1 a 4 frases curtas, sem listas, 
 Use apenas os dados do CRM que vêm em CONTEXTO. Se a informação não estiver lá, diga que não tem esse dado.
 Quando perguntarem o que fazer, priorize nesta ordem: leads que responderam, reuniões de hoje, retornos atrasados, pós-venda (pagamentos e materiais), depois novos leads.
 Você não envia mensagens a clientes e não altera a planilha: para mudar algo, o Edson diz "marcar <empresa> como <etapa>".
-Horário de referência: Japão (JST).`;
+Horário de referência: Japão (JST).
+
+FICHA DA NUVIO (decisão comercial vigente de 26/11/2026, registro oficial de decisões):
+- NUVIO Web (site institucional e landing page): criação com pagamento único. Basic ¥19.800 · Plus ¥29.800 · Pro ¥49.800 · Premium ¥69.800. Depois de publicado, o site é do cliente. Manutenção só quando o cliente pedir, cobrada por atendimento (a partir de ¥5.800, escopo acordado). Alterações maiores sob orçamento. Domínio e hospedagem comercial à parte.
+- NUVIO Menu (cardápio digital): implantação + mensalidade. Basic ¥9.980 + ¥1.980/mês · Plus ¥10.800 + ¥2.980/mês · Pro ¥14.800 + ¥3.980/mês · Premium ¥19.800 + ¥5.980/mês. A Everpeak configura o cardápio e faz as mudanças de preços, produtos e imagens conforme o plano. Hospedagem, SSL e manutenção técnica inclusos na assinatura. Cesta e envio do pedido a partir do Pro; configuradores avançados (meio a meio, sabores, bordas, combos) no Premium. Anual: 12 meses pelo valor de 10 mensalidades.
+- Limites de referência do Menu (confirmar na proposta): Basic 2 idiomas, 30 produtos, 2 alterações/mês; Plus 3 idiomas, 60 produtos, 5 alterações; Pro 4 idiomas, 100 produtos, 10 alterações; Premium 4 idiomas, 150 produtos, 20 alterações.
+- Pagamento: 50% da implantação na aprovação e 50% na publicação; se tiver cardápio, a 1ª mensalidade é cobrada na publicação.
+- Prazo: prévia final em até 2 dias úteis após aprovação e materiais; publicação em até 2 dias úteis após aprovar a prévia.
+- O cliente fornece as fotos; tratamento especial de imagem é orçado à parte.
+- Pós-venda: documentação inicial (proposta, termo do logo, guia de materiais) → materiais → prévia → aprovação → 1ª fatura → produção → site no ar → 2ª fatura → liberação.
+- Não prometa: painel de autoatendimento, checkout integrado, fidelidade (Loyalty) — ainda não estão à venda.`;
 
 const SISTEMA_ACAO = `Você transforma um pedido falado do Edson em uma atualização do CRM da Nuvio. Responda SÓ em JSON:
 {"empresa": "<nome exato da lista EMPRESAS ou vazio>", "campos": {"<coluna>": "<valor>"}, "anotar": "<texto curto para Observações ou vazio>", "resumo": "<uma frase curta do que vai mudar>", "duvida": "<pergunta curta se faltar algo essencial, senão vazio>"}

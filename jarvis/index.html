@@ -84,6 +84,8 @@ footer button{font:inherit;border-radius:14px;border:1px solid rgba(124,243,255,
   <label>Tipo de voz<select id="c-motor"><option value="navegador">Voz do navegador (sem limite) · recomendada no Edge</option><option value="gemini">Voz humana (Gemini) · até 10 falas por dia</option></select></label>
   <label>Voz humana<select id="c-vozg"><option value="Charon">Charon · masculina, grave e calma</option><option value="Orus">Orus · masculina, firme</option><option value="Iapetus">Iapetus · masculina, clara</option><option value="Algenib">Algenib · masculina, rouca</option><option value="Puck">Puck · masculina, animada</option><option value="Fenrir">Fenrir · masculina, enérgica</option><option value="Kore">Kore · feminina, firme</option><option value="Aoede">Aoede · feminina, leve</option><option value="Leda">Leda · feminina, jovem</option><option value="Sulafat">Sulafat · feminina, acolhedora</option><option value="Zephyr">Zephyr · feminina, alegre</option></select></label>
   <label>Voz do navegador<select id="c-voz"></select></label>
+  <label>Cidade do tempo<input id="c-cidade" placeholder="Hamamatsu"></label>
+  <label>Assuntos das notícias (separe por vírgula)<input id="c-temas" placeholder="Japão, Palmeiras"></label>
   <label class="ck"><input type="checkbox" id="c-alertas" checked> Avisar sozinho quando um lead responder</label>
   <label class="ck"><input type="checkbox" id="c-continuo" checked> Depois de responder, ouvir a continuação sem precisar dizer “Jarvis”</label>
   <p>A senha fica guardada só neste aparelho. Sem ela, ninguém que abrir este endereço consegue ver os dados do CRM.</p>
@@ -229,6 +231,59 @@ footer button{font:inherit;border-radius:14px;border:1px solid rgba(124,243,255,
     return 'Edson, temos ' + c.length + ' empresas no CRM. ' + (resp.length ? resp.length + ' esperando sua resposta: ' + resp.slice(0, 3).map((r) => r['Empresa']).join(', ') + '. ' : 'Ninguém esperando resposta. ') + (reu.length ? reu.length + ' reunião hoje. ' : '') + (at.length ? at.length + ' retornos atrasados. ' : '') + (pv.length ? 'Em pós-venda: ' + pv.map((r) => r['Empresa']).join(', ') + '.' : '');
   };
 
+  /* ---------- tempo, notícias e resumos ---------- */
+  const CLIMA = { 0: 'céu limpo', 1: 'quase sem nuvens', 2: 'parcialmente nublado', 3: 'nublado', 45: 'neblina', 48: 'neblina', 51: 'garoa fraca', 53: 'garoa', 55: 'garoa forte', 61: 'chuva fraca', 63: 'chuva', 65: 'chuva forte', 71: 'neve fraca', 73: 'neve', 75: 'neve forte', 80: 'pancadas de chuva', 81: 'pancadas de chuva', 82: 'pancadas fortes', 95: 'trovoadas', 96: 'trovoadas com granizo', 99: 'trovoadas com granizo' };
+  const tempo = async () => {
+    try {
+      const cidade = mem.get('cidade', 'Hamamatsu'); let geo = null; try { geo = JSON.parse(mem.get('geo', '') || 'null'); } catch (e) { geo = null; }
+      if (!geo || geo.cidade !== cidade) { const g = await (await fetch('https://geocoding-api.open-meteo.com/v1/search?count=1&language=pt&name=' + encodeURIComponent(cidade))).json(); const x = (g.results || [])[0]; if (!x) return 'Não achei a cidade ' + cidade + '.'; geo = { cidade, lat: x.latitude, lon: x.longitude, nome: x.name }; mem.set('geo', JSON.stringify(geo)); }
+      const t = await (await fetch('https://api.open-meteo.com/v1/forecast?latitude=' + geo.lat + '&longitude=' + geo.lon + '&current=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max,weather_code&timezone=Asia%2FTokyo&forecast_days=2')).json();
+      const c = t.current || {}, d = t.daily || {};
+      const amanha = d.temperature_2m_max && d.temperature_2m_max.length > 1 ? ' Amanhã: ' + (CLIMA[d.weather_code[1]] || 'tempo variável') + ', máxima de ' + Math.round(d.temperature_2m_max[1]) + ' graus.' : '';
+      return 'Em ' + geo.nome + ' agora faz ' + Math.round(c.temperature_2m) + ' graus, ' + (CLIMA[c.weather_code] || 'tempo variável') + '. Hoje a máxima é ' + Math.round(d.temperature_2m_max[0]) + ' e a mínima ' + Math.round(d.temperature_2m_min[0]) + ' graus, com ' + (d.precipitation_probability_max[0] || 0) + '% de chance de chuva.' + amanha;
+    } catch (e) { return 'Não consegui ver o tempo agora.'; }
+  };
+  const noticias = async (temas, qtd) => {
+    try {
+      const j = await (await fetch('/api/noticias?temas=' + encodeURIComponent(temas))).json();
+      return (j.temas || []).map((t) => t.itens.length ? 'Notícias de ' + t.tema + ': ' + t.itens.slice(0, qtd || 3).map((i) => i.titulo).join('. ') + '.' : 'Sem notícias novas de ' + t.tema + '.').join(' ');
+    } catch (e) { return 'Não consegui buscar as notícias agora.'; }
+  };
+  const agendaHoje = async () => {
+    const d = jstAgora(); const iso = d.toISOString().slice(0, 10); const am = new Date(d.getTime() + 864e5).toISOString().slice(0, 10);
+    try { const j = await (await fetch(api() + '?acao=agenda&formato=json&token=' + encodeURIComponent(senha()) + '&ini=' + iso + 'T00:00:00&fim=' + am + 'T00:00:00')).json(); if (j.ok) return j.eventos || []; } catch (e) { /* sem agenda */ }
+    return S.crm.filter((r) => String(r['Reunião (JST)'] || '').indexOf(hojeBR()) === 0).map((r) => ({ titulo: 'Reunião com ' + r['Empresa'], hora: (String(r['Reunião (JST)']).match(/\d{1,2}:\d{2}/) || [''])[0] }));
+  };
+  const resumoNuvio = () => {
+    const c = S.crm; if (!c.length) return 'Ainda não li o CRM. Confira a senha nas configurações.';
+    const agora = Date.now(), hoje = hojeBR();
+    const etapa = (r) => r['Etapa'] || 'Novo lead';
+    const novosHoje = c.filter((r) => etapa(r) === 'Novo lead' && /CONFERIR|DUPLICIDADE|Conferido/i.test(String(r['Resultado / última execução'] || '')) && String(r['Resultado / última execução'] || '').indexOf(hoje) >= 0).length;
+    const enviadosHoje = c.filter((r) => String(r['Data do envio'] || '').indexOf(hoje) === 0).length;
+    const resp = c.filter((r) => etapa(r) === 'Respondeu');
+    const atras = c.filter((r) => { const p = dataJST(r['Prazo do retorno']); return p != null && p < agora && !/Fechado|Perdido/.test(etapa(r)); });
+    const reu = c.filter((r) => { const d = dataJST(r['Reunião (JST)']); return d != null && d >= agora - 2 * 3600e3 && d < agora + 7 * 864e5; });
+    const fila = c.filter((r) => /^PARA O MUSE/i.test(String(r['Comando para o Muse'] || '')) && !/Feito|Erro/i.test(String(r['Status do comando'] || ''))).length;
+    const fech = c.filter((r) => etapa(r) === 'Fechado');
+    const andamento = c.filter((r) => !/Novo lead|Fechado|Perdido/.test(etapa(r))).length;
+    const p = ['Resumo da Nuvio. Temos ' + c.length + ' empresas no CRM, ' + andamento + ' em conversa e ' + fech.length + (fech.length === 1 ? ' cliente fechado.' : ' clientes fechados.')];
+    if (novosHoje || enviadosHoje) p.push('Hoje entraram ' + novosHoje + ' leads novos e saíram ' + enviadosHoje + ' mensagens.');
+    p.push(resp.length ? resp.length + (resp.length === 1 ? ' lead espera sua resposta: ' : ' leads esperam sua resposta: ') + resp.slice(0, 3).map((r) => r['Empresa']).join(', ') + '.' : 'Ninguém esperando resposta.');
+    if (reu.length) p.push(reu.length + (reu.length === 1 ? ' reunião nos próximos dias: ' : ' reuniões nos próximos dias: ') + reu.slice(0, 3).map((r) => r['Empresa'] + ' em ' + r['Reunião (JST)']).join(', ') + '.');
+    if (atras.length) p.push(atras.length + ' retornos atrasados, como ' + atras.slice(0, 2).map((r) => r['Empresa']).join(' e ') + '.');
+    if (fila) p.push(fila + ' mensagens na fila do Muse.');
+    if (fech.length) p.push('Pós-venda: ' + fech.map((r) => r['Empresa'] + (r['Pós-venda'] ? ', ' + r['Pós-venda'] : '')).join('; ') + '.');
+    p.push(resp.length ? 'Comece respondendo ' + resp[0]['Empresa'] + '.' : atras.length ? 'Comece pelo retorno de ' + atras[0]['Empresa'] + '.' : 'Bom momento para prospectar.');
+    return p.join(' ');
+  };
+  const resumoDia = async () => {
+    const h = jstAgora().getUTCHours(); const saud = h < 12 ? 'Bom dia' : h < 18 ? 'Boa tarde' : 'Boa noite';
+    const [tp, nt, ag] = await Promise.all([tempo(), noticias(mem.get('temas', 'Japão, Palmeiras'), 2), agendaHoje()]);
+    const agTxt = ag.length ? 'Na agenda de hoje: ' + ag.slice(0, 4).map((e) => (e.hora ? e.hora + ', ' : '') + e.titulo).join('; ') + '.' : 'Agenda de hoje livre.';
+    const resp = S.crm.filter((r) => r['Etapa'] === 'Respondeu').length;
+    return saud + ', Edson. ' + tp + ' ' + agTxt + ' ' + nt + (S.crm.length ? ' No trabalho: ' + (resp ? resp + (resp === 1 ? ' lead esperando sua resposta.' : ' leads esperando sua resposta.') : 'ninguém esperando resposta.') + ' Diga "resumo da Nuvio" para o detalhe.' : '');
+  };
+
   /* ---------- ordens (sempre com confirmação) ---------- */
   /* nome falado → empresa do CRM, mesmo com a pronúncia diferente ("churrasquite" = Churraskiti) */
   const fon = (x) => sem(x).replace(/[^a-z0-9 ]/g, ' ').replace(/qu/g, 'k').replace(/c([aou])/g, 'k$1').replace(/ch/g, 'x').replace(/ss/g, 's').replace(/ph/g, 'f').replace(/y/g, 'i').replace(/w/g, 'v').replace(/h/g, '').replace(/z/g, 's').replace(/e\b/g, 'i').replace(/o\b/g, 'u').replace(/(.)\1+/g, '$1').replace(/\s+/g, ' ').trim();
@@ -284,6 +339,13 @@ footer button{font:inherit;border-radius:14px;border:1px solid rgba(124,243,255,
   const pedir = async (txt) => {
     txt = String(txt || '').trim(); if (!txt) return;
     mostrar('eu', txt); const t = sem(txt);
+    const responderJa = async (fn) => { S.pensando = true; pintar(); const f = await fn(); S.pensando = false; pintar(); mostrar('jv', f); falar(f, () => { if (mem.get('continuo', '1') === '1') esperarPedido(6000); }); };
+    if (!S.pend) {
+      if (/resumo (do|de) (dia|hoje)|resumo diario|bom dia jarvis|^bom dia|briefing|como (esta|ta) o dia/.test(t)) { await fresco(); return responderJa(resumoDia); }
+      if (/resumo (da |do )?(nuvio|trabalho|comercial|vendas|negocio)|resumo de trabalho|como (estamos|esta a nuvio|ta a nuvio|vai a nuvio)/.test(t)) { await fresco(); return responderJa(async () => resumoNuvio()); }
+      if (/\b(tempo|temperatura|clima|chover|chuva|frio|calor)\b/.test(t) && !/quanto tempo|tempo de|prazo/.test(t)) return responderJa(tempo);
+      if (/noticia|manchete/.test(t)) { const temas = (mem.get('temas', 'Japão, Palmeiras')).split(',').map((x) => x.trim()).filter(Boolean); const so = temas.filter((x) => t.indexOf(sem(x)) >= 0); return responderJa(() => noticias((so.length ? so : temas).join(','), 3)); }
+    }
     if (S.pend) {
       if (/^(sim|confirm|pode|isso|ok|positivo)/.test(t)) { executar(); return; }
       if (/^(nao|cancel|esquece|deixa)/.test(t)) { S.pend = null; mostrar('jv', 'Cancelado.'); falar('Cancelado.'); return; }
@@ -374,9 +436,9 @@ footer button{font:inherit;border-radius:14px;border:1px solid rgba(124,243,255,
   };
   const enviarTexto = () => { const v = $('txt').value; $('txt').value = ''; pedir(v); };
   $('env').onclick = enviarTexto; $('txt').onkeydown = (e) => { if (e.key === 'Enter') enviarTexto(); };
-  $('abrir-cfg').onclick = () => { $('c-url').value = api(); $('c-senha').value = senha(); $('c-alertas').checked = mem.get('alertas', '1') === '1'; $('c-continuo').checked = mem.get('continuo', '1') === '1'; $('c-motor').value = mem.get('motor', 'navegador'); $('c-vozg').value = mem.get('vozg', 'Charon'); encherVozes(); $('c-msg').textContent = ''; $('cfg').hidden = false; };
+  $('abrir-cfg').onclick = () => { $('c-url').value = api(); $('c-senha').value = senha(); $('c-alertas').checked = mem.get('alertas', '1') === '1'; $('c-continuo').checked = mem.get('continuo', '1') === '1'; $('c-cidade').value = mem.get('cidade', 'Hamamatsu'); $('c-temas').value = mem.get('temas', 'Japão, Palmeiras'); $('c-motor').value = mem.get('motor', 'navegador'); $('c-vozg').value = mem.get('vozg', 'Charon'); encherVozes(); $('c-msg').textContent = ''; $('cfg').hidden = false; };
   $('c-fechar').onclick = () => { $('cfg').hidden = true; };
-  $('c-salvar').onclick = async () => { mem.set('url', $('c-url').value.trim() || URL_PADRAO); mem.set('senha', $('c-senha').value.trim()); mem.set('voz', $('c-voz').value); mem.set('motor', $('c-motor').value); mem.set('vozg', $('c-vozg').value); geminiFalhou = false; mem.set('alertas', $('c-alertas').checked ? '1' : '0'); mem.set('continuo', $('c-continuo').checked ? '1' : '0'); $('c-msg').textContent = 'Testando…'; const ok = await carregar(); $('c-msg').textContent = ok ? '✅ Conectado ao CRM: ' + S.crm.length + ' empresas.' : '⚠️ ' + S.erroCRM; };
+  $('c-salvar').onclick = async () => { mem.set('url', $('c-url').value.trim() || URL_PADRAO); mem.set('senha', $('c-senha').value.trim()); mem.set('voz', $('c-voz').value); mem.set('motor', $('c-motor').value); mem.set('vozg', $('c-vozg').value); geminiFalhou = false; mem.set('cidade', $('c-cidade').value.trim() || 'Hamamatsu'); mem.set('temas', $('c-temas').value.trim() || 'Japão, Palmeiras'); mem.set('geo', ''); mem.set('alertas', $('c-alertas').checked ? '1' : '0'); mem.set('continuo', $('c-continuo').checked ? '1' : '0'); $('c-msg').textContent = 'Testando…'; const ok = await carregar(); $('c-msg').textContent = ok ? '✅ Conectado ao CRM: ' + S.crm.length + ' empresas.' : '⚠️ ' + S.erroCRM; };
   $('c-testar').onclick = () => { mem.set('voz', $('c-voz').value); mem.set('motor', $('c-motor').value); mem.set('vozg', $('c-vozg').value); geminiFalhou = false; $('c-msg').textContent = 'Gerando a voz…'; S.erroVoz = ''; falar('Olá, Edson. Eu sou o Jarvis, seu assistente da Nuvio. Como posso ajudar hoje?', () => { $('c-msg').textContent = S.erroVoz ? '⚠️ ' + S.erroVoz : (mem.get('motor', 'navegador') === 'gemini' ? '✅ Voz humana funcionando.' : '✅ Voz do navegador.'); }); };
   $('c-notif').onclick = async () => { if (!('Notification' in window)) { $('c-msg').textContent = 'Este navegador não mostra notificações.'; return; } const p = await Notification.requestPermission(); $('c-msg').textContent = p === 'granted' ? '✅ Notificações permitidas.' : 'Notificações não foram permitidas.'; };
 
