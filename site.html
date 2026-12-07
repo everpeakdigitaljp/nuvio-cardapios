@@ -456,8 +456,13 @@ body.e-leve{--bg:#f6f2ea;--ink:#1f1d1a;--muted:#6d675e;--card:#fffdf8;--line:#e6
     var els = app.querySelectorAll('.rv');
     if (reduce || !('IntersectionObserver' in window)) { els.forEach(function (n) { n.classList.add('in'); }); }
     else {
-      var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+      /* threshold 0: no Chrome/Safari a proporção visível pode vir 0 mesmo com a seção na tela (corte do overflow-x do body),
+         e com 0.12 as seções nunca apareciam. A rede de segurança mostra tudo se o observador falhar. */
+      var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { threshold: 0, rootMargin: '0px 0px -40px 0px' });
       els.forEach(function (n, i) { n.style.transitionDelay = ((i % 3) * 90) + 'ms'; io.observe(n); });
+      var mostrarTudo = function () { els.forEach(function (n) { n.classList.add('in'); }); };
+      setTimeout(mostrarTudo, 3500);
+      window.addEventListener('beforeprint', mostrarTudo);
     }
     if (estilo === 'pop' && !reduce) {
       var hero = app.querySelector('.hero'), em = D.emojis || ['✨'];
