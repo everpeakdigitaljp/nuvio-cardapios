@@ -79,7 +79,9 @@ footer button{font:inherit;border-radius:14px;border:1px solid rgba(124,243,255,
   <h2>CONFIGURAR</h2>
   <label>Endereço do Apps Script (termina em /exec)<input id="c-url" placeholder="https://script.google.com/macros/s/…/exec"></label>
   <label>Senha do Jarvis (a mesma do Apps Script)<input id="c-senha" type="password" autocomplete="off"></label>
-  <label>Voz<select id="c-voz"></select></label>
+  <label>Tipo de voz<select id="c-motor"><option value="gemini">Voz humana (Gemini) · recomendada</option><option value="navegador">Voz do navegador</option></select></label>
+  <label>Voz humana<select id="c-vozg"><option value="Charon">Charon · masculina, grave e calma</option><option value="Orus">Orus · masculina, firme</option><option value="Iapetus">Iapetus · masculina, clara</option><option value="Algenib">Algenib · masculina, rouca</option><option value="Puck">Puck · masculina, animada</option><option value="Fenrir">Fenrir · masculina, enérgica</option><option value="Kore">Kore · feminina, firme</option><option value="Aoede">Aoede · feminina, leve</option><option value="Leda">Leda · feminina, jovem</option><option value="Sulafat">Sulafat · feminina, acolhedora</option><option value="Zephyr">Zephyr · feminina, alegre</option></select></label>
+  <label>Voz do navegador<select id="c-voz"></select></label>
   <label class="ck"><input type="checkbox" id="c-alertas" checked> Avisar sozinho quando um lead responder</label>
   <label class="ck"><input type="checkbox" id="c-continuo" checked> Depois de responder, ouvir a continuação sem precisar dizer “Jarvis”</label>
   <p>A senha fica guardada só neste aparelho. Sem ela, ninguém que abrir este endereço consegue ver os dados do CRM.</p>
@@ -126,9 +128,21 @@ footer button{font:inherit;border-radius:14px;border:1px solid rgba(124,243,255,
   const vozAtual = () => listaVozes().find((x) => x.name === mem.get('voz', '')) || listaVozes()[0] || null;
   const encherVozes = () => { const s = $('c-voz'); s.replaceChildren(new Option('Automática (a mais humana)', '')); listaVozes().forEach((x) => s.append(new Option((nota(x) >= 6 ? '★ ' : '') + x.name, x.name))); s.value = mem.get('voz', ''); };
   if (synth) { synth.onvoiceschanged = encherVozes; }
-  let depoisDeFalar = null;
-  const falar = (txt, depois) => {
+  let depoisDeFalar = null, audioAtual = null, geminiFalhou = false;
+  const terminarFala = () => { S.falando = false; pintar(); if (depoisDeFalar) { const f = depoisDeFalar; depoisDeFalar = null; f(); } retomarEscuta(); };
+  const falar = async (txt, depois) => {
     depoisDeFalar = depois || null;
+    if (audioAtual) { try { audioAtual.pause(); } catch (e) { /* ok */ } audioAtual = null; }
+    if (txt && mem.get('motor', 'gemini') === 'gemini' && !geminiFalhou) {
+      pararEscuta(); if (synth) synth.cancel(); S.falando = true; S.pensando = true; pintar();
+      try {
+        const r = await fetch('/api/voz', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ texto: String(txt), voz: mem.get('vozg', 'Charon') }) });
+        if (!r.ok) { const j = await r.json().catch(() => ({})); throw new Error(j.erro === 'sem_chave' ? 'falta a chave do Gemini na Vercel' : (j.detalhe || j.erro || r.status)); }
+        const url = URL.createObjectURL(await r.blob()); const a = new Audio(url); audioAtual = a; S.pensando = false; pintar();
+        a.onended = a.onerror = () => { URL.revokeObjectURL(url); audioAtual = null; terminarFala(); };
+        await a.play(); return;
+      } catch (e) { if (!(e && e.name === 'NotAllowedError')) geminiFalhou = true; S.pensando = false; S.falando = false; pintar(); dica('Voz humana indisponível (' + (e.message || e) + '). Usando a voz do navegador.'); }
+    }
     if (!synth || !txt) { if (depoisDeFalar) { const f = depoisDeFalar; depoisDeFalar = null; f(); } return; }
     synth.cancel(); pararEscuta();
     const v = vozAtual();
@@ -285,14 +299,14 @@ footer button{font:inherit;border-radius:14px;border:1px solid rgba(124,243,255,
   orb.onclick = async () => {
     S.ligado = !S.ligado; pintar();
     if (S.ligado) { parado = false; iniciarEscuta(); const ok = await carregar(); const f = ok ? 'Jarvis online. ' + respostaPronta() : 'Jarvis online. Coloque a senha nas configurações para eu ler o CRM.'; mostrar('jv', f); falar(f); dica('Diga “Jarvis” e o pedido. Ex.: “Jarvis, o que eu faço primeiro hoje?”'); }
-    else { pararEscuta(); if (synth) synth.cancel(); S.aguardando = 0; pintar(); dica('Desligado. Toque no orbe para ligar.'); }
+    else { pararEscuta(); if (synth) synth.cancel(); if (audioAtual) { try { audioAtual.pause(); } catch (e) { /* ok */ } audioAtual = null; } S.aguardando = 0; pintar(); dica('Desligado. Toque no orbe para ligar.'); }
   };
   const enviarTexto = () => { const v = $('txt').value; $('txt').value = ''; pedir(v); };
   $('env').onclick = enviarTexto; $('txt').onkeydown = (e) => { if (e.key === 'Enter') enviarTexto(); };
-  $('abrir-cfg').onclick = () => { $('c-url').value = api(); $('c-senha').value = senha(); $('c-alertas').checked = mem.get('alertas', '1') === '1'; $('c-continuo').checked = mem.get('continuo', '1') === '1'; encherVozes(); $('c-msg').textContent = ''; $('cfg').hidden = false; };
+  $('abrir-cfg').onclick = () => { $('c-url').value = api(); $('c-senha').value = senha(); $('c-alertas').checked = mem.get('alertas', '1') === '1'; $('c-continuo').checked = mem.get('continuo', '1') === '1'; $('c-motor').value = mem.get('motor', 'gemini'); $('c-vozg').value = mem.get('vozg', 'Charon'); encherVozes(); $('c-msg').textContent = ''; $('cfg').hidden = false; };
   $('c-fechar').onclick = () => { $('cfg').hidden = true; };
-  $('c-salvar').onclick = async () => { mem.set('url', $('c-url').value.trim() || URL_PADRAO); mem.set('senha', $('c-senha').value.trim()); mem.set('voz', $('c-voz').value); mem.set('alertas', $('c-alertas').checked ? '1' : '0'); mem.set('continuo', $('c-continuo').checked ? '1' : '0'); $('c-msg').textContent = 'Testando…'; const ok = await carregar(); $('c-msg').textContent = ok ? '✅ Conectado ao CRM: ' + S.crm.length + ' empresas.' : '⚠️ Não consegui ler o CRM. Confira o endereço e a senha.'; };
-  $('c-testar').onclick = () => { mem.set('voz', $('c-voz').value); falar('Olá, Edson. Eu sou o Jarvis, seu assistente da Nuvio.'); };
+  $('c-salvar').onclick = async () => { mem.set('url', $('c-url').value.trim() || URL_PADRAO); mem.set('senha', $('c-senha').value.trim()); mem.set('voz', $('c-voz').value); mem.set('motor', $('c-motor').value); mem.set('vozg', $('c-vozg').value); geminiFalhou = false; mem.set('alertas', $('c-alertas').checked ? '1' : '0'); mem.set('continuo', $('c-continuo').checked ? '1' : '0'); $('c-msg').textContent = 'Testando…'; const ok = await carregar(); $('c-msg').textContent = ok ? '✅ Conectado ao CRM: ' + S.crm.length + ' empresas.' : '⚠️ Não consegui ler o CRM. Confira o endereço e a senha.'; };
+  $('c-testar').onclick = () => { mem.set('voz', $('c-voz').value); mem.set('motor', $('c-motor').value); mem.set('vozg', $('c-vozg').value); geminiFalhou = false; falar('Olá, Edson. Eu sou o Jarvis, seu assistente da Nuvio. Como posso ajudar hoje?'); };
   $('c-notif').onclick = async () => { if (!('Notification' in window)) { $('c-msg').textContent = 'Este navegador não mostra notificações.'; return; } const p = await Notification.requestPermission(); $('c-msg').textContent = p === 'granted' ? '✅ Notificações permitidas.' : 'Notificações não foram permitidas.'; };
 
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('/jarvis/sw.js', { scope: '/jarvis/' }).catch(() => {});
