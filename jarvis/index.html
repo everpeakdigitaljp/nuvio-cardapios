@@ -230,11 +230,42 @@ footer button{font:inherit;border-radius:14px;border:1px solid rgba(124,243,255,
   };
 
   /* ---------- ordens (sempre com confirmação) ---------- */
+  /* nome falado → empresa do CRM, mesmo com a pronúncia diferente ("churrasquite" = Churraskiti) */
+  const fon = (x) => sem(x).replace(/[^a-z0-9 ]/g, ' ').replace(/qu/g, 'k').replace(/c([aou])/g, 'k$1').replace(/ch/g, 'x').replace(/ss/g, 's').replace(/ph/g, 'f').replace(/y/g, 'i').replace(/w/g, 'v').replace(/h/g, '').replace(/z/g, 's').replace(/e\b/g, 'i').replace(/o\b/g, 'u').replace(/(.)\1+/g, '$1').replace(/\s+/g, ' ').trim();
+  const lev = (x, y) => { const m = x.length, n = y.length; if (!m || !n) return Math.max(m, n); let ant = Array.from({ length: n + 1 }, (_, j) => j); for (let i = 1; i <= m; i++) { const at = [i]; for (let j = 1; j <= n; j++) at[j] = Math.min(ant[j] + 1, at[j - 1] + 1, ant[j - 1] + (x[i - 1] === y[j - 1] ? 0 : 1)); ant = at; } return ant[n]; };
+  const PARADAS = new Set(['de', 'da', 'do', 'dos', 'das', 'e', 'a', 'o', 'the', 'shop', 'store', 'japan', 'japao', 'jp', 'restaurante', 'restaurant', 'loja', 'aulas', 'portugues', 'clinica']);
+  const PARADAS_F = new Set(Array.from(PARADAS).map((w) => fon(w)));
+  const parecido = (fala, nome) => {
+    const f = fon(fala), n = fon(nome); if (!f || !n) return 0;
+    if (n.length > 4 && f.indexOf(n) >= 0) return 1.1;
+    const pn = n.split(' ').filter((w) => w.length > 2 && !PARADAS_F.has(w)); const pf = f.split(' ');
+    if (!pn.length) return 0;
+    let melhor = 0;
+    for (let tam = 1; tam <= Math.min(3, pn.length); tam++) {
+      const alvo = pn.slice(0, tam).join('');
+      for (let k = 1; k <= 3; k++) for (let i = 0; i + k <= pf.length; i++) {
+        const jan = pf.slice(i, i + k).join(''); if (jan.length < 3) continue;
+        const sc = 1 - lev(jan, alvo) / Math.max(jan.length, alvo.length) - (alvo.length < 5 ? 0.12 : 0) + Math.min(alvo.length, 14) * 0.004; if (sc > melhor) melhor = sc;
+      }
+    }
+    return melhor;
+  };
   const acharEmpresa = (txt) => {
-    const t = sem(txt); const pal = t.split(' ').filter((w) => w.length > 2);
-    const pts = S.crm.map((r) => { const n = sem(r['Empresa']); let p = n === t ? 100 : (n.indexOf(t) >= 0 || t.indexOf(n) >= 0) ? 60 : 0; pal.forEach((w) => { if (n.indexOf(w) >= 0) p += 10; }); return { r, p }; }).filter((x) => x.p > 0).sort((a, b) => b.p - a.p);
-    if (!pts.length) return null; if (pts.length > 1 && pts[0].p === pts[1].p && pts[0].p < 100) return { varias: pts.slice(0, 3).map((x) => x.r['Empresa']) };
+    const pts = S.crm.map((r) => ({ r, p: parecido(txt, r['Empresa']) })).filter((x) => x.p >= 0.72).sort((a, b) => b.p - a.p);
+    if (!pts.length) return null;
+    if (pts.length > 1 && pts[0].p - pts[1].p < 0.03 && pts[0].p < 0.97) return { varias: pts.slice(0, 3).map((x) => x.r['Empresa']) };
     return { r: pts[0].r };
+  };
+  /* situação de uma empresa, sem precisar da IA */
+  const situacao = (r) => {
+    const v = (k) => r[k] ? String(r[k]).trim() : '';
+    const partes = [r['Empresa'] + ' está em ' + (v('Etapa') || 'Novo lead') + '.'];
+    if (v('Retorno recebido')) partes.push('Último retorno: ' + v('Retorno recebido'));
+    if (v('Data do último contato')) partes.push('Último contato em ' + v('Data do último contato') + '.');
+    if (v('Reunião (JST)')) partes.push('Reunião marcada para ' + v('Reunião (JST)') + '.');
+    if (v('Pós-venda')) partes.push('Pós-venda: ' + v('Pós-venda') + '.');
+    partes.push(v('Próxima ação') ? 'Próxima ação: ' + v('Próxima ação') + (v('Prazo do retorno') ? ', até ' + v('Prazo do retorno') : '') + '.' : 'Sem próxima ação definida.');
+    return partes.join(' ').replace(/\.\./g, '.');
   };
   const acharEtapa = (txt) => { const t = sem(txt); return ETAPAS.find((e) => sem(e) === t) || ETAPAS.find((e) => t.indexOf(sem(e)) >= 0) || (/perd/.test(t) ? 'Perdido' : /fech/.test(t) ? 'Fechado' : /reuni/.test(t) ? 'Reunião agendada' : /propost/.test(t) ? 'Proposta enviada' : /respond/.test(t) ? 'Respondeu' : /aguard/.test(t) ? 'Aguardando resposta' : /contato/.test(t) ? 'Contato feito' : null);
   };
@@ -291,14 +322,24 @@ footer button{font:inherit;border-radius:14px;border:1px solid rgba(124,243,255,
       falar(falado, () => esperarPedido(8000)); return;
     }
     if (/atualiz|recarreg/.test(t)) { const ok = await carregar(); const f = ok ? 'Atualizado. ' + S.crm.length + ' empresas no CRM.' : 'Não consegui atualizar.'; mostrar('jv', f); falar(f); return; }
-    S.pensando = true; pintar(); await fresco();
+    await fresco();
+    /* pergunta sobre uma empresa: responde direto da planilha */
+    if (S.crm.length && /(status|situa|como (esta|ta|anda|vai)|andamento|o que falta|ficha|detalhe|ultim|fala sobre|me fala|e a |e o |info)/.test(t)) {
+      const e = acharEmpresa(txt);
+      if (e && e.r) { const f = situacao(e.r); mostrar('jv', f); falar(f, () => { if (mem.get('continuo', '1') === '1') esperarPedido(6000); }); return; }
+      if (e && e.varias) { const f = 'Encontrei mais de uma: ' + e.varias.join(', ') + '. Qual delas?'; mostrar('jv', f); falar(f, () => esperarPedido(8000)); return; }
+    }
+    S.pensando = true; pintar();
     let resposta = '';
     try {
       const r = await fetch('/api/jarvis', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ pergunta: txt, contexto: S.crm.length ? contexto() : 'CRM não carregado (falta a senha).', historico: S.hist.slice(0, -1) }) });
       const j = await r.json(); resposta = j.texto || '';
-      if (!resposta && j.erro === 'sem_chave') resposta = respostaPronta() + ' (A conversa livre ainda não foi ligada: falta a chave do Gemini.)';
-      else if (!resposta) resposta = respostaPronta();
-    } catch (e) { resposta = respostaPronta(); }
+      if (!resposta) {
+        const e2 = acharEmpresa(txt);
+        resposta = e2 && e2.r ? situacao(e2.r) : respostaPronta();
+        dica(j.erro === 'sem_chave' ? 'A conversa livre está desligada: falta a chave do Gemini.' : /quota|exceed|rate/i.test(String(j.detalhe || '')) ? 'A cota grátis de hoje da conversa (Gemini) acabou. Respondi com os dados da planilha.' : 'A conversa (Gemini) falhou: ' + (j.detalhe || j.erro || 'sem resposta') + '. Respondi com os dados da planilha.');
+      }
+    } catch (e) { const e2 = acharEmpresa(txt); resposta = e2 && e2.r ? situacao(e2.r) : respostaPronta(); dica('Sem internet para a conversa. Respondi com os dados da planilha.'); }
     S.pensando = false; pintar();
     mostrar('jv', resposta);
     falar(resposta, () => { if (mem.get('continuo', '1') === '1') esperarPedido(6000); });
