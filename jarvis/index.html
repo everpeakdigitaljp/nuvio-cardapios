@@ -44,6 +44,7 @@ main{flex:1;width:100%;max-width:720px;display:flex;flex-direction:column;align-
 .legenda{width:100%;display:grid;gap:10px;max-height:34vh;overflow:auto;padding:2px}
 .msg{padding:10px 14px;border-radius:16px;font-size:15px;line-height:1.45;max-width:92%}
 .msg.eu{justify-self:end;background:#16345e}
+.msg{white-space:pre-line}
 .msg.jv{justify-self:start;background:rgba(34,211,238,.08);border:1px solid rgba(34,211,238,.28)}
 .msg.jv b{display:block;font-size:10px;letter-spacing:.25em;color:var(--cy2);margin-bottom:3px}
 .msg .acts{display:flex;gap:8px;margin-top:8px}
@@ -239,7 +240,7 @@ footer button{font:inherit;border-radius:14px;border:1px solid rgba(124,243,255,
     try {
       const r = await fetch(api() + '?acao=editar&formato=json&token=' + encodeURIComponent(senha()) + '&empresa=' + encodeURIComponent(p.empresa) + '&campos=' + encodeURIComponent(JSON.stringify(p.campos)));
       const j = await r.json(); if (!j.ok) throw new Error(j.erro || 'não gravou');
-      mostrar('jv', 'Feito. ' + p.empresa + ' agora está em ' + p.campos['Etapa'] + '.'); falar('Feito, Edson. ' + p.empresa + ' agora está em ' + p.campos['Etapa'] + '.');
+      const fz = p.campos['Etapa'] ? p.empresa + ' agora está em ' + p.campos['Etapa'] + '.' : p.empresa + ' atualizado no CRM.'; mostrar('jv', 'Feito. ' + fz); falar('Feito, Edson. ' + fz);
       carregar(true);
     } catch (e) { mostrar('jv', 'Não consegui gravar: ' + (e.message || e)); falar('Não consegui gravar na planilha.'); }
   };
@@ -254,7 +255,7 @@ footer button{font:inherit;border-radius:14px;border:1px solid rgba(124,243,255,
       if (/^(nao|cancel|esquece|deixa)/.test(t)) { S.pend = null; mostrar('jv', 'Cancelado.'); falar('Cancelado.'); return; }
     }
     const m = t.match(/(?:marc|mud|coloc|pass|alter|mov)\w*\s+(?:a |o |da |do )?(.+?)\s+(?:como|para|pra|pro|na etapa|em)\s+(?:etapa\s+)?(.+)$/);
-    if (m) {
+    if (m && !/^(marquei|agendei|mandei|enviei)/.test(t) && acharEtapa(m[2])) {
       await fresco(); const et = acharEtapa(m[2]); const e = acharEmpresa(m[1]);
       if (!et) { const f = 'Não entendi a etapa. Pode ser: ' + ETAPAS.join(', ') + '.'; mostrar('jv', f); falar(f); return; }
       if (!e) { const f = 'Não achei ' + m[1] + ' no CRM.'; mostrar('jv', f); falar(f); return; }
@@ -262,6 +263,28 @@ footer button{font:inherit;border-radius:14px;border:1px solid rgba(124,243,255,
       S.pend = { empresa: e.r['Empresa'], campos: { 'Etapa': et } };
       const f = 'Vou mudar ' + e.r['Empresa'] + ' de ' + (e.r['Etapa'] || 'Novo lead') + ' para ' + et + '. Confirma?';
       mostrar('jv', f, confirmarUI()); falar(f, () => esperarPedido(7000)); return;
+    }
+    /* pedido de atualização falado ("já enviei a demo para X", "a Y respondeu que...", "marquei reunião com Z...") */
+    if (/\b(enviei|mandei|liguei|falei|respond|disse|falou|marquei|agendei|fechou|fechamos|fechei|aceitou|desistiu|perdid|interesse|pagou|pagamento|recebi|atualiz\w* (o )?crm|registr|anot)/.test(t) && !/^(atualiz|recarreg)\w*( o painel| tudo)?$/.test(t)) {
+      await fresco(); if (!S.crm.length) { const f = 'Preciso ler o CRM primeiro. Confira a senha nas configurações.'; mostrar('jv', f); falar(f); return; }
+      S.pensando = true; pintar();
+      const d = jstAgora(); const p2 = (n) => String(n).padStart(2, '0'); const agora = hojeBR() + ' ' + p2(d.getUTCHours()) + ':' + p2(d.getUTCMinutes());
+      let a = null;
+      try { const r = await fetch('/api/jarvis', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ modo: 'acao', pergunta: txt, hoje: hojeBR(), agora, empresas: S.crm.map((r) => r['Empresa'] + ' [' + (r['Etapa'] || 'Novo lead') + ']').join('; ') }) }); const j = await r.json(); a = j.acao; } catch (e) { a = null; }
+      S.pensando = false; pintar();
+      if (!a) { const f = 'Não consegui entender a atualização agora. Tente de novo, falando o nome da empresa.'; mostrar('jv', f); falar(f); return; }
+      if (a.duvida && !a.empresa) { mostrar('jv', a.duvida); falar(a.duvida, () => esperarPedido(8000)); return; }
+      const e = acharEmpresa(a.empresa || ''); if (!e || !e.r) { const f = 'Não achei ' + (a.empresa || 'essa empresa') + ' no CRM. Fale o nome como está na planilha.'; mostrar('jv', f); falar(f); return; }
+      const r0 = e.r; const campos = {}; const PERM = ['Etapa', 'Próxima ação', 'Prazo do retorno', 'Reunião (JST)', 'Link da reunião', '1 · Abertura enviada', '2 · Dificuldade abordada', '3 · Demonstração oferecida', 'Prévia já enviada?', 'Último link enviado', 'Data do envio', 'Data do último contato', 'Retorno recebido', 'Pessoa de contato', 'Pós-venda'];
+      Object.keys(a.campos || {}).forEach((k) => { if (PERM.indexOf(k) < 0) return; let v = String(a.campos[k] == null ? '' : a.campos[k]); if (v === '@LINK_ATUAL') v = r0['Link atual da prévia'] || r0['Último link enviado'] || ''; if (v === '' ) return; if (String(r0[k] || '') !== v) campos[k] = v; });
+      if (a.anotar) campos['Observações'] = ((r0['Observações'] || '') + '\n' + hojeBR() + ' (Jarvis): ' + a.anotar).trim();
+      if (!Object.keys(campos).length) { const f = 'Pelo que entendi, ' + r0['Empresa'] + ' já está assim no CRM. Nada para mudar.'; mostrar('jv', f); falar(f); return; }
+      if (campos['Último link enviado'] === '' || (a.campos && a.campos['Último link enviado'] === '@LINK_ATUAL' && !r0['Link atual da prévia'] && !r0['Último link enviado'])) delete campos['Último link enviado'];
+      S.pend = { empresa: r0['Empresa'], campos };
+      const lista = Object.keys(campos).map((k) => '• ' + k + ': ' + (campos[k] === 'TRUE' ? 'sim' : campos[k] === 'FALSE' ? 'não' : (k === 'Observações' ? '+ ' + a.anotar : campos[k]))).join('\n');
+      const falado = (a.resumo || ('Vou atualizar ' + r0['Empresa'])) + '. Confirma?';
+      mostrar('jv', 'Vou atualizar ' + r0['Empresa'] + ':\n' + lista + '\nConfirma?', confirmarUI());
+      falar(falado, () => esperarPedido(8000)); return;
     }
     if (/atualiz|recarreg/.test(t)) { const ok = await carregar(); const f = ok ? 'Atualizado. ' + S.crm.length + ' empresas no CRM.' : 'Não consegui atualizar.'; mostrar('jv', f); falar(f); return; }
     S.pensando = true; pintar(); await fresco();
