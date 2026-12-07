@@ -178,6 +178,8 @@ body.e-editorial{--bg:#0e0c0a;--ink:#f1e9dc;--muted:#a59a89;--card:#16130f;--lin
 .e-editorial .hero .wrap{padding-bottom:0;display:flex;flex-direction:column;align-items:center}
 .e-editorial .hero h1{max-width:16ch;font-size:clamp(46px,9vw,104px);line-height:1.02}
 .e-editorial .hero .bg{animation:kenburns 22s ease-out both}
+.e-editorial .hero video.bg{animation:none}
+.hero video.bg{filter:saturate(1.15) contrast(1.05)}
 .e-editorial .hero .tipo{color:var(--pri);letter-spacing:.4em}
 .e-editorial .hero .tipo::before,.e-editorial .hero .tipo::after{content:"—";margin:0 12px;opacity:.6}
 .e-editorial .hero .ctas{justify-content:center}
@@ -356,6 +358,12 @@ body.e-leve{--bg:#f6f2ea;--ink:#1f1d1a;--muted:#6d675e;--card:#fffdf8;--line:#e6
   /* nome e endereço podem vir traduzidos (campos opcionais nomes / endereco_local); senão usa o texto único */
   function nm() { return (D.nomes && t(D.nomes)) || D.nome; }
   function end() { return (D.endereco_local && t(D.endereco_local)) || D.endereco; }
+  /* capa: vídeo opcional (capa_video, mp4) com a foto (capa) como pôster; com movimento reduzido fica só a foto */
+  function capaHtml(extraStyle) {
+    var st = extraStyle ? ' style="' + extraStyle + '"' : '';
+    if (D.capa_video && !reduce) return '<video class="bg"' + st + ' autoplay muted loop playsinline preload="auto"' + (D.capa ? ' poster="' + esc(D.capa) + '"' : '') + ' aria-hidden="true"><source src="' + esc(D.capa_video) + '" type="video/mp4"></video>';
+    return D.capa ? '<img class="bg" src="' + esc(D.capa) + '" alt=""' + st + '>' : '';
+  }
   function rich(s) { return esc(s).replace(/\*(.+?)\*/g, '<em>$1</em>'); }
 
   var parts = location.pathname.replace(/^\/+|\/+$/g, '').split('/');
@@ -404,10 +412,10 @@ body.e-leve{--bg:#f6f2ea;--ink:#1f1d1a;--muted:#6d675e;--card:#fffdf8;--line:#e6
         : '<a class="btn ' + (D.cardapio ? 'sec' : 'pri') + '" target="_blank" rel="noopener" href="' + esc(waTxt) + '">' + esc(t(D.whatsapp_botao) || u('falar')) + '</a>');
     var heroTxt = '<div class="tipo">' + esc(t(D.tipo)) + '</div><h1>' + rich(t(D.titulo) || nm()) + '</h1><p>' + esc(t(D.slogan)) + '</p><div class="ctas">' + ctas + '</div>';
     if (estilo === 'editorial') {
-      h += '<section class="hero" id="topo" style="padding:0">' + (D.capa ? '<img class="bg" src="' + esc(D.capa) + '" alt="">' : '') + '<div class="wrap">' + heroTxt + '</div></section>';
+      h += '<section class="hero" id="topo" style="padding:0">' + capaHtml('') + '<div class="wrap">' + heroTxt + '</div></section>';
     } else {
       var extra = estilo === 'pop' ? (D.selo ? '<div class="sticker">' + esc(t(D.selo)) + '</div>' : '') : ((D.destaques || [])[0] ? '<div class="selo"><b>' + esc(t(D.destaques[0].numero)) + '</b>' + esc(t(D.destaques[0].texto)) + '</div>' : '');
-      var img = '<div class="bgbox">' + (estilo === 'leve' ? extra : '') + (D.capa ? '<img class="bg" src="' + esc(D.capa) + '" alt="" style="width:100%;height:100%;object-fit:cover">' : '') + '</div>';
+      var img = '<div class="bgbox">' + (estilo === 'leve' ? extra : '') + capaHtml('width:100%;height:100%;object-fit:cover') + '</div>';
       if (estilo === 'leve') h += '<section class="hero" id="topo"><div class="wrap">' + (D.badge ? '<span class="badge">' + esc(t(D.badge)) + '</span>' : '') + heroTxt + img + '</div></section>';
       else h += '<section class="hero" id="topo"><div class="wrap"><div>' + heroTxt + '</div><div style="position:relative">' + extra + img + '</div></div></section>';
     }
