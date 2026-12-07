@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Jarvis · Nuvio</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#050d1f">
+<link rel="manifest" href="/jarvis/manifest.webmanifest">
+<link rel="icon" href="/jarvis/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/jarvis/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Jarvis">
+<style>
+:root{--bg:#050d1f;--fg:#e8f6ff;--mut:#7f9bc4;--cy:#22d3ee;--cy2:#7cf3ff;--bl:#3b6cff;--red:#f87171;--ok:#34d399}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:radial-gradient(900px 600px at 50% 35%,#0b2a55 0,transparent 65%),var(--bg);color:var(--fg);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden;display:flex;flex-direction:column;align-items:center}
+.top{width:100%;display:flex;align-items:center;justify-content:space-between;padding:14px 18px;padding-top:max(14px,env(safe-area-inset-top))}
+.marca{letter-spacing:.35em;font-weight:800;color:var(--cy2);text-shadow:0 0 10px rgba(34,211,238,.7);font-size:15px}
+.est{font-size:12px;color:var(--mut);display:flex;align-items:center;gap:6px}
+.est i{width:8px;height:8px;border-radius:50%;background:#475569;display:inline-block}
+.est.on i{background:var(--ok);box-shadow:0 0 8px var(--ok)}
+.ico{background:none;border:1px solid rgba(124,243,255,.25);color:var(--fg);border-radius:12px;width:38px;height:38px;font-size:17px;cursor:pointer}
+main{flex:1;width:100%;max-width:720px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:0 18px;min-height:0}
+/* orbe */
+.orb{position:relative;width:min(62vw,300px);aspect-ratio:1;border-radius:50%;border:0;background:none;cursor:pointer;display:grid;place-items:center}
+.orb .r{position:absolute;border-radius:50%;border:2px solid transparent;inset:0}
+.orb .r1{inset:4%;border-top-color:var(--cy);border-right-color:rgba(34,211,238,.3);animation:gira 3s linear infinite;filter:drop-shadow(0 0 6px var(--cy))}
+.orb .r2{inset:12%;border-bottom-color:var(--bl);border-left-color:rgba(91,140,255,.4);animation:gira 4.6s linear infinite reverse;filter:drop-shadow(0 0 6px var(--bl))}
+.orb .r3{inset:0;border:1px dashed rgba(34,211,238,.35);animation:gira 22s linear infinite}
+.orb .r4{inset:20%;border:1px solid rgba(124,243,255,.18);box-shadow:inset 0 0 40px rgba(34,211,238,.25)}
+.orb .tick{position:absolute;inset:-3%;border-radius:50%;background:repeating-conic-gradient(rgba(124,243,255,.5) 0 1deg,transparent 1deg 10deg);-webkit-mask:radial-gradient(circle,transparent 66%,#000 67%,#000 69%,transparent 70%);mask:radial-gradient(circle,transparent 66%,#000 67%,#000 69%,transparent 70%);animation:gira 40s linear infinite reverse;opacity:.7}
+.orb .nucleo{width:34%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#dffcff 0,#7cf3ff 22%,#22d3ee 45%,#0b4c8c 100%);box-shadow:0 0 30px var(--cy),0 0 80px rgba(34,211,238,.55),0 0 140px rgba(59,108,255,.35);animation:pulso 2.2s ease-in-out infinite;display:grid;place-items:center;font-weight:900;letter-spacing:.12em;color:#eaffff;font-size:clamp(12px,3.2vw,18px);text-shadow:0 0 8px #fff}
+.orb.ouvindo .nucleo{background:radial-gradient(circle,#fff 0,#a7f3d0 25%,#34d399 50%,#065f46 100%);box-shadow:0 0 30px var(--ok),0 0 90px rgba(52,211,153,.55);animation-duration:.9s}
+.orb.ouvindo .r1{border-top-color:var(--ok);animation-duration:1.2s}
+.orb.pensando .r1{animation-duration:.7s}.orb.pensando .r2{animation-duration:1s}
+.orb.falando .nucleo{animation:fala .28s ease-in-out infinite alternate}
+.orb.desligado .nucleo{filter:grayscale(.85) brightness(.6);animation:none}
+.orb.desligado .r1,.orb.desligado .r2{animation-play-state:paused;opacity:.45}
+@keyframes gira{to{transform:rotate(360deg)}}
+@keyframes pulso{0%,100%{transform:scale(1)}50%{transform:scale(1.08);filter:brightness(1.25)}}
+@keyframes fala{from{transform:scale(.94)}to{transform:scale(1.2);filter:brightness(1.5)}}
+@media (prefers-reduced-motion:reduce){.orb *{animation:none!important}}
+.dica{color:var(--mut);font-size:14px;text-align:center;min-height:20px}
+.legenda{width:100%;display:grid;gap:10px;max-height:34vh;overflow:auto;padding:2px}
+.msg{padding:10px 14px;border-radius:16px;font-size:15px;line-height:1.45;max-width:92%}
+.msg.eu{justify-self:end;background:#16345e}
+.msg.jv{justify-self:start;background:rgba(34,211,238,.08);border:1px solid rgba(34,211,238,.28)}
+.msg.jv b{display:block;font-size:10px;letter-spacing:.25em;color:var(--cy2);margin-bottom:3px}
+.msg .acts{display:flex;gap:8px;margin-top:8px}
+.msg .acts button{font:inherit;font-size:13px;border-radius:999px;padding:6px 14px;border:1px solid rgba(124,243,255,.35);background:none;color:var(--fg);cursor:pointer}
+.msg .acts .sim{background:var(--cy);color:#03202a;border-color:var(--cy);font-weight:800}
+footer{width:100%;max-width:720px;padding:12px 18px;padding-bottom:max(14px,env(safe-area-inset-bottom));display:flex;gap:8px}
+footer input{flex:1;min-width:0;font:inherit;font-size:15px;color:var(--fg);background:rgba(0,0,0,.3);border:1px solid rgba(124,243,255,.22);border-radius:14px;padding:12px 14px}
+footer button{font:inherit;border-radius:14px;border:1px solid rgba(124,243,255,.35);background:rgba(34,211,238,.12);color:var(--fg);padding:0 16px;font-size:16px;cursor:pointer}
+/* configurações */
+.cfg{position:fixed;inset:0;background:rgba(2,6,16,.8);display:flex;align-items:center;justify-content:center;padding:16px;z-index:10}
+.cfg[hidden]{display:none}
+.cfg .box{width:min(460px,100%);background:#0a1a36;border:1px solid rgba(124,243,255,.3);border-radius:20px;padding:20px;display:grid;gap:12px;max-height:92vh;overflow:auto}
+.cfg h2{font-size:17px;letter-spacing:.2em;color:var(--cy2)}
+.cfg label{display:grid;gap:5px;font-size:13px;color:var(--mut)}
+.cfg input,.cfg select{font:inherit;font-size:14px;color:var(--fg);background:rgba(0,0,0,.3);border:1px solid rgba(124,243,255,.22);border-radius:10px;padding:9px 10px;width:100%}
+.cfg .ck{display:flex;align-items:center;gap:8px;color:var(--fg)}
+.cfg .ck input{width:18px;height:18px}
+.cfg .bts{display:flex;gap:8px;flex-wrap:wrap}
+.cfg .bts button{font:inherit;font-size:14px;border-radius:12px;padding:9px 14px;border:1px solid rgba(124,243,255,.35);background:none;color:var(--fg);cursor:pointer}
+.cfg .bts .pri{background:var(--cy);color:#03202a;border-color:var(--cy);font-weight:800}
+.cfg p{font-size:12.5px;color:var(--mut);line-height:1.45}
+</style></head>
+<body>
+<div class="top"><span class="marca">JARVIS</span><span class="est" id="est"><i></i><span id="est-t">desligado</span></span><button class="ico" id="abrir-cfg" aria-label="Configurações">⚙</button></div>
+<main>
+  <button class="orb desligado" id="orb" aria-label="Ligar ou desligar o Jarvis"><span class="tick"></span><span class="r r3"></span><span class="r r1"></span><span class="r r2"></span><span class="r r4"></span><span class="nucleo">JARVIS</span></button>
+  <p class="dica" id="dica">Toque no orbe para ligar. Depois é só dizer “Jarvis” e o pedido.</p>
+  <div class="legenda" id="legenda" aria-live="polite"></div>
+</main>
+<footer><input id="txt" placeholder="Ou escreva aqui…" autocomplete="off" aria-label="Escrever para o Jarvis"><button id="env" aria-label="Enviar">➤</button></footer>
+
+<div class="cfg" id="cfg" hidden><div class="box">
+  <h2>CONFIGURAR</h2>
+  <label>Endereço do Apps Script (termina em /exec)<input id="c-url" placeholder="https://script.google.com/macros/s/…/exec"></label>
+  <label>Senha do Jarvis (a mesma do Apps Script)<input id="c-senha" type="password" autocomplete="off"></label>
+  <label>Voz<select id="c-voz"></select></label>
+  <label class="ck"><input type="checkbox" id="c-alertas" checked> Avisar sozinho quando um lead responder</label>
+  <label class="ck"><input type="checkbox" id="c-continuo" checked> Depois de responder, ouvir a continuação sem precisar dizer “Jarvis”</label>
+  <p>A senha fica guardada só neste aparelho. Sem ela, ninguém que abrir este endereço consegue ver os dados do CRM.</p>
+  <div class="bts"><button class="pri" id="c-salvar">Salvar</button><button id="c-testar">Testar voz</button><button id="c-notif">Permitir notificações</button><button id="c-fechar">Fechar</button></div>
+  <p id="c-msg"></p>
+</div></div>
+
+<script>
+(() => {
+  'use strict';
+  const $ = (id) => document.getElementById(id);
+  const URL_PADRAO = 'https://script.google.com/macros/s/AKfycbx6qq2mEsncEztM9m5QuUtATIsPrASdAJkGgYsyWbHuL-y3d0ihHEYZblDf6JNlgwjzow/exec';
+  const mem = { get(k, d) { try { const v = localStorage.getItem('jarvis-' + k); return v == null ? d : v; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem('jarvis-' + k, v); } catch (e) { /* sem memória */ } } };
+  const S = { ligado: false, falando: false, pensando: false, aguardando: 0, pend: null, hist: [], crm: [], atual: 0, vistos: JSON.parse(mem.get('vistos', '{}')) };
+  const sem = (s) => String(s || '').normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/\s+/g, ' ').trim();
+  const sim = (v) => String(v).toUpperCase() === 'TRUE';
+  const ETAPAS = ['Novo lead', 'Contato feito', 'Aguardando resposta', 'Respondeu', 'Em qualificação', 'Reunião agendada', 'Proposta enviada', 'Fechado', 'Perdido'];
+  const jstAgora = () => new Date(Date.now() + 9 * 3600e3);
+  const hojeBR = () => { const d = jstAgora(); return String(d.getUTCDate()).padStart(2, '0') + '/' + String(d.getUTCMonth() + 1).padStart(2, '0') + '/' + d.getUTCFullYear(); };
+  const dataJST = (s) => { const m = String(s || '').match(/(\d{1,2})\/(\d{1,2})\/(\d{4})(?:\s+(\d{1,2}):(\d{2}))?/); return m ? Date.UTC(+m[3], +m[2] - 1, +m[1], (+m[4] || 0) - 9, +m[5] || 0) : null; };
+
+  /* ---------- tela ---------- */
+  const orb = $('orb');
+  const pintar = () => {
+    orb.classList.toggle('desligado', !S.ligado); orb.classList.toggle('falando', S.falando); orb.classList.toggle('pensando', S.pensando);
+    orb.classList.toggle('ouvindo', S.ligado && !S.falando && (S.aguardando > Date.now()));
+    $('est').classList.toggle('on', S.ligado); $('est-t').textContent = !S.ligado ? 'desligado' : S.falando ? 'falando' : S.pensando ? 'pensando' : S.aguardando > Date.now() ? 'ouvindo você' : 'esperando “Jarvis”';
+  };
+  const dica = (t) => { $('dica').textContent = t; };
+  const mostrar = (quem, texto, extra) => {
+    const d = document.createElement('div'); d.className = 'msg ' + (quem === 'eu' ? 'eu' : 'jv');
+    if (quem !== 'eu') { const b = document.createElement('b'); b.textContent = 'JARVIS'; d.append(b); }
+    const p = document.createElement('div'); p.textContent = texto; d.append(p);
+    if (extra) d.append(extra);
+    const l = $('legenda'); l.append(d); while (l.children.length > 12) l.firstChild.remove(); l.scrollTop = l.scrollHeight;
+    S.hist.push({ quem: quem === 'eu' ? 'eu' : 'jarvis', texto }); if (S.hist.length > 10) S.hist.shift();
+  };
+
+  /* ---------- voz que fala ---------- */
+  const synth = window.speechSynthesis || null;
+  const vozes = () => (synth ? synth.getVoices() : []);
+  const nota = (x) => (/^pt-BR/i.test(x.lang) ? 4 : /^pt/i.test(x.lang) ? 2 : 0) + (/natural|neural/i.test(x.name) ? 3 : /online|google/i.test(x.name) ? 2 : 0);
+  const listaVozes = () => vozes().filter((x) => /^pt/i.test(x.lang)).sort((a, b) => nota(b) - nota(a));
+  const vozAtual = () => listaVozes().find((x) => x.name === mem.get('voz', '')) || listaVozes()[0] || null;
+  const encherVozes = () => { const s = $('c-voz'); s.replaceChildren(new Option('Automática (a mais humana)', '')); listaVozes().forEach((x) => s.append(new Option((nota(x) >= 6 ? '★ ' : '') + x.name, x.name))); s.value = mem.get('voz', ''); };
+  if (synth) { synth.onvoiceschanged = encherVozes; }
+  let depoisDeFalar = null;
+  const falar = (txt, depois) => {
+    depoisDeFalar = depois || null;
+    if (!synth || !txt) { if (depoisDeFalar) { const f = depoisDeFalar; depoisDeFalar = null; f(); } return; }
+    synth.cancel(); pararEscuta();
+    const v = vozAtual();
+    const partes = String(txt).replace(/[;·]/g, '.').replace(/\s*\n\s*/g, '. ').match(/[^.!?]+[.!?]*/g) || [txt];
+    const ps = partes.map((p) => p.trim()).filter(Boolean);
+    ps.forEach((p, k) => {
+      const u = new SpeechSynthesisUtterance(p); if (v) { u.voice = v; u.lang = v.lang; } else u.lang = 'pt-BR';
+      u.rate = v && nota(v) >= 6 ? 1.05 : 1; u.pitch = 1;
+      if (k === 0) u.onstart = () => { S.falando = true; pintar(); };
+      if (k === ps.length - 1) u.onend = u.onerror = () => { S.falando = false; pintar(); if (depoisDeFalar) { const f = depoisDeFalar; depoisDeFalar = null; f(); } retomarEscuta(); };
+      synth.speak(u);
+    });
+  };
+
+  /* ---------- ouvido ---------- */
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  const ACORDA = /\b(jarvis|jarvi|jarves|jarbas|djarvis|jarviz|jarvas|javis|jarvys)\b/;
+  let rec = null, parado = false;
+  const iniciarEscuta = () => {
+    if (!SR) { dica('Este navegador não escuta. Use o Chrome ou o Edge.'); return; }
+    if (rec || !S.ligado || S.falando) return;
+    try {
+      rec = new SR(); rec.lang = 'pt-BR'; rec.continuous = true; rec.interimResults = true;
+      rec.onresult = (ev) => {
+        let fin = '', parcial = '';
+        for (let k = ev.resultIndex; k < ev.results.length; k++) { const t = ev.results[k][0].transcript; if (ev.results[k].isFinal) fin += t; else parcial += t; }
+        if (parcial && S.aguardando > Date.now()) dica('… ' + parcial);
+        if (fin) ouviu(fin);
+      };
+      rec.onerror = (ev) => { if (ev.error === 'not-allowed' || ev.error === 'service-not-allowed') { S.ligado = false; pintar(); dica('O microfone foi bloqueado. Libere o microfone para este site nas configurações do navegador.'); } };
+      rec.onend = () => { rec = null; if (S.ligado && !S.falando && !parado) setTimeout(iniciarEscuta, 250); };
+      rec.start();
+    } catch (e) { rec = null; }
+  };
+  const pararEscuta = () => { parado = true; if (rec) { try { rec.onend = null; rec.abort(); } catch (e) { /* ok */ } rec = null; } };
+  const retomarEscuta = () => { parado = false; if (S.ligado) setTimeout(iniciarEscuta, 300); };
+  const esperarPedido = (ms) => { S.aguardando = Date.now() + ms; pintar(); setTimeout(pintar, ms + 50); };
+  const ouviu = (txt) => {
+    const t = sem(txt); if (!t) return;
+    if (S.aguardando > Date.now()) { S.aguardando = 0; pintar(); pedir(txt); return; }
+    const m = t.match(ACORDA); if (!m) return;
+    const resto = t.slice(m.index + m[0].length).replace(/^[\s,.!?]+/, '');
+    if (resto.length > 2) { pedir(resto); return; }
+    falar('Pois não, Edson?', () => esperarPedido(8000));
+  };
+
+  /* ---------- CRM (pelo Apps Script, com a senha) ---------- */
+  const api = () => mem.get('url', URL_PADRAO); const senha = () => mem.get('senha', '');
+  const carregar = async (silencioso) => {
+    if (!senha()) { if (!silencioso) dica('Toque em ⚙ e coloque a senha do Jarvis para eu ler o CRM.'); return false; }
+    try {
+      const r = await fetch(api() + '?acao=dados&token=' + encodeURIComponent(senha()));
+      const j = await r.json(); if (!j.ok) throw new Error(j.erro || 'sem acesso');
+      S.crm = j.linhas || []; S.atual = Date.now(); return true;
+    } catch (e) { if (!silencioso) dica('Não consegui ler o CRM: ' + (e.message || e)); return false; }
+  };
+  const fresco = async () => { if (Date.now() - S.atual > 120000) await carregar(true); };
+
+  /* resumo compacto para a IA e para as respostas prontas */
+  const contexto = () => {
+    const c = S.crm; const agora = Date.now(); const dia = 864e5;
+    const por = {}; c.forEach((r) => { const e = r['Etapa'] || 'Novo lead'; por[e] = (por[e] || 0) + 1; });
+    const linha = (r) => [r['Empresa'], r['Etapa'] || 'Novo lead', r['Segmento'], r['Cidade / região'], r['Canal de contato'], r['Próxima ação'] && 'próxima: ' + r['Próxima ação'], r['Prazo do retorno'] && 'prazo: ' + r['Prazo do retorno'], r['Reunião (JST)'] && 'reunião: ' + r['Reunião (JST)'], r['Retorno recebido'] && 'retorno: ' + r['Retorno recebido'], r['Data do último contato'] && 'último contato: ' + r['Data do último contato'], r['Pós-venda'] && 'pós-venda: ' + r['Pós-venda'], r['Status do comando'] && 'comando: ' + r['Status do comando']].filter(Boolean).join(' | ');
+    const ativos = c.filter((r) => (r['Etapa'] || 'Novo lead') !== 'Novo lead');
+    const novos = c.filter((r) => (r['Etapa'] || 'Novo lead') === 'Novo lead');
+    const atrasados = c.filter((r) => { const p = dataJST(r['Prazo do retorno']); return p != null && p < agora && r['Etapa'] !== 'Fechado' && r['Etapa'] !== 'Perdido'; });
+    return 'Hoje (JST): ' + hojeBR() + '. Total: ' + c.length + ' empresas. Por etapa: ' + Object.keys(por).map((k) => k + ' ' + por[k]).join(', ') + '.\n' +
+      'Retornos atrasados: ' + (atrasados.map((r) => r['Empresa']).join(', ') || 'nenhum') + '.\n' +
+      'LEADS EM ANDAMENTO:\n' + ativos.map(linha).join('\n') + '\n' +
+      'NOVOS LEADS (' + novos.length + '), últimos: ' + novos.slice(-15).map((r) => r['Empresa'] + ' (' + (r['Segmento'] || '') + ')').join(', ');
+  };
+  const respostaPronta = () => {
+    const c = S.crm; const resp = c.filter((r) => r['Etapa'] === 'Respondeu');
+    const hoje = hojeBR(); const reu = c.filter((r) => String(r['Reunião (JST)'] || '').indexOf(hoje) === 0);
+    const at = c.filter((r) => { const p = dataJST(r['Prazo do retorno']); return p != null && p < Date.now() && r['Etapa'] !== 'Fechado' && r['Etapa'] !== 'Perdido'; });
+    const pv = c.filter((r) => r['Etapa'] === 'Fechado');
+    return 'Edson, temos ' + c.length + ' empresas no CRM. ' + (resp.length ? resp.length + ' esperando sua resposta: ' + resp.slice(0, 3).map((r) => r['Empresa']).join(', ') + '. ' : 'Ninguém esperando resposta. ') + (reu.length ? reu.length + ' reunião hoje. ' : '') + (at.length ? at.length + ' retornos atrasados. ' : '') + (pv.length ? 'Em pós-venda: ' + pv.map((r) => r['Empresa']).join(', ') + '.' : '');
+  };
+
+  /* ---------- ordens (sempre com confirmação) ---------- */
+  const acharEmpresa = (txt) => {
+    const t = sem(txt); const pal = t.split(' ').filter((w) => w.length > 2);
+    const pts = S.crm.map((r) => { const n = sem(r['Empresa']); let p = n === t ? 100 : (n.indexOf(t) >= 0 || t.indexOf(n) >= 0) ? 60 : 0; pal.forEach((w) => { if (n.indexOf(w) >= 0) p += 10; }); return { r, p }; }).filter((x) => x.p > 0).sort((a, b) => b.p - a.p);
+    if (!pts.length) return null; if (pts.length > 1 && pts[0].p === pts[1].p && pts[0].p < 100) return { varias: pts.slice(0, 3).map((x) => x.r['Empresa']) };
+    return { r: pts[0].r };
+  };
+  const acharEtapa = (txt) => { const t = sem(txt); return ETAPAS.find((e) => sem(e) === t) || ETAPAS.find((e) => t.indexOf(sem(e)) >= 0) || (/perd/.test(t) ? 'Perdido' : /fech/.test(t) ? 'Fechado' : /reuni/.test(t) ? 'Reunião agendada' : /propost/.test(t) ? 'Proposta enviada' : /respond/.test(t) ? 'Respondeu' : /aguard/.test(t) ? 'Aguardando resposta' : /contato/.test(t) ? 'Contato feito' : null);
+  };
+  const executar = async () => {
+    const p = S.pend; S.pend = null; if (!p) return;
+    try {
+      const r = await fetch(api() + '?acao=editar&formato=json&token=' + encodeURIComponent(senha()) + '&empresa=' + encodeURIComponent(p.empresa) + '&campos=' + encodeURIComponent(JSON.stringify(p.campos)));
+      const j = await r.json(); if (!j.ok) throw new Error(j.erro || 'não gravou');
+      mostrar('jv', 'Feito. ' + p.empresa + ' agora está em ' + p.campos['Etapa'] + '.'); falar('Feito, Edson. ' + p.empresa + ' agora está em ' + p.campos['Etapa'] + '.');
+      carregar(true);
+    } catch (e) { mostrar('jv', 'Não consegui gravar: ' + (e.message || e)); falar('Não consegui gravar na planilha.'); }
+  };
+  const confirmarUI = () => { const a = document.createElement('div'); a.className = 'acts'; const s = document.createElement('button'); s.className = 'sim'; s.textContent = 'Sim, confirmar'; s.onclick = () => { a.remove(); executar(); }; const n = document.createElement('button'); n.textContent = 'Cancelar'; n.onclick = () => { a.remove(); S.pend = null; falar('Cancelado.'); }; a.append(s, n); return a; };
+
+  /* ---------- pedido ---------- */
+  const pedir = async (txt) => {
+    txt = String(txt || '').trim(); if (!txt) return;
+    mostrar('eu', txt); const t = sem(txt);
+    if (S.pend) {
+      if (/^(sim|confirm|pode|isso|ok|positivo)/.test(t)) { executar(); return; }
+      if (/^(nao|cancel|esquece|deixa)/.test(t)) { S.pend = null; mostrar('jv', 'Cancelado.'); falar('Cancelado.'); return; }
+    }
+    const m = t.match(/(?:marc|mud|coloc|pass|alter|mov)\w*\s+(?:a |o |da |do )?(.+?)\s+(?:como|para|pra|pro|na etapa|em)\s+(?:etapa\s+)?(.+)$/);
+    if (m) {
+      await fresco(); const et = acharEtapa(m[2]); const e = acharEmpresa(m[1]);
+      if (!et) { const f = 'Não entendi a etapa. Pode ser: ' + ETAPAS.join(', ') + '.'; mostrar('jv', f); falar(f); return; }
+      if (!e) { const f = 'Não achei ' + m[1] + ' no CRM.'; mostrar('jv', f); falar(f); return; }
+      if (e.varias) { const f = 'Achei mais de uma: ' + e.varias.join(', ') + '. Qual delas?'; mostrar('jv', f); falar(f, () => esperarPedido(8000)); return; }
+      S.pend = { empresa: e.r['Empresa'], campos: { 'Etapa': et } };
+      const f = 'Vou mudar ' + e.r['Empresa'] + ' de ' + (e.r['Etapa'] || 'Novo lead') + ' para ' + et + '. Confirma?';
+      mostrar('jv', f, confirmarUI()); falar(f, () => esperarPedido(7000)); return;
+    }
+    if (/atualiz|recarreg/.test(t)) { const ok = await carregar(); const f = ok ? 'Atualizado. ' + S.crm.length + ' empresas no CRM.' : 'Não consegui atualizar.'; mostrar('jv', f); falar(f); return; }
+    S.pensando = true; pintar(); await fresco();
+    let resposta = '';
+    try {
+      const r = await fetch('/api/jarvis', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ pergunta: txt, contexto: S.crm.length ? contexto() : 'CRM não carregado (falta a senha).', historico: S.hist.slice(0, -1) }) });
+      const j = await r.json(); resposta = j.texto || '';
+      if (!resposta && j.erro === 'sem_chave') resposta = respostaPronta() + ' (A conversa livre ainda não foi ligada: falta a chave do Gemini.)';
+      else if (!resposta) resposta = respostaPronta();
+    } catch (e) { resposta = respostaPronta(); }
+    S.pensando = false; pintar();
+    mostrar('jv', resposta);
+    falar(resposta, () => { if (mem.get('continuo', '1') === '1') esperarPedido(6000); });
+  };
+
+  /* ---------- avisos sozinho (lead respondeu, reunião chegando) ---------- */
+  const notificar = async (titulo, corpo) => {
+    try { if ('Notification' in window && Notification.permission === 'granted') { const reg = await navigator.serviceWorker.getRegistration('/jarvis/'); if (reg) reg.showNotification(titulo, { body: corpo, icon: '/jarvis/icon-192.png', badge: '/jarvis/icon-192.png', tag: titulo }); else new Notification(titulo, { body: corpo }); } } catch (e) { /* sem notificação */ }
+  };
+  const vigiar = async () => {
+    if (mem.get('alertas', '1') !== '1') return;
+    if (!(await carregar(true))) return;
+    if (mem.get('vistos', '') === '') { S.crm.filter((r) => r['Etapa'] === 'Respondeu').forEach((r) => { S.vistos[r['Empresa']] = r['Data do último contato'] || '1'; }); mem.set('vistos', JSON.stringify(S.vistos)); return; }
+    const novos = S.crm.filter((r) => r['Etapa'] === 'Respondeu' && S.vistos[r['Empresa']] !== (r['Data do último contato'] || '1'));
+    const agora = Date.now(); const reu = S.crm.filter((r) => { const d = dataJST(r['Reunião (JST)']); return d != null && d - agora > 0 && d - agora < 30 * 60e3 && !S.vistos['reu:' + r['Empresa'] + r['Reunião (JST)']]; });
+    novos.forEach((r) => { S.vistos[r['Empresa']] = r['Data do último contato'] || '1'; });
+    reu.forEach((r) => { S.vistos['reu:' + r['Empresa'] + r['Reunião (JST)']] = 1; });
+    mem.set('vistos', JSON.stringify(S.vistos));
+    const avisos = [];
+    reu.forEach((r) => avisos.push('Reunião com ' + r['Empresa'] + ' em menos de 30 minutos.'));
+    novos.forEach((r) => avisos.push(r['Empresa'] + ' respondeu' + (r['Retorno recebido'] ? ': ' + r['Retorno recebido'] : '.')));
+    if (!avisos.length) return;
+    const f = 'Edson, ' + avisos.slice(0, 3).join(' ');
+    mostrar('jv', f); notificar('Jarvis · Nuvio', avisos.slice(0, 3).join(' ')); if (S.ligado && !S.falando) falar(f);
+  };
+
+  /* ---------- botões ---------- */
+  orb.onclick = async () => {
+    S.ligado = !S.ligado; pintar();
+    if (S.ligado) { parado = false; iniciarEscuta(); const ok = await carregar(); const f = ok ? 'Jarvis online. ' + respostaPronta() : 'Jarvis online. Coloque a senha nas configurações para eu ler o CRM.'; mostrar('jv', f); falar(f); dica('Diga “Jarvis” e o pedido. Ex.: “Jarvis, o que eu faço primeiro hoje?”'); }
+    else { pararEscuta(); if (synth) synth.cancel(); S.aguardando = 0; pintar(); dica('Desligado. Toque no orbe para ligar.'); }
+  };
+  const enviarTexto = () => { const v = $('txt').value; $('txt').value = ''; pedir(v); };
+  $('env').onclick = enviarTexto; $('txt').onkeydown = (e) => { if (e.key === 'Enter') enviarTexto(); };
+  $('abrir-cfg').onclick = () => { $('c-url').value = api(); $('c-senha').value = senha(); $('c-alertas').checked = mem.get('alertas', '1') === '1'; $('c-continuo').checked = mem.get('continuo', '1') === '1'; encherVozes(); $('c-msg').textContent = ''; $('cfg').hidden = false; };
+  $('c-fechar').onclick = () => { $('cfg').hidden = true; };
+  $('c-salvar').onclick = async () => { mem.set('url', $('c-url').value.trim() || URL_PADRAO); mem.set('senha', $('c-senha').value.trim()); mem.set('voz', $('c-voz').value); mem.set('alertas', $('c-alertas').checked ? '1' : '0'); mem.set('continuo', $('c-continuo').checked ? '1' : '0'); $('c-msg').textContent = 'Testando…'; const ok = await carregar(); $('c-msg').textContent = ok ? '✅ Conectado ao CRM: ' + S.crm.length + ' empresas.' : '⚠️ Não consegui ler o CRM. Confira o endereço e a senha.'; };
+  $('c-testar').onclick = () => { mem.set('voz', $('c-voz').value); falar('Olá, Edson. Eu sou o Jarvis, seu assistente da Nuvio.'); };
+  $('c-notif').onclick = async () => { if (!('Notification' in window)) { $('c-msg').textContent = 'Este navegador não mostra notificações.'; return; } const p = await Notification.requestPermission(); $('c-msg').textContent = p === 'granted' ? '✅ Notificações permitidas.' : 'Notificações não foram permitidas.'; };
+
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('/jarvis/sw.js', { scope: '/jarvis/' }).catch(() => {});
+  encherVozes(); pintar();
+  if (!senha()) setTimeout(() => $('abrir-cfg').click(), 400);
+  setInterval(vigiar, 5 * 60e3); setTimeout(vigiar, 4000);
+})();
+</script>
+</body></html>

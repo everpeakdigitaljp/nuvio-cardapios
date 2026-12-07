@@ -1,0 +1,16 @@
+{
+  "name": "Jarvis · Nuvio",
+  "short_name": "Jarvis",
+  "description": "Assistente de voz do painel comercial da Nuvio",
+  "start_url": "/jarvis",
+  "scope": "/jarvis",
+  "display": "standalone",
+  "background_color": "#050d1f",
+  "theme_color": "#050d1f",
+  "lang": "pt-BR",
+  "icons": [
+    { "src": "/jarvis/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/jarvis/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/jarvis/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
