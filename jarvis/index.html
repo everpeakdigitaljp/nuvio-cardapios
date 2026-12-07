@@ -141,7 +141,7 @@ footer button{font:inherit;border-radius:14px;border:1px solid rgba(124,243,255,
         const url = URL.createObjectURL(await r.blob()); const a = new Audio(url); audioAtual = a; S.pensando = false; pintar();
         a.onended = a.onerror = () => { URL.revokeObjectURL(url); audioAtual = null; terminarFala(); };
         await a.play(); return;
-      } catch (e) { if (!(e && e.name === 'NotAllowedError')) geminiFalhou = true; S.pensando = false; S.falando = false; pintar(); dica('Voz humana indisponível (' + (e.message || e) + '). Usando a voz do navegador.'); }
+      } catch (e) { if (!(e && e.name === 'NotAllowedError')) geminiFalhou = true; S.pensando = false; S.falando = false; pintar(); S.erroVoz = 'Voz humana indisponível: ' + (e.message || e) + '. Por enquanto estou usando a voz do navegador, por isso trocar a voz humana não muda nada.'; dica(S.erroVoz); }
     }
     if (!synth || !txt) { if (depoisDeFalar) { const f = depoisDeFalar; depoisDeFalar = null; f(); } return; }
     synth.cancel(); pararEscuta();
@@ -191,13 +191,16 @@ footer button{font:inherit;border-radius:14px;border:1px solid rgba(124,243,255,
 
   /* ---------- CRM (pelo Apps Script, com a senha) ---------- */
   const api = () => mem.get('url', URL_PADRAO); const senha = () => mem.get('senha', '');
+  S.erroCRM = '';
   const carregar = async (silencioso) => {
-    if (!senha()) { if (!silencioso) dica('Toque em ⚙ e coloque a senha do Jarvis para eu ler o CRM.'); return false; }
-    try {
-      const r = await fetch(api() + '?acao=dados&token=' + encodeURIComponent(senha()));
-      const j = await r.json(); if (!j.ok) throw new Error(j.erro || 'sem acesso');
-      S.crm = j.linhas || []; S.atual = Date.now(); return true;
-    } catch (e) { if (!silencioso) dica('Não consegui ler o CRM: ' + (e.message || e)); return false; }
+    if (!senha()) { S.erroCRM = 'A senha está vazia. Escreva a mesma senha que você colocou no Apps Script (parte4, SENHA_JARVIS).'; if (!silencioso) dica(S.erroCRM); return false; }
+    let r;
+    try { r = await fetch(api() + '?acao=dados&token=' + encodeURIComponent(senha())); }
+    catch (e) { S.erroCRM = 'O Apps Script não respondeu ao Jarvis. Falta fazer no Apps Script: colar o Código.gs novo e o parte4, e em Implantar → Gerenciar implantações → lápis, escolher "Nova versão" e "Quem pode acessar: Qualquer pessoa".'; if (!silencioso) dica(S.erroCRM); return false; }
+    let j = null; try { j = await r.json(); } catch (e) { j = null; }
+    if (!j) { S.erroCRM = 'O Apps Script respondeu, mas com a versão antiga do código. Cole o Código.gs novo e o parte4 e implante uma "Nova versão".'; if (!silencioso) dica(S.erroCRM); return false; }
+    if (!j.ok) { S.erroCRM = /senha/.test(j.erro || '') ? 'Senha diferente da que está no Apps Script (parte4). Confira letra por letra, e se trocou "TROQUE-ESTA-SENHA" lá.' : 'O Apps Script recusou: ' + j.erro; if (!silencioso) dica(S.erroCRM); return false; }
+    S.erroCRM = ''; S.crm = j.linhas || []; S.atual = Date.now(); return true;
   };
   const fresco = async () => { if (Date.now() - S.atual > 120000) await carregar(true); };
 
@@ -305,8 +308,8 @@ footer button{font:inherit;border-radius:14px;border:1px solid rgba(124,243,255,
   $('env').onclick = enviarTexto; $('txt').onkeydown = (e) => { if (e.key === 'Enter') enviarTexto(); };
   $('abrir-cfg').onclick = () => { $('c-url').value = api(); $('c-senha').value = senha(); $('c-alertas').checked = mem.get('alertas', '1') === '1'; $('c-continuo').checked = mem.get('continuo', '1') === '1'; $('c-motor').value = mem.get('motor', 'gemini'); $('c-vozg').value = mem.get('vozg', 'Charon'); encherVozes(); $('c-msg').textContent = ''; $('cfg').hidden = false; };
   $('c-fechar').onclick = () => { $('cfg').hidden = true; };
-  $('c-salvar').onclick = async () => { mem.set('url', $('c-url').value.trim() || URL_PADRAO); mem.set('senha', $('c-senha').value.trim()); mem.set('voz', $('c-voz').value); mem.set('motor', $('c-motor').value); mem.set('vozg', $('c-vozg').value); geminiFalhou = false; mem.set('alertas', $('c-alertas').checked ? '1' : '0'); mem.set('continuo', $('c-continuo').checked ? '1' : '0'); $('c-msg').textContent = 'Testando…'; const ok = await carregar(); $('c-msg').textContent = ok ? '✅ Conectado ao CRM: ' + S.crm.length + ' empresas.' : '⚠️ Não consegui ler o CRM. Confira o endereço e a senha.'; };
-  $('c-testar').onclick = () => { mem.set('voz', $('c-voz').value); mem.set('motor', $('c-motor').value); mem.set('vozg', $('c-vozg').value); geminiFalhou = false; falar('Olá, Edson. Eu sou o Jarvis, seu assistente da Nuvio. Como posso ajudar hoje?'); };
+  $('c-salvar').onclick = async () => { mem.set('url', $('c-url').value.trim() || URL_PADRAO); mem.set('senha', $('c-senha').value.trim()); mem.set('voz', $('c-voz').value); mem.set('motor', $('c-motor').value); mem.set('vozg', $('c-vozg').value); geminiFalhou = false; mem.set('alertas', $('c-alertas').checked ? '1' : '0'); mem.set('continuo', $('c-continuo').checked ? '1' : '0'); $('c-msg').textContent = 'Testando…'; const ok = await carregar(); $('c-msg').textContent = ok ? '✅ Conectado ao CRM: ' + S.crm.length + ' empresas.' : '⚠️ ' + S.erroCRM; };
+  $('c-testar').onclick = () => { mem.set('voz', $('c-voz').value); mem.set('motor', $('c-motor').value); mem.set('vozg', $('c-vozg').value); geminiFalhou = false; $('c-msg').textContent = 'Gerando a voz…'; S.erroVoz = ''; falar('Olá, Edson. Eu sou o Jarvis, seu assistente da Nuvio. Como posso ajudar hoje?', () => { $('c-msg').textContent = S.erroVoz ? '⚠️ ' + S.erroVoz : (mem.get('motor', 'gemini') === 'gemini' ? '✅ Voz humana funcionando.' : '✅ Voz do navegador.'); }); };
   $('c-notif').onclick = async () => { if (!('Notification' in window)) { $('c-msg').textContent = 'Este navegador não mostra notificações.'; return; } const p = await Notification.requestPermission(); $('c-msg').textContent = p === 'granted' ? '✅ Notificações permitidas.' : 'Notificações não foram permitidas.'; };
 
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('/jarvis/sw.js', { scope: '/jarvis/' }).catch(() => {});
