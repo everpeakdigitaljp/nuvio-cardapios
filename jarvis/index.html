@@ -110,7 +110,7 @@ footer button{font:inherit;border-radius:14px;border:1px solid rgba(124,243,255,
   const pintar = () => {
     orb.classList.toggle('desligado', !S.ligado); orb.classList.toggle('falando', S.falando); orb.classList.toggle('pensando', S.pensando);
     orb.classList.toggle('ouvindo', S.ligado && !S.falando && (S.aguardando > Date.now()));
-    $('est').classList.toggle('on', S.ligado); $('est-t').textContent = !S.ligado ? 'desligado' : S.falando ? 'falando' : S.pensando ? 'pensando' : S.aguardando > Date.now() ? 'ouvindo você' : 'esperando “Jarvis”';
+    $('est').classList.toggle('on', S.ligado); $('est-t').textContent = !S.ligado ? 'desligado' : S.falando ? 'falando' : S.pensando ? 'pensando' : S.aguardando > Date.now() ? 'ouvindo você' : S.recAtivo ? 'microfone ligado · diga “Jarvis”' : 'ligando o microfone…';
   };
   const dica = (t) => { $('dica').textContent = t; };
   const mostrar = (quem, texto, extra) => {
@@ -161,7 +161,7 @@ footer button{font:inherit;border-radius:14px;border:1px solid rgba(124,243,255,
 
   /* ---------- ouvido ---------- */
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-  const ACORDA = /\b(jarvis|jarvi|jarves|jarbas|djarvis|jarviz|jarvas|javis|jarvys)\b/;
+  const ACORDA = /\b(jarvis|jarvi|jarves|jarbas|djarvis|jarviz|jarvas|javis|jarvys|jarvic|jardis|jarbis|jervis|garvis|harvis|jarvys|j\.? ?a\.? ?r\.? ?v\.? ?i\.? ?s)\b/;
   let rec = null, parado = false;
   const iniciarEscuta = () => {
     if (!SR) { dica('Este navegador não escuta. Use o Chrome ou o Edge.'); return; }
@@ -171,13 +171,15 @@ footer button{font:inherit;border-radius:14px;border:1px solid rgba(124,243,255,
       rec.onresult = (ev) => {
         let fin = '', parcial = '';
         for (let k = ev.resultIndex; k < ev.results.length; k++) { const t = ev.results[k][0].transcript; if (ev.results[k].isFinal) fin += t; else parcial += t; }
-        if (parcial && S.aguardando > Date.now()) dica('… ' + parcial);
+        if (parcial) dica((S.aguardando > Date.now() ? '… ' : 'ouvi: ') + parcial);
+        if (fin && !(S.aguardando > Date.now()) && !ACORDA.test(sem(fin))) dica('ouvi: “' + fin.trim() + '” · para me chamar, comece com “Jarvis”');
         if (fin) ouviu(fin);
       };
       rec.onerror = (ev) => { if (ev.error === 'not-allowed' || ev.error === 'service-not-allowed') { S.ligado = false; pintar(); dica('O microfone foi bloqueado. Libere o microfone para este site nas configurações do navegador.'); } };
-      rec.onend = () => { rec = null; if (S.ligado && !S.falando && !parado) setTimeout(iniciarEscuta, 250); };
+      rec.onstart = () => { S.recAtivo = true; pintar(); };
+      rec.onend = () => { rec = null; S.recAtivo = false; pintar(); if (S.ligado && !S.falando && !parado) setTimeout(iniciarEscuta, 250); };
       rec.start();
-    } catch (e) { rec = null; }
+    } catch (e) { rec = null; S.recAtivo = false; if (S.ligado && !parado) setTimeout(iniciarEscuta, 1000); }
   };
   const pararEscuta = () => { parado = true; if (rec) { try { rec.onend = null; rec.abort(); } catch (e) { /* ok */ } rec = null; } };
   const retomarEscuta = () => { parado = false; if (S.ligado) setTimeout(iniciarEscuta, 300); };
@@ -266,7 +268,8 @@ footer button{font:inherit;border-radius:14px;border:1px solid rgba(124,243,255,
       mostrar('jv', f, confirmarUI()); falar(f, () => esperarPedido(7000)); return;
     }
     /* pedido de atualização falado ("já enviei a demo para X", "a Y respondeu que...", "marquei reunião com Z...") */
-    if (/\b(enviei|mandei|liguei|falei|respond|disse|falou|marquei|agendei|fechou|fechamos|fechei|aceitou|desistiu|perdid|interesse|pagou|pagamento|recebi|atualiz\w* (o )?crm|registr|anot)/.test(t) && !/^(atualiz|recarreg)\w*( o painel| tudo)?$/.test(t)) {
+    const pergunta = /^(quem|qual|quais|quant|como|o que|que |tem |existe|me (diga|fala|fale|mostra|mostre)|onde|quando|por que|resumo|status)/.test(t) || /\?\s*$/.test(txt);
+    if (!pergunta && /\b(enviei|mandei|liguei|falei|respondeu|responderam|disse|falou|marquei|agendei|fechou|fechamos|fechei|aceitou|desistiu|perdid|interesse|pagou|pagamento|recebi|atualiz\w* (o )?crm|registr|anot)/.test(t) && !/^(atualiz|recarreg)\w*( o painel| tudo)?$/.test(t)) {
       await fresco(); if (!S.crm.length) { const f = 'Preciso ler o CRM primeiro. Confira a senha nas configurações.'; mostrar('jv', f); falar(f); return; }
       S.pensando = true; pintar();
       const d = jstAgora(); const p2 = (n) => String(n).padStart(2, '0'); const agora = hojeBR() + ' ' + p2(d.getUTCHours()) + ':' + p2(d.getUTCMinutes());
@@ -325,7 +328,7 @@ footer button{font:inherit;border-radius:14px;border:1px solid rgba(124,243,255,
   /* ---------- botões ---------- */
   orb.onclick = async () => {
     S.ligado = !S.ligado; pintar();
-    if (S.ligado) { parado = false; iniciarEscuta(); const ok = await carregar(); const f = ok ? 'Jarvis online. ' + respostaPronta() : 'Jarvis online. Coloque a senha nas configurações para eu ler o CRM.'; mostrar('jv', f); falar(f); dica('Diga “Jarvis” e o pedido. Ex.: “Jarvis, o que eu faço primeiro hoje?”'); }
+    if (S.ligado) { parado = false; iniciarEscuta(); setTimeout(() => { if (S.ligado && !S.recAtivo && !S.falando) dica('O microfone não ligou. Clique no cadeado ao lado do endereço do site e permita o Microfone; depois recarregue a página.'); }, 9000); const ok = await carregar(); const f = ok ? 'Jarvis online. ' + respostaPronta() : 'Jarvis online. Coloque a senha nas configurações para eu ler o CRM.'; mostrar('jv', f); falar(f); dica('Diga “Jarvis” e o pedido. Ex.: “Jarvis, o que eu faço primeiro hoje?”'); }
     else { pararEscuta(); if (synth) synth.cancel(); if (audioAtual) { try { audioAtual.pause(); } catch (e) { /* ok */ } audioAtual = null; } S.aguardando = 0; pintar(); dica('Desligado. Toque no orbe para ligar.'); }
   };
   const enviarTexto = () => { const v = $('txt').value; $('txt').value = ''; pedir(v); };
