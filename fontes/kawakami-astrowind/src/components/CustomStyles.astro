@@ -1,0 +1,52 @@
+---
+// Font family is provided by Astro's native Fonts API (see `fonts` in
+// astro.config.ts and <Font /> in Layout.astro), exposed as `--font-inter`.
+// To switch typefaces, change the `fonts` entry and repoint `--aw-font-*` below.
+---
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600;700&family=Noto+Sans+JP:wght@400;700;900&display=swap" />
+<style is:inline>
+  h1, h2, h3, .font-heading { font-family: var(--aw-font-heading); font-weight: 700; letter-spacing: 0.005em; }
+  :lang(ja) h1, :lang(ja) h2, :lang(ja) h3 { font-family: 'Noto Sans JP', sans-serif; font-weight: 900; }
+  :root {
+    --aw-font-sans: 'Inter', var(--font-inter), 'Noto Sans JP', system-ui, sans-serif;
+    --aw-font-serif: var(--font-inter);
+    --aw-font-heading: 'Oswald', 'Noto Sans JP', var(--font-inter), sans-serif;
+
+    --aw-color-primary: rgb(212 164 67);
+    --aw-color-secondary: rgb(176 132 44);
+    --aw-color-accent: rgb(255 106 26);
+
+    --aw-color-text-heading: rgb(0 0 0);
+    --aw-color-text-default: rgb(16 16 16);
+    --aw-color-text-muted: rgb(16 16 16 / 66%);
+    --aw-color-bg-page: rgb(255 255 255);
+
+    --aw-color-bg-page-dark: rgb(18 20 23);
+
+    ::selection {
+      background-color: lavender;
+    }
+  }
+
+  .dark {
+    --aw-font-sans: 'Inter', var(--font-inter), 'Noto Sans JP', system-ui, sans-serif;
+    --aw-font-serif: var(--font-inter);
+    --aw-font-heading: 'Oswald', 'Noto Sans JP', var(--font-inter), sans-serif;
+
+    --aw-color-primary: rgb(212 164 67);
+    --aw-color-secondary: rgb(176 132 44);
+    --aw-color-accent: rgb(255 106 26);
+
+    --aw-color-text-heading: rgb(247, 248, 248);
+    --aw-color-text-default: rgb(229 236 246);
+    --aw-color-text-muted: rgb(229 236 246 / 66%);
+    --aw-color-bg-page: rgb(18 20 23);
+
+    ::selection {
+      background-color: black;
+      color: snow;
+    }
+  }
+</style>

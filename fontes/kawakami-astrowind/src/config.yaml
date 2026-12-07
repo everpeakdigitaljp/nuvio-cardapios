@@ -1,0 +1,71 @@
+site:
+  name: Indústria Kawakami
+  site: 'https://nuvio-cardapios.vercel.app'
+  base: '/kawakami-aw'
+  trailingSlash: true
+
+
+# Default SEO metadata
+metadata:
+  title:
+    default: Indústria Kawakami
+    template: '%s — Indústria Kawakami'
+  description: "Alta serralheria e soldagem sob medida em Kakegawa, Shizuoka. Projetos em aço para indústrias, comércios e residências."
+  robots:
+    index: true
+    follow: true
+  openGraph:
+    site_name: Indústria Kawakami
+    images:
+      - url: '~/assets/images/default.png'
+        width: 1200
+        height: 628
+    type: website
+  twitter:
+    handle: '@arthelokyo'
+    site: '@arthelokyo'
+    cardType: summary_large_image
+
+i18n:
+  language: pt-BR
+  textDirection: ltr
+
+apps:
+  blog:
+    isEnabled: false
+    postsPerPage: 8
+
+    post:
+      isEnabled: true
+      permalink: '/%slug%' # Variables: %slug%, %year%, %month%, %day%, %hour%, %minute%, %second%, %category%
+      robots:
+        index: true
+
+    list:
+      isEnabled: true
+      pathname: 'blog' # Blog main path, you can change this to "articles" (/articles)
+      robots:
+        index: true
+
+    category:
+      isEnabled: true
+      pathname: 'category' # Category main path /category/some-category, you can change this to "group" (/group/some-category)
+      robots:
+        index: true
+
+    tag:
+      isEnabled: true
+      pathname: 'tag' # Tag main path /tag/some-tag, you can change this to "topics" (/topics/some-category)
+      robots:
+        index: false
+
+    isRelatedPostsEnabled: true
+    relatedPostsCount: 4
+
+analytics:
+  vendors:
+    googleAnalytics:
+      id: null # or "G-XXXXXXXXXX"
+
+ui:
+  theme: 'dark' # Values: "system" | "light" | "dark" | "light:only" | "dark:only"
