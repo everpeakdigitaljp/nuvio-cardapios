@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Painel Comercial Nuvio</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#071530">
+<link rel="manifest" href="/painel/manifest.webmanifest">
+<link rel="icon" href="/painel/logo.png">
+<link rel="apple-touch-icon" href="/jarvis/icon-192.png">
+<link rel="stylesheet" href="/painel/painel.css">
+<style>
+:root{--font-anthropic-sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+html,body{margin:0;background:#071530}
+.jv-frame{padding:0}
+.jv-frame iframe{flex:1;width:100%;min-height:420px;border:0;background:#050d1f}
+.jv-painel.jv-frame{height:min(640px,calc(100vh - 140px))}
+</style>
+</head><body>
+
+<div class="np" id="painel" data-tema="escuro">
+<div class="np-frame">
+  <header class="np-nav">
+    <div class="np-logo"><img src="/painel/logo.png" alt="Nuvio"><span>Comercial</span></div>
+    <nav class="np-tabs" aria-label="Seções">
+      <button class="np-tab on" type="button" data-aba="painel">Painel</button>
+      <button class="np-tab" type="button" data-aba="trabalho">Área de trabalho</button>
+      <button class="np-tab" type="button" data-aba="clientes">Clientes</button>
+      <button class="np-tab" type="button" data-aba="vendas">Vendas</button>
+      <button class="np-tab" type="button" data-aba="custos">Custos</button>
+    </nav>
+    <div class="np-meses" data-draw="meses-nav"></div>
+    <div class="np-temas" aria-label="Tema">
+      <button type="button" data-tema="escuro" class="on" aria-label="Tema escuro">☾</button>
+      <button type="button" data-tema="medio" aria-label="Tema médio">☁</button>
+      <button type="button" data-tema="claro" aria-label="Tema claro">☀</button>
+    </div>
+    <div class="np-acts"><button class="np-pill" type="button" id="abrir-templates">▦ Templates</button><button class="np-pill" type="button" id="atualizar" title="Ler o CRM de novo">↻</button></div>
+  </header>
+  <p class="np-sub" data-draw="frase">—</p>
+
+  <!-- ===================== PAINEL ===================== -->
+  <section class="np-sec" id="aba-painel">
+  <div class="np-g">
+    <article class="np-c np-dark c-pipe" id="pipeline">
+      <div class="pipe-top"><span style="font-weight:700">Leads</span><b data-draw="p-leads" data-source="kpis" data-field="leads" data-row="0">—</b><span class="pipe-ic">◈</span></div>
+      <div class="pipe-mid"><i>CRM</i><span>•••• •••• </span><b data-draw="p-previas" data-source="kpis" data-field="previas" data-row="0">—</b><span>prévias a enviar</span></div>
+      <div class="pipe-row">
+        <div><big data-draw="p-receita" data-source="caixa" data-field="entradas" data-row="0">—</big><small>Entradas no mês</small></div>
+        <div style="text-align:center"><small style="display:block;margin-bottom:2px">Avanço</small><div class="ring" data-draw="p-ring"></div></div>
+      </div>
+      <div class="pipe-curve" data-draw="p-curva" data-source="semanas"></div>
+      <div class="pipe-foot">Contatos esta semana <b data-draw="p-semana" data-source="kpis" data-field="contatosSemana" data-row="0">—</b></div>
+    </article>
+
+    <article class="np-c c-caixa" id="caixa">
+      <h2>Caixa do mês</h2>
+      <div class="mini"><button type="button" data-ir="vendas">+ Venda</button><button type="button" data-ir="custos">+ Custo</button></div>
+      <div class="caixa">
+        <div class="np-chart" data-draw="caixa-donut" data-source="caixa" style="margin:0;min-height:170px"></div>
+        <div class="caixa-r">
+          <div class="io"><span class="ic">↓</span><span>Entradas</span><span class="tr"><i data-draw="io-in" style="background:linear-gradient(90deg,#3b6cff,#22d3ee)"></i></span><b data-draw="io-in-pc" data-source="caixa" data-field="pctEntradas" data-row="0">—</b></div>
+          <div class="io"><span class="ic">↑</span><span>Custos</span><span class="tr"><i data-draw="io-out" style="background:linear-gradient(90deg,#3b6cff,#5b8cff)"></i></span><b data-draw="io-out-pc" data-source="caixa" data-field="pctCustos" data-row="0">—</b></div>
+          <div class="caixa-sal">
+            <div class="leg" data-draw="caixa-leg" data-source="caixa"></div>
+            <div class="saldo"><b data-draw="saldo" data-source="caixa" data-field="saldo" data-row="0">—</b><small>Saldo</small></div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="np-c c-cal" id="calendario">
+      <div class="cal-head"><span class="cal-rings" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+        <button type="button" class="cal-nv" id="cal-ant" aria-label="Mês anterior">‹</button><b data-draw="cal-titulo">—</b><button type="button" class="cal-nv" id="cal-prox" aria-label="Próximo mês">›</button></div>
+      <div class="cal-dw"><span>S</span><span>T</span><span>Q</span><span>Q</span><span>S</span><span>S</span><span>D</span></div>
+      <div class="cal-grid" data-draw="cal-mini" data-source="gcal agenda"></div>
+      <p class="cal-pe" data-draw="cal-pe">—</p>
+    </article>
+
+    <article class="np-c c-cli" id="clientes-quentes">
+      <div class="cli-head"><h2>Clientes</h2><small style="color:var(--cy);font-weight:700"><span data-draw="c-acoes" data-source="kpis" data-field="acoesHoje" data-row="0">—</span> ações hoje</small><span class="pc" data-draw="c-pc" data-source="kpis" data-field="avanco" data-row="0">—</span></div>
+      <div class="cli-bar"><i data-draw="c-bar"></i></div>
+      <div data-draw="c-lista" data-source="quentes"></div>
+    </article>
+
+    <article class="np-c c-ativ" id="atividade">
+      <h2>Atividade <span class="seg"><button type="button" class="on" data-serie="contatos">Contatos</button><button type="button" data-serie="previas">Prévias</button><button type="button" data-serie="reunioes">Reuniões</button></span><span class="tot" data-draw="ativ-tot">—</span></h2>
+      <div class="np-chart" data-draw="ativ-chart" data-source="semanas" style="min-height:180px"></div>
+    </article>
+
+    <article class="np-c c-radar" id="abordagem">
+      <h2>Abordagem</h2>
+      <p class="np-h">Leads em cada passo</p>
+      <div class="np-chart" data-draw="radar" data-source="radar" style="min-height:170px"></div>
+    </article>
+
+    <article class="np-c c-acm" id="acoes-painel">
+      <div class="ag-top"><h2>Ações de hoje</h2>
+        <button type="button" class="tg on" data-af="urgente"><span>Urgentes</span><i></i></button>
+        <button type="button" class="tg on" data-af="resposta"><span>Respostas</span><i></i></button>
+        <button type="button" class="tg on" data-af="previa"><span>Prévias</span><i></i></button>
+        <div class="ag-nav"><button type="button" data-ir="clientes">Ver todas ›</button></div>
+      </div>
+      <div class="acm" data-draw="acoes-mini" data-source="acoes"></div>
+    </article>
+
+    <article class="np-c np-dark c-meses" id="tres-meses">
+      <h2>Últimos 3 meses</h2>
+      <div class="mm" data-draw="meses3" data-source="meses3"></div>
+      <div class="np-leg2"><span style="--c:#5b8cff">Entradas</span><span style="--c:#22d3ee">Custos</span></div>
+    </article>
+
+    <article class="np-c c-funil" id="funil">
+      <h2>Funil</h2>
+      <p class="np-h">Leads por etapa · toque para ver</p>
+      <div class="funil-wrap"><div class="funil-d" data-draw="funil-donut" data-source="funil"></div>
+      <div class="funil-l" data-draw="funil-leg" data-source="funil"></div></div>
+    </article>
+
+    <article class="np-c c-canais" id="origem-canal">
+      <h2>Origem e canal</h2>
+      <p class="np-h">De onde vêm os leads e por onde você fala com eles · toque para ver as empresas</p>
+      <div class="cn-wrap">
+        <div><h3>Canal de contato</h3><div class="cn-bars" data-draw="canais" data-source="canais"></div></div>
+        <div><h3>Origem do lead</h3><div class="cn-bars" data-draw="origens" data-source="origens"></div><p class="cn-av" data-draw="origem-aviso"></p></div>
+      </div>
+    </article>
+
+    <article class="np-c np-dark c-muse" id="muse">
+      <h2>🤖 Comandos do Muse</h2>
+      <div class="mu-k">
+        <div><b data-draw="mu-pend" data-source="museKpi" data-field="pendentes" data-row="0">—</b><small>Pendentes</small></div>
+        <div><b data-draw="mu-feitos" data-source="museKpi" data-field="feitos" data-row="0">—</b><small>Feitos</small></div>
+        <div><b data-draw="mu-erros" data-source="museKpi" data-field="erros" data-row="0">—</b><small>Com erro</small></div>
+      </div>
+      <div class="mu-l" data-draw="mu-lista" data-source="comandos"></div>
+      <p class="mu-pe" data-draw="mu-prox">—</p>
+    </article>
+  </div>
+  </section>
+
+  <!-- ===================== ÁREA DE TRABALHO ===================== -->
+  <section class="np-sec" id="aba-trabalho" hidden>
+    <article class="np-c rt" id="rotina-ias">
+      <div class="rt-top"><h2>Rotina das IAs · hoje</h2><span class="np-h">Acordo de 05/12/2026 · horário do Japão</span></div>
+      <div class="rt-k">
+        <button type="button" class="ot-tk-lnk" data-ir-tk="dup"><b data-draw="fx-esperando" data-source="fluxo" data-field="esperando" data-row="0">—</b><small>Esperando o ChatGPT conferir</small></button>
+        <div><b data-draw="fx-conferidos" data-source="fluxo" data-field="conferidos" data-row="0">—</b><small>Conferidos (inéditos)</small></div>
+        <button type="button" class="ot-tk-lnk" data-ir-tk="dup"><b data-draw="fx-duvidas" data-source="fluxo" data-field="duvidas" data-row="0">—</b><small>Dúvidas para você decidir</small></button>
+        <button type="button" class="ot-tk-lnk" data-ir-tk="conferir"><b data-draw="fx-desal" data-source="fluxo" data-field="desal" data-row="0">—</b><small>Linhas desalinhadas</small></button>
+      </div>
+      <div class="rt-linha" data-draw="rotina"></div>
+      <div class="rt-papeis">
+        <div><b>🤖 Muse</b><span>Pesquisa no Instagram, cadastra candidatos e deixa o recado “CONFERIR DUPLICIDADE” na coluna AC.</span></div>
+        <div><b>✦ ChatGPT</b><span>Confere os recados contra o CRM, trata duplicatas e faz a própria pesquisa (limite diário na Configuração das IAs).</span></div>
+        <div><b>◆ Claude</b><span>Mantém este painel, manda o resumo no seu celular às 9h15, 11h45, 14h15, 16h45 e 19h15 e cria no Google Agenda as reuniões com data no CRM.</span></div>
+        <div><b>👤 Edson</b><span>Decide abordagens, revisa os casos duvidosos e faz o contato. Nenhuma IA envia mensagem a lead.</span></div>
+      </div>
+    </article>
+    <div class="cfg-g">
+      <article class="np-c cfg" id="config-ias">
+        <div class="rt-top"><h2>⚙ Configuração das IAs</h2><a class="cfg-ed" href="https://docs.google.com/spreadsheets/d/16N0cJdDMSizHrWjEgwuPKkaMGj1v3eKaYvXiEBl-Qm0/edit" target="_blank" rel="noopener">Editar ↗</a></div>
+        <p class="np-h">O Muse e o ChatGPT leem esta planilha antes de trabalhar. Mude só a coluna Valor.</p>
+        <div class="cfg-l" data-draw="cfg-lista" data-source="config"></div>
+      </article>
+      <article class="np-c cfg" id="docs-base">
+        <div class="rt-top"><h2>📄 Documentos base</h2><a class="cfg-ed" href="https://drive.google.com/drive/folders/17perGTVwZsGii8KJpYl1NYCmIIX3YeYj" target="_blank" rel="noopener">Pasta ↗</a></div>
+        <p class="np-h">Modelos para o ChatGPT preparar os PDFs de cada cliente. Os PDFs prontos aparecem na lista do cliente, em Documentos.</p>
+        <div class="cfg-docs" data-draw="docs-base" data-source="config"></div>
+      </article>
+    </div>
+    <div class="ot" id="mapa-trabalho">
+      <div class="ot-root"><img src="/painel/logo.png" alt="Nuvio"></div>
+      <div class="ot-v"></div>
+      <div class="ot-deps">
+        <button type="button" class="ot-dep on" data-dep="com">Comercial<small>do lead ao fechamento</small></button>
+        <button type="button" class="ot-dep" data-dep="imp">Implantação<small>materiais, aprovação, produção</small><span class="ot-b" data-draw="dep-badge" data-dep-b="imp" data-source="depN" data-field="n" data-where="area=imp"></span></button>
+        <button type="button" class="ot-dep" data-dep="fin">Financeiro<small>faturas e pagamentos</small><span class="ot-b" data-draw="dep-badge" data-dep-b="fin" data-source="depN" data-field="n" data-where="area=fin"></span></button>
+        <button type="button" class="ot-dep" data-dep="sup">Suporte<small>clientes ativos e ajustes</small><span class="ot-b" data-draw="dep-badge" data-dep-b="sup" data-source="depN" data-field="n" data-where="area=sup"></span></button>
+      </div>
+      <div class="ot-fases" data-fases="com">
+        <div class="ot-col" style="--c:#22d3ee"><div class="ot-ph"><span class="ot-ic">⌕</span>Prospectar</div>
+          <button class="ot-tk" type="button" data-tk="novos">Novos leads<small>no CRM</small><span class="ot-b" data-draw="ot-badge" data-tk="novos" data-source="trabalhoN" data-field="n" data-where="tarefa=novos"></span></button>
+          <button class="ot-tk" type="button" data-tk="dup">Duplicidade<small>Muse lança · ChatGPT confere</small><span class="ot-b" data-draw="ot-badge" data-tk="dup" data-source="trabalhoN" data-field="n" data-where="tarefa=dup"></span></button>
+          <button class="ot-tk" type="button" data-tk="conferir">Conferir dados<small>telefone, cidade, segmento</small><span class="ot-b" data-draw="ot-badge" data-tk="conferir" data-source="trabalhoN" data-field="n" data-where="tarefa=conferir"></span></button>
+        </div>
+        <div class="ot-col" style="--c:#5b8cff"><div class="ot-ph"><span class="ot-ic">✉</span>Abordar</div>
+          <button class="ot-tk" type="button" data-tk="aberturas">Aberturas<small>enviar no WhatsApp ou Direct</small><span class="ot-b" data-draw="ot-badge" data-tk="aberturas" data-source="trabalhoN" data-field="n" data-where="tarefa=aberturas"></span></button>
+          <button class="ot-tk" type="button" data-tk="museAb">Com o Muse<small>abertura na fila ou em envio</small><span class="ot-b" data-draw="ot-badge" data-tk="museAb" data-source="trabalhoN" data-field="n" data-where="tarefa=museAb"></span></button>
+          <button class="ot-tk" type="button" data-tk="abEnviadas">Aberturas enviadas<small>quem enviou e quando</small><span class="ot-b" data-draw="ot-badge" data-tk="abEnviadas" data-source="trabalhoN" data-field="n" data-where="tarefa=abEnviadas"></span></button>
+          <button class="ot-tk" type="button" data-tk="retornos">Retornos<small>prazo vencido ou hoje</small><span class="ot-b" data-draw="ot-badge" data-tk="retornos" data-source="trabalhoN" data-field="n" data-where="tarefa=retornos"></span></button>
+          <button class="ot-tk" type="button" data-tk="semresp">Sem resposta<small>mais de 3 dias</small><span class="ot-b" data-draw="ot-badge" data-tk="semresp" data-source="trabalhoN" data-field="n" data-where="tarefa=semresp"></span></button>
+        </div>
+        <div class="ot-col" style="--c:#a78bfa"><div class="ot-ph"><span class="ot-ic">▣</span>Demo</div>
+          <button class="ot-tk" type="button" data-tk="json">Gerar JSON<small>pedir ao ChatGPT</small><span class="ot-b" data-draw="ot-badge" data-tk="json" data-source="trabalhoN" data-field="n" data-where="tarefa=json"></span></button>
+          <button class="ot-tk" type="button" data-tk="previas">Prévias a enviar<small>link novo pronto</small><span class="ot-b" data-draw="ot-badge" data-tk="previas" data-source="trabalhoN" data-field="n" data-where="tarefa=previas"></span></button>
+          <button class="ot-tk" type="button" data-tk="semlink">Falta link da demo<small>enviada, sem link no CRM</small><span class="ot-b" data-draw="ot-badge" data-tk="semlink" data-source="trabalhoN" data-field="n" data-where="tarefa=semlink"></span></button>
+          <button class="ot-tk" type="button" data-tk="semret">Demo sem retorno<small>mais de 5 dias</small><span class="ot-b" data-draw="ot-badge" data-tk="semret" data-source="trabalhoN" data-field="n" data-where="tarefa=semret"></span></button>
+        </div>
+        <div class="ot-col" style="--c:#fbbf24"><div class="ot-ph"><span class="ot-ic">☏</span>Conversar</div>
+          <button class="ot-tk" type="button" data-tk="respondeu">Respondeu<small>dar sequência</small><span class="ot-b" data-draw="ot-badge" data-tk="respondeu" data-source="trabalhoN" data-field="n" data-where="tarefa=respondeu"></span></button>
+          <button class="ot-tk" type="button" data-tk="reunioes">Reuniões<small>próximos 7 dias</small><span class="ot-b" data-draw="ot-badge" data-tk="reunioes" data-source="trabalhoN" data-field="n" data-where="tarefa=reunioes"></span></button>
+          <button class="ot-tk" type="button" data-tk="propostas">Propostas<small>aguardando resposta</small><span class="ot-b" data-draw="ot-badge" data-tk="propostas" data-source="trabalhoN" data-field="n" data-where="tarefa=propostas"></span></button>
+        </div>
+        <div class="ot-col" style="--c:#34d399"><div class="ot-ph"><span class="ot-ic">✓</span>Fechar</div>
+          <button class="ot-tk" type="button" data-tk="docs">Documentação inicial<small>proposta, termo do logo, guia de materiais</small><span class="ot-b" data-draw="ot-badge" data-tk="docs" data-source="trabalhoN" data-field="n" data-where="tarefa=docs"></span></button>
+          <button class="ot-tk" type="button" data-ir-dep="imp">Depois do fechamento →<small>continua em Implantação e Financeiro</small></button>
+        </div>
+      </div>
+      <div class="ot-fases f4" data-fases="imp" hidden>
+        <div class="ot-col" style="--c:#22d3ee"><div class="ot-ph"><span class="ot-ic">⇣</span>Materiais</div>
+          <button class="ot-tk" type="button" data-tk="materiais">Aguardando materiais<small>cliente manda fotos, logo, cardápio</small><span class="ot-b" data-draw="ot-badge" data-tk="materiais" data-source="trabalhoN" data-field="n" data-where="tarefa=materiais"></span></button>
+          <button class="ot-tk" type="button" data-tk="programacao">Materiais recebidos<small>analisar e programar a prévia</small><span class="ot-b" data-draw="ot-badge" data-tk="programacao" data-source="trabalhoN" data-field="n" data-where="tarefa=programacao"></span></button>
+        </div>
+        <div class="ot-col" style="--c:#a78bfa"><div class="ot-ph"><span class="ot-ic">✓</span>Aprovação</div>
+          <button class="ot-tk" type="button" data-tk="aprovacao">Prévia para aprovar<small>esperando o cliente</small><span class="ot-b" data-draw="ot-badge" data-tk="aprovacao" data-source="trabalhoN" data-field="n" data-where="tarefa=aprovacao"></span></button>
+        </div>
+        <div class="ot-col" style="--c:#fbbf24"><div class="ot-ph"><span class="ot-ic">⚙</span>Produção</div>
+          <button class="ot-tk" type="button" data-tk="producao">Produzir e publicar<small>depois do 1º pagamento</small><span class="ot-b" data-draw="ot-badge" data-tk="producao" data-source="trabalhoN" data-field="n" data-where="tarefa=producao"></span></button>
+        </div>
+        <div class="ot-col" style="--c:#34d399"><div class="ot-ph"><span class="ot-ic">⚑</span>Entrega</div>
+          <button class="ot-tk" type="button" data-tk="liberar">Liberar o site<small>depois do 2º pagamento</small><span class="ot-b" data-draw="ot-badge" data-tk="liberar" data-source="trabalhoN" data-field="n" data-where="tarefa=liberar"></span></button>
+        </div>
+      </div>
+      <div class="ot-fases f2" data-fases="sup" hidden>
+        <div class="ot-col" style="--c:#34d399"><div class="ot-ph"><span class="ot-ic">★</span>Clientes ativos</div>
+          <button class="ot-tk" type="button" data-tk="ativos">Clientes ativos<small>sites e cardápios entregues</small><span class="ot-b" data-draw="ot-badge" data-tk="ativos" data-source="trabalhoN" data-field="n" data-where="tarefa=ativos"></span></button>
+        </div>
+        <div class="ot-col" style="--c:#fbbf24"><div class="ot-ph"><span class="ot-ic">✎</span>Ajustes e manutenção</div>
+          <button class="ot-tk" type="button" data-tk="ajustes">Pedidos de ajuste<small>cardápio: na mensalidade · site: por atendimento</small><span class="ot-b" data-draw="ot-badge" data-tk="ajustes" data-source="trabalhoN" data-field="n" data-where="tarefa=ajustes"></span></button>
+        </div>
+      </div>
+      <div class="ot-fases f3" data-fases="fin" hidden>
+        <div class="ot-col" style="--c:#5b8cff"><div class="ot-ph"><span class="ot-ic">¥</span>1ª parcela</div>
+          <button class="ot-tk" type="button" data-tk="fatura1">Gerar 1ª fatura<small>prévia aprovada</small><span class="ot-b" data-draw="ot-badge" data-tk="fatura1" data-source="trabalhoN" data-field="n" data-where="tarefa=fatura1"></span></button>
+          <button class="ot-tk" type="button" data-tk="pag1">1º pagamento<small>fatura enviada, a receber</small><span class="ot-b" data-draw="ot-badge" data-tk="pag1" data-source="trabalhoN" data-field="n" data-where="tarefa=pag1"></span></button>
+        </div>
+        <div class="ot-col" style="--c:#a78bfa"><div class="ot-ph"><span class="ot-ic">¥</span>2ª parcela</div>
+          <button class="ot-tk" type="button" data-tk="fatura2">Gerar 2ª fatura<small>site no ar (+ 1ª mensalidade se tiver cardápio)</small><span class="ot-b" data-draw="ot-badge" data-tk="fatura2" data-source="trabalhoN" data-field="n" data-where="tarefa=fatura2"></span></button>
+          <button class="ot-tk" type="button" data-tk="pag2">2º pagamento<small>fatura enviada, a receber</small><span class="ot-b" data-draw="ot-badge" data-tk="pag2" data-source="trabalhoN" data-field="n" data-where="tarefa=pag2"></span></button>
+        </div>
+        <div class="ot-col" style="--c:#34d399"><div class="ot-ph"><span class="ot-ic">↻</span>Mensalidades</div>
+          <button class="ot-tk" type="button" data-tk="mensal">Cardápios ativos<small>cobrar a mensalidade todo mês</small><span class="ot-b" data-draw="ot-badge" data-tk="mensal" data-source="trabalhoN" data-field="n" data-where="tarefa=mensal"></span></button>
+        </div>
+      </div>
+      <p class="ot-leg"><span><i style="background:#ef4444"></i>Atrasado</span><span><i style="background:#f59e0b"></i>Hoje ou parado</span><span><i style="background:#0ea5c6"></i>Na fila</span></p>
+    </div>
+    <article class="np-c ot-pn" id="ot-painel">
+      <h2 data-draw="ot-titulo">—</h2>
+      <div class="ot-ferr">
+        <input id="ot-busca" type="search" placeholder="Filtrar por nome, cidade, segmento…" aria-label="Filtrar a lista">
+        <select id="ot-canal" data-draw="ot-canais" data-source="crm" aria-label="Filtrar por canal"></select>
+        <select id="ot-ordem" aria-label="Ordenar a lista">
+          <option value="prioridade">Ordenar: prioridade</option>
+          <option value="az">Empresa A → Z</option>
+          <option value="za">Empresa Z → A</option>
+          <option value="cidade">Cidade</option>
+          <option value="segmento">Segmento</option>
+          <option value="canal">Canal de contato</option>
+          <option value="etapa">Etapa</option>
+          <option value="prazo">Prazo do retorno</option>
+        </select>
+        <span class="ot-n" data-draw="ot-n" data-source="trabalho"></span>
+      </div>
+      <div class="ot-lista" data-draw="ot-lista" data-source="trabalho"></div>
+    </article>
+  </section>
+
+  <!-- ===================== CLIENTES ===================== -->
+  <section class="np-sec" id="aba-clientes" hidden>
+    <div class="np-g">
+      <article class="np-c" style="grid-column:span 4" id="acoes-hoje"><h2>⚡ Ações de hoje</h2><p class="np-h">Em ordem de urgência, horário do Japão.</p><div class="np-acao" data-draw="acoes" data-source="acoes"></div></article>
+      <article class="np-c" style="grid-column:span 8" id="lista-clientes">
+        <h2>Leads e clientes <span class="tot" data-draw="cli-n">—</span></h2>
+        <div class="np-form" style="grid-template-columns:1fr"><label>Buscar<input id="busca" type="search" placeholder="Nome, cidade ou segmento"></label></div>
+        <div class="np-chips" data-draw="cli-chips" data-source="funil"></div>
+        <span class="api-estado" data-draw="api-estado"></span><p class="api-aviso" id="api-aviso">⚠️ <b>Edição, cadastro e exclusão direta ainda não estão ligados à planilha.</b> Até ligar, o painel gera um comando para o ChatGPT. Para ligar: cole o código “API-CRM” no Apps Script do CRM e coloque o endereço /exec na configuração com a chave <b>url_planilha</b>.</p>
+        <div class="cli-sel"><button type="button" class="np-btn" id="cli-novo">+ Nova empresa</button><button type="button" class="cli-lixo" id="cli-lixeira" disabled aria-label="Excluir os selecionados">🗑 Excluir <span data-draw="cli-sel-n">—</span></button><small class="np-h">Marque as empresas e toque na lixeira.</small><span class="np-msg" data-draw="msg-exc"></span></div>
+        <div class="np-scroll"><table class="np-tbl" data-source="crm" data-row-key="Empresa"><thead><tr class="cli-sort"><th class="cli-ck"><input type="checkbox" id="cli-todos" data-draw="cli-todos" aria-label="Selecionar todas as empresas da lista"></th><th data-field="Empresa"><button type="button" data-ord="Empresa">Empresa</button></th><th data-field="Etapa"><button type="button" data-ord="Etapa">Etapa</button></th><th data-field="Próxima ação"><button type="button" data-ord="Próxima ação">Próxima ação</button></th><th data-field="Cidade / região"><button type="button" data-ord="Cidade / região">Cidade</button></th><th data-field="Segmento"><button type="button" data-ord="Segmento">Segmento</button></th><th data-field="Canal de contato"><button type="button" data-ord="Canal de contato">Canal</button></th><th data-field="Origem do lead"><button type="button" data-ord="Origem do lead">Origem</button></th><th data-field="Status do comando"><button type="button" data-ord="Status do comando">Muse</button></th><th>Ações</th></tr>
+<tr class="cli-filt"><th class="cli-ck"></th><th><input type="search" data-cf="Empresa" placeholder="Filtrar…" aria-label="Filtrar empresa"></th><th><select data-cf="Etapa" data-draw="cli-opt" data-campo="Etapa" data-source="crm" aria-label="Filtrar etapa"></select></th><th><input type="search" data-cf="Próxima ação" placeholder="Filtrar…" aria-label="Filtrar próxima ação"></th><th><input type="search" data-cf="Cidade / região" placeholder="Filtrar…" aria-label="Filtrar cidade"></th><th><input type="search" data-cf="Segmento" placeholder="Filtrar…" aria-label="Filtrar segmento"></th><th><select data-cf="Canal de contato" data-draw="cli-opt" data-campo="Canal de contato" data-source="crm" aria-label="Filtrar canal"></select></th><th><select data-cf="Origem do lead" data-draw="cli-opt" data-campo="Origem do lead" data-source="crm" aria-label="Filtrar origem"></select></th><th><select data-cf="Status do comando" data-draw="cli-opt" data-campo="Status do comando" data-source="crm" aria-label="Filtrar Muse"></select></th><th><button type="button" class="cli-limpar" id="cli-limpar">Limpar</button></th></tr></thead><tbody data-draw="cli-tbody"></tbody></table></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ===================== VENDAS ===================== -->
+  <section class="np-sec" id="aba-vendas" hidden>
+    <div class="np-g">
+      <article class="np-c" style="grid-column:span 12" id="nova-venda">
+        <h2>Registrar venda</h2>
+        <p class="np-h">Fica guardado só para você neste painel. Depois toque em Recibo para enviar ao cliente.</p>
+        <form class="np-form" id="f-venda">
+          <label>Cliente<input name="cliente" list="lista-empresas" required placeholder="Nome do restaurante"></label>
+          <datalist id="lista-empresas" data-draw="dl-empresas"></datalist>
+          <label>Produto<select name="produto"><option>Cardápio digital</option><option>Site / landing page</option><option>Combo site + cardápio</option><option>Fidelidade</option><option>Outro</option></select></label>
+          <label>Valor único (¥)<input name="valorUnico" type="number" min="0" step="100" inputmode="numeric" placeholder="0"></label>
+          <label>Mensalidade (¥)<input name="mensalidade" type="number" min="0" step="100" inputmode="numeric" placeholder="0"></label>
+          <label>Data<input name="data" type="date" required></label>
+          <label>Status<select name="status"><option>Pago</option><option>Pendente</option></select></label>
+          <label>Forma de pagamento<select name="pagamento"><option>Transferência</option><option>PayPay</option><option>Dinheiro</option><option>Cartão</option><option>Link de pagamento</option></select></label>
+          <label>Link do pagamento (opcional)<input name="link" type="url" placeholder="https://..."></label>
+          <label class="full">Observação<input name="obs" placeholder="Ex.: 1ª mensalidade grátis"></label>
+          <div class="full"><button class="np-btn" type="submit">Salvar venda</button> <span class="np-msg" data-draw="msg-venda"></span></div>
+        </form>
+      </article>
+      <article class="np-c" style="grid-column:span 12" id="lista-vendas">
+        <h2>Vendas <span class="tot" data-draw="vendas-tot" data-source="caixa" data-field="entradas" data-row="0">—</span></h2>
+        <div class="np-scroll"><table class="np-tbl" data-source="vendas" data-row-key="id"><thead><tr><th data-field="data">Data</th><th data-field="cliente">Cliente</th><th data-field="produto">Produto</th><th data-field="valorUnico">Único</th><th data-field="mensalidade">Mensal</th><th data-field="status">Status</th><th></th></tr></thead><tbody data-draw="vendas-tbody"></tbody></table></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ===================== CUSTOS ===================== -->
+  <section class="np-sec" id="aba-custos" hidden>
+    <div class="np-g">
+      <article class="np-c" style="grid-column:span 12" id="novo-custo">
+        <h2>Registrar custo</h2>
+        <p class="np-h">No celular, “Foto do recibo” abre a câmera. A foto fica guardada no painel.</p>
+        <form class="np-form" id="f-custo">
+          <label>Descrição<input name="descricao" required placeholder="Ex.: domínio, anúncio, gasolina"></label>
+          <label>Categoria<select name="categoria"><option>Fixo</option><option>Variável</option></select></label>
+          <label>Valor (¥)<input name="valor" type="number" min="0" step="1" inputmode="numeric" required></label>
+          <label>Data<input name="data" type="date" required></label>
+          <label>Foto do recibo<input name="foto" type="file" accept="image/*" capture="environment"></label>
+          <label>Link do comprovante (opcional)<input name="link" type="url" placeholder="https://..."></label>
+          <div class="full"><button class="np-btn" type="submit">Salvar custo</button> <span class="np-msg" data-draw="msg-custo"></span></div>
+        </form>
+      </article>
+      <article class="np-c" style="grid-column:span 12" id="lista-custos">
+        <h2>Custos <span class="tot" data-draw="custos-tot" data-source="caixa" data-field="custos" data-row="0">—</span></h2>
+        <div class="np-scroll"><table class="np-tbl" data-source="custos" data-row-key="id"><thead><tr><th>Foto</th><th data-field="data">Data</th><th data-field="descricao">Descrição</th><th data-field="categoria">Categoria</th><th data-field="valor">Valor</th><th></th></tr></thead><tbody data-draw="custos-tbody"></tbody></table></div>
+      </article>
+    </div>
+  </section>
+</div>
+
+  <!-- ===================== JARVIS ===================== -->
+  <button type="button" class="jv-orb" id="jv-orb" aria-label="Abrir o Jarvis"><span class="jv-r r1"></span><span class="jv-r r2"></span><span class="jv-r r3"></span><span class="jv-core">J</span></button>
+  <section class="jv-painel jv-frame" id="jv-painel" hidden aria-label="Jarvis">
+    <div class="jv-top"><span class="jv-mini"><span class="jv-r r1"></span><span class="jv-core">J</span></span><div><b>JARVIS</b><small>Fale “Jarvis” e o pedido · ele continua ouvindo com esta janela fechada</small></div><button type="button" class="jv-x" id="jv-fechar" aria-label="Fechar">✕</button></div>
+    <iframe id="jv-iframe" title="Jarvis" allow="microphone; autoplay"></iframe>
+  </section>
+
+  <div class="np-mod" id="mod-senha" hidden><div class="box np-c" style="background:linear-gradient(160deg,#10305c,#0b2244);color:#e8f0ff">
+    <h2>🔒 Senha do painel</h2>
+    <p class="np-h" id="senha-motivo">Digite a senha do Jarvis para o painel ler o CRM.</p>
+    <form class="np-form" id="f-senha" style="grid-template-columns:1fr">
+      <label>Senha (a mesma do Apps Script e do Jarvis)<input id="senha-campo" type="password" autocomplete="current-password" required></label>
+      <div><button class="np-btn" type="submit">Entrar</button></div>
+      <p class="np-h" style="margin:0">Fica guardada só neste aparelho. Sem ela, este endereço não mostra nada do CRM.</p>
+    </form>
+  </div></div>
+
+  <div class="np-mod" id="mod-ficha" hidden><div class="box ficha np-c" role="dialog" aria-label="Ficha do cliente">
+    <button type="button" class="cal-x fx-x" id="fechar-ficha" aria-label="Fechar">✕</button>
+    <div data-draw="ficha" data-source="crm"></div>
+  </div></div>
+
+  <div class="np-mod" id="mod-dup" hidden><div class="box ficha dupx" role="dialog" aria-label="Conferir duplicidade">
+    <button type="button" class="cal-x fx-x" id="fechar-dup" aria-label="Fechar">✕</button>
+    <h2>Conferir duplicidade</h2>
+    <p class="np-h">A decisão vira um comando para o ChatGPT. Ele executa na planilha e o item sai desta lista.</p>
+    <div data-draw="dup" data-source="dupPares crm dupDecisoes"></div>
+    <p class="np-msg" data-draw="msg-dup"></p>
+  </div></div>
+
+  <div class="np-mod" id="mod-edit" hidden><div class="box ficha edx" role="dialog" aria-label="Editar empresa">
+    <button type="button" class="cal-x fx-x" id="fechar-edit" aria-label="Fechar">✕</button>
+    <h2 data-draw="edit-titulo">—</h2>
+    <p class="np-h">Altere o que precisar. Só os campos mudados são gravados na planilha. Datas no formato dd/mm/aaaa (reunião com hora, horário do Japão).</p>
+    <form id="f-edit" class="ed-form">
+      <fieldset class="ed-g"><legend>Cadastro</legend>
+      <label>Empresa<input data-col="Empresa" required></label>
+      <label>Segmento<input data-col="Segmento"></label>
+      <label>Cidade / região<input data-col="Cidade / região"></label>
+      <label>Oferta<input data-col="Oferta"></label>
+      <label>Origem do lead<input data-col="Origem do lead"></label>
+      <label>Responsável<input data-col="Responsável"></label>
+      </fieldset>
+      <fieldset class="ed-g"><legend>Contato</legend>
+      <label>Pessoa de contato<input data-col="Pessoa de contato"></label>
+      <label>WhatsApp / telefone<input data-col="WhatsApp / telefone"></label>
+      <label>E-mail<input data-col="E-mail"></label>
+      <label>Canal de contato<input data-col="Canal de contato" list="ed-canais"><datalist id="ed-canais"><option value="WhatsApp"></option><option value="Instagram"></option><option value="Facebook"></option><option value="LINE"></option><option value="Telefone"></option><option value="E-mail"></option><option value="Instagram / WhatsApp"></option></datalist></label>
+      <label>Perfil / site<input data-col="Perfil / site"></label>
+      </fieldset>
+      <fieldset class="ed-g"><legend>Funil</legend>
+      <label>Etapa<select data-col="Etapa"><option value="Novo lead">Novo lead</option><option value="Contato feito">Contato feito</option><option value="Aguardando resposta">Aguardando resposta</option><option value="Respondeu">Respondeu</option><option value="Em qualificação">Em qualificação</option><option value="Reunião agendada">Reunião agendada</option><option value="Proposta enviada">Proposta enviada</option><option value="Fechado">Fechado</option><option value="Perdido">Perdido</option></select></label>
+      <label class="full">Próxima ação<textarea data-col="Próxima ação" rows="3"></textarea></label>
+      <label>Prazo do retorno<input data-col="Prazo do retorno" placeholder="dd/mm/aaaa"></label>
+      <label>Reunião (JST)<input data-col="Reunião (JST)" placeholder="dd/mm/aaaa hh:mm"></label>
+      <label>Link da reunião<input data-col="Link da reunião"></label>
+      <label class="ed-ck"><input type="checkbox" data-col="1 · Abertura enviada"> 1 · Abertura enviada</label>
+      <label class="ed-ck"><input type="checkbox" data-col="2 · Dificuldade abordada"> 2 · Dificuldade abordada</label>
+      <label class="ed-ck"><input type="checkbox" data-col="3 · Demonstração oferecida"> 3 · Demonstração oferecida</label>
+      <label class="ed-ck"><input type="checkbox" data-col="Prévia já enviada?"> Prévia já enviada?</label>
+      <label>Link atual da prévia<input data-col="Link atual da prévia"></label>
+      <label>Último link enviado<input data-col="Último link enviado"></label>
+      <label>Data do envio<input data-col="Data do envio" placeholder="dd/mm/aaaa"></label>
+      <label>Data do último contato<input data-col="Data do último contato" placeholder="dd/mm/aaaa"></label>
+      <label class="full">Retorno recebido<textarea data-col="Retorno recebido" rows="3"></textarea></label>
+      </fieldset>
+      <fieldset class="ed-g"><legend>IAs (Muse e ChatGPT)</legend>
+      <label class="full">Comando para o Muse<textarea data-col="Comando para o Muse" rows="3"></textarea></label>
+      <label>Status do comando<select data-col="Status do comando"><option value="">—</option><option value="Pendente">Pendente</option><option value="Em andamento">Em andamento</option><option value="Feito">Feito</option><option value="Erro">Erro</option></select></label>
+      <label class="full">Resultado / última execução<textarea data-col="Resultado / última execução" rows="3"></textarea></label>
+      <label class="full">Notas do Muse<textarea data-col="Notas do Muse" rows="3"></textarea></label>
+      </fieldset>
+      <fieldset class="ed-g"><legend>Pós-venda</legend>
+      <label>Pós-venda<select data-col="Pós-venda"><option value="">—</option><option value="Enviar documentação inicial">Enviar documentação inicial</option><option value="Documentação enviada">Documentação enviada</option><option value="Materiais recebidos">Materiais recebidos</option><option value="Prévia enviada para aprovação">Prévia enviada para aprovação</option><option value="Aprovado">Aprovado</option><option value="1ª fatura enviada">1ª fatura enviada</option><option value="1º pagamento recebido">1º pagamento recebido</option><option value="Site no ar">Site no ar</option><option value="2ª fatura enviada">2ª fatura enviada</option><option value="2º pagamento recebido">2º pagamento recebido</option><option value="Concluído">Concluído</option></select></label>
+      <label class="full">Documentos (links)<textarea data-col="Documentos (links)" rows="3"></textarea></label>
+      </fieldset>
+      <fieldset class="ed-g"><legend>Observações</legend>
+      <label class="full">Observações<textarea data-col="Observações" rows="3"></textarea></label>
+      </fieldset>
+      <p class="np-msg" data-draw="msg-edit"></p>
+      <div class="ed-acts"><button class="np-btn" type="submit">Salvar na planilha</button> <button class="np-btn sec" type="button" id="cancelar-edit">Cancelar</button></div>
+    </form>
+  </div></div>
+
+  <div class="np-mod" id="mod-exc" hidden><div class="box ficha excx" role="dialog" aria-label="Excluir empresas">
+    <button type="button" class="cal-x fx-x" id="fechar-exc" aria-label="Fechar">✕</button>
+    <h2>🗑 Excluir do projeto?</h2>
+    <p class="exc-alerta">⚠️ Estas empresas vão sair do CRM e de todas as abas e planilhas do Nuvio. Não aparecem mais no painel.</p>
+    <ul class="exc-lista" data-draw="exc-lista" data-source="crm exclusoes"></ul>
+    <div class="exc-direto" hidden>
+      <p class="np-h">Ao tocar em <b>Sim, excluir</b>, abre uma aba do Google que apaga na hora e mostra o resultado. Uma cópia de cada linha fica na aba “Excluídos” do CRM, caso precise recuperar.</p>
+      <div><button class="np-btn perigo" type="button" id="exc-sim">Sim, excluir</button> <button class="np-btn sec" type="button" id="exc-cancelar">Cancelar</button></div>
+    </div>
+    <div class="exc-cmdbloco">
+      <p class="np-h">A exclusão direta ainda não foi ligada (falta o endereço <b>url_planilha</b> na planilha de configuração). Por enquanto quem apaga é o ChatGPT, com este comando:</p>
+      <pre class="exc-cmd" data-draw="exc-cmd"></pre>
+      <p class="np-h">Toque em <b>Copiar e abrir a planilha</b> e cole o comando na coluna “Comando para o Muse” da <b data-draw="exc-onde">—</b>, com o status em Pendente.</p>
+      <div><button class="np-btn perigo" type="button" id="exc-ok">Copiar e abrir a planilha</button> <button class="np-btn sec" type="button" id="exc-cancelar2">Cancelar</button></div>
+    </div>
+    <p class="np-msg" data-draw="msg-exc"></p>
+  </div></div>
+
+  <div class="np-mod" id="mod-recibo" hidden><div class="box"><div data-draw="recibo"></div>
+    <div class="acts"><button class="np-btn sec" type="button" id="fechar-recibo">Fechar</button></div></div></div>
+
+  <div class="np-mod" id="mod-cmd" hidden><div class="box np-c" style="background:linear-gradient(160deg,#10305c,#0b2244);color:#e8f0ff">
+    <h2>🤖 Comando para o Muse</h2>
+    <p class="np-h" data-draw="cmd-empresa">—</p>
+    <div class="cmd-atual" data-draw="cmd-atual" data-source="comandos"></div>
+    <div class="np-chips">
+      <button type="button" data-modelo="Envie a 2ª mensagem de acompanhamento, perguntando se ele viu o cardápio de demonstração.">2ª mensagem</button>
+      <button type="button" data-modelo="Envie o link da demonstração: ">Enviar demo</button>
+      <button type="button" data-modelo="Pergunte qual o melhor dia e horário para uma conversa de 15 minutos.">Marcar reunião</button>
+      <button type="button" data-modelo="Agradeça a resposta e pergunte se ficou alguma dúvida sobre o cardápio digital.">Agradecer e tirar dúvida</button>
+    </div>
+    <form class="np-form" id="f-cmd" style="grid-template-columns:1fr">
+      <label>O que o Muse deve fazer<textarea name="texto" id="cmd-texto" rows="4" placeholder="Ex.: Envie a 2ª mensagem perguntando se ele viu o cardápio."></textarea></label>
+      <p class="np-h" style="margin:0">Toque em <b>Copiar e abrir a planilha</b>, cole na coluna “Comando para o Muse” da linha desse cliente e deixe o status em Pendente.</p>
+      <span class="np-msg" data-draw="msg-cmd"></span>
+      <div><button class="np-btn" type="submit">Copiar e abrir a planilha</button> <button class="np-btn sec" type="button" id="fechar-cmd">Cancelar</button></div>
+    </form>
+  </div></div>
+
+  <div class="np-mod" id="mod-cal" hidden><div class="box calx">
+    <div class="cal-head"><span class="cal-rings" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span><button type="button" class="cal-nv" id="calx-ant" aria-label="Mês anterior">‹</button><b data-draw="cal-titulo">—</b><button type="button" class="cal-nv" id="calx-prox" aria-label="Próximo mês">›</button><button type="button" class="cal-x" id="fechar-cal" aria-label="Fechar">✕</button></div>
+    <div class="calx-body">
+      <div><div class="cal-dw"><span>SEG</span><span>TER</span><span>QUA</span><span>QUI</span><span>SEX</span><span>SÁB</span><span>DOM</span></div><div class="cal-grid big" data-draw="cal-big" data-source="gcal agenda"></div></div>
+      <aside class="calx-dia"><h3 data-draw="cal-dia-titulo">—</h3><div data-draw="cal-dia" data-source="gcal agenda"></div><button class="np-btn" type="button" id="agendar-dia">+ Agendar neste dia</button></aside>
+    </div>
+  </div></div>
+
+  <div class="np-mod" id="mod-agendar" hidden><div class="box np-c" style="background:linear-gradient(160deg,#10305c,#0b2244);color:#e8f0ff">
+    <h2>Agendar reunião</h2><p class="np-h">Cria o evento direto na sua Google Agenda, em horário do Japão.</p>
+    <form class="np-form" id="f-agendar" style="grid-template-columns:1fr">
+      <label>Cliente<input name="cliente" list="lista-empresas" required></label>
+      <label>Data<input name="data" type="date" required></label>
+      <label>Hora<input name="hora" type="time" value="10:00" required></label>
+      <label>Duração<select name="dur"><option value="30">30 min</option><option value="45">45 min</option><option value="60">1 hora</option></select></label>
+      <label style="flex-direction:row;align-items:center;gap:8px"><input type="checkbox" name="meet" checked style="width:auto"> Criar link do Google Meet</label>
+      <span class="np-msg" data-draw="msg-agendar"></span>
+      <div><button class="np-btn" type="submit">Agendar</button> <button class="np-btn sec" type="button" id="fechar-agendar">Cancelar</button></div>
+    </form>
+  </div></div>
+
+  <div class="np-menu" id="menu-templates" hidden><nav aria-label="Templates">
+    <div style="display:flex;align-items:center;gap:10px"><strong style="font-size:18px">Templates para mostrar</strong><button class="np-pill" type="button" id="fechar-templates" style="margin-left:auto">Fechar ✕</button></div>
+    <p style="color:#8ea6cf;font-size:13px;margin:6px 0 0">Abre em nova aba, pronto para compartilhar a tela na reunião.</p>
+    <h3>Cardápios digitais</h3>
+    <a href="https://nuvio-cardapios.vercel.app/" target="_blank" rel="noopener"><span>Sabor da Terra<small>Restaurante · estilo Caseiro</small></span><em>Abrir ↗</em></a>
+    <a href="https://nuvio-cardapios.vercel.app/brasa-nobre" target="_blank" rel="noopener"><span>Brasa Nobre<small>Churrascaria · estilo Noite</small></span><em>Abrir ↗</em></a>
+    <a href="https://nuvio-cardapios.vercel.app/tropical-acai" target="_blank" rel="noopener"><span>Tropical Açaí &amp; Burger<small>Monte seu açaí · estilo Vibrante</small></span><em>Abrir ↗</em></a>
+    <h3>Sites (landing pages)</h3>
+    <a href="https://nuvio-cardapios.vercel.app/site/brasa-nobre" target="_blank" rel="noopener"><span>Brasa Nobre<small>Estilo Editorial</small></span><em>Abrir ↗</em></a>
+    <a href="https://nuvio-cardapios.vercel.app/site/tropical-acai" target="_blank" rel="noopener"><span>Tropical Açaí<small>Estilo Pop</small></span><em>Abrir ↗</em></a>
+    <a href="https://nuvio-cardapios.vercel.app/site/sabor-da-terra" target="_blank" rel="noopener"><span>Sabor da Terra<small>Estilo Leve</small></span><em>Abrir ↗</em></a>
+    <h3>Tudo</h3>
+    <a href="https://nuvio-cardapios.vercel.app/demos" target="_blank" rel="noopener"><span>Vitrine de demos<small>Copiar link e enviar pelo WhatsApp</small></span><em>Abrir ↗</em></a>
+    <a href="https://docs.google.com/spreadsheets/d/1JfnQ72PS3GCtI4cAQLPmcZ2P9dADTOvdYI1R_dPzPMY/edit" target="_blank" rel="noopener"><span>CRM (planilha)<small>Abrir no Google Sheets</small></span><em>Abrir ↗</em></a>
+  </nav></div>
+</div>
+
+<script src="/painel/d3.min.js"></script>
+<script src="/painel/dash-shim.js"></script>
+<script src="/painel/dados.js"></script>
+<script src="/painel/desenhos.js"></script>
+<script src="/painel/controles.js"></script>
+<script>
+(function () {
+  const orb = document.getElementById('jv-orb'), pn = document.getElementById('jv-painel'), fr = document.getElementById('jv-iframe');
+  const abrir = (v) => { if (v && !fr.src) fr.src = '/jarvis?embed=1'; pn.hidden = !v; };
+  orb.addEventListener('click', () => abrir(pn.hidden));
+  document.getElementById('jv-fechar').addEventListener('click', () => abrir(false));
+  document.addEventListener('keydown', (e) => { if (e.ctrlKey && (e.code === 'Space' || e.key === ' ')) { e.preventDefault(); abrir(true); } });
+  const fs = document.getElementById('f-senha');
+  fs.addEventListener('submit', (e) => { e.preventDefault(); window.npSalvarSenha(document.getElementById('senha-campo').value); document.getElementById('mod-senha').hidden = true; });
+  dash._iniciar();
+})();
+</script>
+
+
+</body></html>

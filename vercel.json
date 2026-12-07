@@ -1,6 +1,10 @@
 {
   "rewrites": [
     {
+      "source": "/painel",
+      "destination": "/painel/index.html"
+    },
+    {
       "source": "/jarvis",
       "destination": "/jarvis/index.html"
     },
@@ -50,6 +54,15 @@
         {
           "key": "Service-Worker-Allowed",
           "value": "/jarvis/"
+        }
+      ]
+    },
+    {
+      "source": "/painel/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
         }
       ]
     }

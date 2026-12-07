@@ -1,0 +1,14 @@
+{
+  "name": "Painel Comercial Nuvio",
+  "short_name": "Nuvio",
+  "start_url": "/painel",
+  "scope": "/painel",
+  "display": "standalone",
+  "background_color": "#071530",
+  "theme_color": "#071530",
+  "lang": "pt-BR",
+  "icons": [
+    { "src": "/jarvis/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/jarvis/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
