@@ -374,8 +374,12 @@ body.e-leve{--bg:#f6f2ea;--ink:#1f1d1a;--muted:#6d675e;--card:#fffdf8;--line:#e6
       (D.cardapio ? '<a class="btn pri sm" href="' + esc(D.cardapio) + '">' + esc(u('cardapio')) + '</a>' : '') + '</div></div></header>';
 
     /* hero */
+    /* sem reserva (ex.: prestador de serviço): o botão vai direto ao WhatsApp, com texto pronto opcional */
+    var temReserva = D.reserva && D.reserva.ativo !== false;
+    var waTxt = wa + (D.whatsapp_texto ? '?text=' + encodeURIComponent(t(D.whatsapp_texto)) : '');
     var ctas = (D.cardapio ? '<a class="btn pri" href="' + esc(D.cardapio) + '">' + esc(u('cardapio')) + ' →</a>' : '') +
-      '<a class="btn sec" href="#reservar">' + esc(t(D.reserva && D.reserva.botao) || u('reservar')) + '</a>';
+      (temReserva ? '<a class="btn sec" href="#reservar">' + esc(t(D.reserva && D.reserva.botao) || u('reservar')) + '</a>'
+        : '<a class="btn ' + (D.cardapio ? 'sec' : 'pri') + '" target="_blank" rel="noopener" href="' + esc(waTxt) + '">' + esc(t(D.whatsapp_botao) || u('falar')) + '</a>');
     var heroTxt = '<div class="tipo">' + esc(t(D.tipo)) + '</div><h1>' + rich(t(D.titulo) || D.nome) + '</h1><p>' + esc(t(D.slogan)) + '</p><div class="ctas">' + ctas + '</div>';
     if (estilo === 'editorial') {
       h += '<section class="hero" id="topo" style="padding:0">' + (D.capa ? '<img class="bg" src="' + esc(D.capa) + '" alt="">' : '') + '<div class="wrap">' + heroTxt + '</div></section>';

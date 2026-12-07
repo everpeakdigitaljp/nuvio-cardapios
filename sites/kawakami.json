@@ -1,0 +1,212 @@
+{
+  "demo": true,
+  "vitrine": true,
+  "idiomas": [
+    "pt",
+    "ja"
+  ],
+  "idioma_padrao": "pt",
+  "contato": {
+    "whatsapp": "090-9251-0716",
+    "line": "",
+    "instagram": "@industria_kawakami",
+    "telefone": ""
+  },
+  "creditos_url": "#",
+  "creditos_fotos": "Fotos de demonstração: Pexels (pexels.com), licença gratuita. Trocar pelas fotos reais da Kawakami.",
+  "slug": "kawakami",
+  "estilo": "editorial",
+  "nome": "Indústria Kawakami",
+  "tipo": {
+    "pt": "Alta serralheria · Kakegawa",
+    "ja": "金属加工・溶接 · 掛川"
+  },
+  "titulo": {
+    "pt": "Indústria *Kawakami*",
+    "ja": "*川上*工業"
+  },
+  "slogan": {
+    "pt": "Alta serralheria e soldagem sob medida em Kakegawa. Projetos em aço para indústrias, comércios e residências.",
+    "ja": "掛川のオーダーメイド金属加工・溶接。工場・店舗・住宅向けの鉄骨加工と溶接に対応します。"
+  },
+  "cores": {
+    "primaria": "#d4a443",
+    "destaque": "#d4a443"
+  },
+  "capa": "https://images.pexels.com/photos/34039390/pexels-photo-34039390.jpeg?auto=compress&cs=tinysrgb&w=1600",
+  "endereco": "Kakegawa, Shizuoka",
+  "mapa_busca": "Kakegawa, Shizuoka",
+  "whatsapp_texto": {
+    "pt": "Olá! Vi a página da Indústria Kawakami e gostaria de pedir um orçamento.\nO que preciso fazer:\nCidade onde será o serviço:\nMedidas aproximadas, se já tiver:\nPosso mandar fotos de referência por aqui.",
+    "ja": "川上工業のページを見て、お見積もりの相談をしたくご連絡しました。\nご相談内容：\n施工場所（市町村）：\nおおよその寸法（分かる範囲で）：\n必要に応じて参考写真をお送りします。"
+  },
+  "whatsapp_botao": {
+    "pt": "Pedir orçamento pelo WhatsApp",
+    "ja": "WhatsAppで見積もりを相談"
+  },
+  "destaques": [
+    {
+      "numero": "2022",
+      "texto": {
+        "pt": "ano de fundação",
+        "ja": "創業"
+      }
+    },
+    {
+      "numero": "Sob medida",
+      "texto": {
+        "pt": "cada projeto para o seu uso",
+        "ja": "用途に合わせて一点ずつ製作"
+      }
+    },
+    {
+      "numero": "PT · 日本語",
+      "texto": {
+        "pt": "atendimento em dois idiomas",
+        "ja": "ポルトガル語・日本語で対応"
+      }
+    }
+  ],
+  "sobre": {
+    "titulo": {
+      "pt": "Da oficina à *obra*.",
+      "ja": "工場から*現場*へ。"
+    },
+    "texto": {
+      "pt": "A Indústria Kawakami desenvolve projetos em aço para clientes industriais, comerciais e residenciais. Com base em Kakegawa, Shizuoka, reúne soldagem e serralheria sob medida para diferentes tipos de projeto.\n\nTudo começou com pequenos serviços de solda que Alexandre e Satiko Kawakami faziam para ajudar amigos. Hoje as estruturas são soldadas na oficina e entregues montadas na obra.",
+      "ja": "川上工業は、工場・店舗・住宅のお客様に向けて鉄の製品を手がけています。静岡県掛川市を拠点に、溶接とオーダーメイドの金属加工をお届けします。\n\nアレシャンドレとサチコ・カワカミが友人のために小さな溶接を手伝ったことから始まりました。現在は工場で溶接した鉄骨を現場で組み立てて納品しています。"
+    },
+    "foto": "https://images.pexels.com/photos/15209789/pexels-photo-15209789.jpeg?auto=compress&cs=tinysrgb&w=900"
+  },
+  "servicos": {
+    "titulo": {
+      "pt": "O que a *Kawakami* faz",
+      "ja": "川上工業の*事業内容*"
+    },
+    "texto": {
+      "pt": "Serralheria para projetos industriais, comerciais e residenciais.",
+      "ja": "工場・店舗・住宅のための金属加工。"
+    },
+    "itens": [
+      {
+        "nome": {
+          "pt": "Soldagem e serralheria",
+          "ja": "溶接・金属加工"
+        },
+        "texto": {
+          "pt": "Juntas, peças e reparos em aço, na oficina ou no local.",
+          "ja": "鋼材の接合・部品製作・修理を工場または現場で。"
+        },
+        "foto": "https://images.pexels.com/photos/73833/pexels-photo-73833.jpeg?auto=compress&cs=tinysrgb&w=700"
+      },
+      {
+        "nome": {
+          "pt": "Estruturas metálicas",
+          "ja": "鉄骨構造"
+        },
+        "texto": {
+          "pt": "Estruturas sob medida, da fabricação à montagem.",
+          "ja": "設計に合わせた鉄骨を製作から組立まで。"
+        },
+        "foto": "https://images.pexels.com/photos/29274538/pexels-photo-29274538.jpeg?auto=compress&cs=tinysrgb&w=700"
+      },
+      {
+        "nome": {
+          "pt": "Móveis industriais",
+          "ja": "インダストリアル家具"
+        },
+        "texto": {
+          "pt": "Balcões, bancadas e estruturas de apoio em aço.",
+          "ja": "カウンター、作業台、スチール什器。"
+        },
+        "foto": "https://images.pexels.com/photos/7461112/pexels-photo-7461112.jpeg?auto=compress&cs=tinysrgb&w=700"
+      },
+      {
+        "nome": {
+          "pt": "Contêineres personalizados",
+          "ja": "コンテナ改造"
+        },
+        "texto": {
+          "pt": "Contêineres adaptados para o uso que você precisa.",
+          "ja": "用途に合わせたコンテナのカスタマイズ。"
+        },
+        "foto": "https://images.pexels.com/photos/14890007/pexels-photo-14890007.jpeg?auto=compress&cs=tinysrgb&w=700"
+      },
+      {
+        "nome": {
+          "pt": "Food trucks",
+          "ja": "キッチンカー製作"
+        },
+        "texto": {
+          "pt": "Fabricação e adaptação de unidades móveis.",
+          "ja": "移動販売車の製作・改造。"
+        },
+        "foto": "https://images.pexels.com/photos/1766682/pexels-photo-1766682.jpeg?auto=compress&cs=tinysrgb&w=700"
+      },
+      {
+        "nome": {
+          "pt": "Reformas e manutenção",
+          "ja": "改修・メンテナンス"
+        },
+        "texto": {
+          "pt": "Reparos e reforços em estruturas existentes.",
+          "ja": "既存構造物の補修・補強。"
+        },
+        "foto": "https://images.pexels.com/photos/29385994/pexels-photo-29385994.jpeg?auto=compress&cs=tinysrgb&w=700"
+      }
+    ]
+  },
+  "galeria": [
+    "https://images.pexels.com/photos/37554328/pexels-photo-37554328.jpeg?auto=compress&cs=tinysrgb&w=1000",
+    "https://images.pexels.com/photos/36003987/pexels-photo-36003987.jpeg?auto=compress&cs=tinysrgb&w=600",
+    "https://images.pexels.com/photos/5313711/pexels-photo-5313711.jpeg?auto=compress&cs=tinysrgb&w=600",
+    "https://images.pexels.com/photos/29543207/pexels-photo-29543207.jpeg?auto=compress&cs=tinysrgb&w=600",
+    "https://images.pexels.com/photos/36003978/pexels-photo-36003978.jpeg?auto=compress&cs=tinysrgb&w=600",
+    "https://images.pexels.com/photos/26864250/pexels-photo-26864250.jpeg?auto=compress&cs=tinysrgb&w=600"
+  ],
+  "reserva": {
+    "ativo": false
+  },
+  "faq": [
+    {
+      "p": {
+        "pt": "Como peço um orçamento?",
+        "ja": "見積もりはどう依頼しますか？"
+      },
+      "r": {
+        "pt": "Pelo WhatsApp. Diga o que precisa, a cidade e as medidas aproximadas. Fotos de referência ajudam.",
+        "ja": "WhatsAppでご相談ください。内容・場所・おおよその寸法をお知らせください。参考写真があるとスムーズです。"
+      }
+    },
+    {
+      "p": {
+        "pt": "Atendem em português?",
+        "ja": "日本語で相談できますか？"
+      },
+      "r": {
+        "pt": "Sim. O atendimento é em português e em japonês.",
+        "ja": "はい。日本語とポルトガル語で対応します。"
+      }
+    },
+    {
+      "p": {
+        "pt": "Quais regiões vocês atendem?",
+        "ja": "対応エリアは？"
+      },
+      "r": {
+        "pt": "A base é em Kakegawa, Shizuoka. Consulte a sua região pelo WhatsApp.",
+        "ja": "静岡県掛川市を拠点としています。エリアはWhatsAppでお問い合わせください。"
+      }
+    }
+  ],
+  "chamada": {
+    "titulo": {
+      "pt": "Tem um projeto em *aço*?",
+      "ja": "鉄の*ご相談*はお気軽に。"
+    },
+    "texto": {
+      "pt": "Mande o que precisa, a cidade e as medidas aproximadas. A Kawakami responde pelo WhatsApp.",
+      "ja": "内容・場所・寸法をお送りください。WhatsAppでお返事します。"
+    }
+  }
+}
