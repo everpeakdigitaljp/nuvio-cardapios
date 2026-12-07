@@ -186,6 +186,26 @@
     },
     {
       "p": {
+        "pt": "Posso mandar desenho ou projeto?",
+        "ja": "図面や設計図を送れますか？"
+      },
+      "r": {
+        "pt": "Sim. Fotos, desenhos e projetos ajudam a preparar o orçamento. Envie pelo WhatsApp.",
+        "ja": "はい。写真・図面・設計図があるとお見積もりがスムーズです。WhatsAppでお送りください。"
+      }
+    },
+    {
+      "p": {
+        "pt": "Fazem peça única, sob medida?",
+        "ja": "一点物のオーダーメイドはできますか？"
+      },
+      "r": {
+        "pt": "Sim. Cada projeto é feito sob medida para o uso do cliente.",
+        "ja": "はい。用途に合わせて一点ずつ製作します。"
+      }
+    },
+    {
+      "p": {
         "pt": "Atendem em português?",
         "ja": "日本語で相談できますか？"
       },
@@ -222,5 +242,136 @@
   "endereco_local": {
     "pt": "Kakegawa, Shizuoka",
     "ja": "静岡県掛川市"
+  },
+  "fonte_titulos": "Oswald",
+  "fonte_peso": 700,
+  "aviso_fotos": {
+    "pt": "Imagens ilustrativas. Serão trocadas pelas fotos reais da Kawakami.",
+    "ja": "画像はイメージです。川上工業の実際の写真に差し替え予定です。"
+  },
+  "perfil": [
+    {
+      "rotulo": {
+        "pt": "Empresa",
+        "ja": "会社名"
+      },
+      "valor": "合同会社川上工業 (Indústria Kawakami)"
+    },
+    {
+      "rotulo": {
+        "pt": "Fundação",
+        "ja": "設立"
+      },
+      "valor": {
+        "pt": "2022",
+        "ja": "2022年"
+      }
+    },
+    {
+      "rotulo": {
+        "pt": "Base",
+        "ja": "所在地"
+      },
+      "valor": {
+        "pt": "Kakegawa, Shizuoka",
+        "ja": "静岡県掛川市"
+      }
+    },
+    {
+      "rotulo": {
+        "pt": "Serviços",
+        "ja": "事業内容"
+      },
+      "valor": {
+        "pt": "Soldagem, serralheria, estruturas metálicas, móveis industriais, contêineres, food trucks, reformas e manutenção",
+        "ja": "溶接・金属加工、鉄骨構造、インダストリアル家具、コンテナ改造、キッチンカー製作、改修・メンテナンス"
+      }
+    },
+    {
+      "rotulo": {
+        "pt": "Clientes",
+        "ja": "対応分野"
+      },
+      "valor": {
+        "pt": "Indústrias, comércios e residências",
+        "ja": "工場・店舗・住宅"
+      }
+    },
+    {
+      "rotulo": {
+        "pt": "Idiomas",
+        "ja": "対応言語"
+      },
+      "valor": {
+        "pt": "Português e japonês",
+        "ja": "日本語・ポルトガル語"
+      }
+    },
+    {
+      "rotulo": {
+        "pt": "Eventos",
+        "ja": "イベント"
+      },
+      "valor": {
+        "pt": "Participante do Business Matching · Business Connection 2026 (21 e 22/11/2026, Nishio, Aichi)",
+        "ja": "Business Connection 2026 ビジネスマッチング参加（2026年11月21–22日・愛知県西尾市）"
+      }
+    }
+  ],
+  "etapas": {
+    "rotulo": {
+      "pt": "Como funciona",
+      "ja": "ご依頼の流れ"
+    },
+    "titulo": {
+      "pt": "Do pedido à *entrega*",
+      "ja": "ご相談から*納品*まで"
+    },
+    "texto": {
+      "pt": "Quatro passos, do primeiro contato até a peça instalada.",
+      "ja": "最初のご相談から設置まで、4つのステップ。"
+    },
+    "itens": [
+      {
+        "nome": {
+          "pt": "Contato",
+          "ja": "ご相談"
+        },
+        "texto": {
+          "pt": "Mande pelo WhatsApp o que precisa, a cidade, as medidas e fotos ou desenhos de referência.",
+          "ja": "WhatsAppで内容・場所・寸法、参考写真や図面をお送りください。"
+        }
+      },
+      {
+        "nome": {
+          "pt": "Orçamento",
+          "ja": "お見積もり"
+        },
+        "texto": {
+          "pt": "A Kawakami analisa o pedido e responde com a proposta.",
+          "ja": "内容を確認し、お見積もりをご提示します。"
+        }
+      },
+      {
+        "nome": {
+          "pt": "Fabricação",
+          "ja": "製作"
+        },
+        "texto": {
+          "pt": "Corte, solda e acabamento feitos na oficina.",
+          "ja": "切断・溶接・仕上げを工場で行います。"
+        }
+      },
+      {
+        "nome": {
+          "pt": "Entrega e montagem",
+          "ja": "納品・組立"
+        },
+        "texto": {
+          "pt": "A estrutura é entregue e montada no local.",
+          "ja": "現場へ納品し、組み立てます。"
+        }
+      }
+    ]
   }
 }
