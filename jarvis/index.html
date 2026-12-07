@@ -81,7 +81,7 @@ footer button{font:inherit;border-radius:14px;border:1px solid rgba(124,243,255,
   <h2>CONFIGURAR</h2>
   <label>Endereço do Apps Script (termina em /exec)<input id="c-url" placeholder="https://script.google.com/macros/s/…/exec"></label>
   <label>Senha do Jarvis (a mesma do Apps Script)<input id="c-senha" type="password" autocomplete="off"></label>
-  <label>Tipo de voz<select id="c-motor"><option value="gemini">Voz humana (Gemini) · recomendada</option><option value="navegador">Voz do navegador</option></select></label>
+  <label>Tipo de voz<select id="c-motor"><option value="navegador">Voz do navegador (sem limite) · recomendada no Edge</option><option value="gemini">Voz humana (Gemini) · até 10 falas por dia</option></select></label>
   <label>Voz humana<select id="c-vozg"><option value="Charon">Charon · masculina, grave e calma</option><option value="Orus">Orus · masculina, firme</option><option value="Iapetus">Iapetus · masculina, clara</option><option value="Algenib">Algenib · masculina, rouca</option><option value="Puck">Puck · masculina, animada</option><option value="Fenrir">Fenrir · masculina, enérgica</option><option value="Kore">Kore · feminina, firme</option><option value="Aoede">Aoede · feminina, leve</option><option value="Leda">Leda · feminina, jovem</option><option value="Sulafat">Sulafat · feminina, acolhedora</option><option value="Zephyr">Zephyr · feminina, alegre</option></select></label>
   <label>Voz do navegador<select id="c-voz"></select></label>
   <label class="ck"><input type="checkbox" id="c-alertas" checked> Avisar sozinho quando um lead responder</label>
@@ -135,7 +135,7 @@ footer button{font:inherit;border-radius:14px;border:1px solid rgba(124,243,255,
   const falar = async (txt, depois) => {
     depoisDeFalar = depois || null;
     if (audioAtual) { try { audioAtual.pause(); } catch (e) { /* ok */ } audioAtual = null; }
-    if (txt && mem.get('motor', 'gemini') === 'gemini' && !geminiFalhou) {
+    if (txt && mem.get('motor', 'navegador') === 'gemini' && !geminiFalhou) {
       pararEscuta(); if (synth) synth.cancel(); S.falando = true; S.pensando = true; pintar();
       try {
         const r = await fetch('/api/voz', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ texto: String(txt), voz: mem.get('vozg', 'Charon') }) });
@@ -330,10 +330,10 @@ footer button{font:inherit;border-radius:14px;border:1px solid rgba(124,243,255,
   };
   const enviarTexto = () => { const v = $('txt').value; $('txt').value = ''; pedir(v); };
   $('env').onclick = enviarTexto; $('txt').onkeydown = (e) => { if (e.key === 'Enter') enviarTexto(); };
-  $('abrir-cfg').onclick = () => { $('c-url').value = api(); $('c-senha').value = senha(); $('c-alertas').checked = mem.get('alertas', '1') === '1'; $('c-continuo').checked = mem.get('continuo', '1') === '1'; $('c-motor').value = mem.get('motor', 'gemini'); $('c-vozg').value = mem.get('vozg', 'Charon'); encherVozes(); $('c-msg').textContent = ''; $('cfg').hidden = false; };
+  $('abrir-cfg').onclick = () => { $('c-url').value = api(); $('c-senha').value = senha(); $('c-alertas').checked = mem.get('alertas', '1') === '1'; $('c-continuo').checked = mem.get('continuo', '1') === '1'; $('c-motor').value = mem.get('motor', 'navegador'); $('c-vozg').value = mem.get('vozg', 'Charon'); encherVozes(); $('c-msg').textContent = ''; $('cfg').hidden = false; };
   $('c-fechar').onclick = () => { $('cfg').hidden = true; };
   $('c-salvar').onclick = async () => { mem.set('url', $('c-url').value.trim() || URL_PADRAO); mem.set('senha', $('c-senha').value.trim()); mem.set('voz', $('c-voz').value); mem.set('motor', $('c-motor').value); mem.set('vozg', $('c-vozg').value); geminiFalhou = false; mem.set('alertas', $('c-alertas').checked ? '1' : '0'); mem.set('continuo', $('c-continuo').checked ? '1' : '0'); $('c-msg').textContent = 'Testando…'; const ok = await carregar(); $('c-msg').textContent = ok ? '✅ Conectado ao CRM: ' + S.crm.length + ' empresas.' : '⚠️ ' + S.erroCRM; };
-  $('c-testar').onclick = () => { mem.set('voz', $('c-voz').value); mem.set('motor', $('c-motor').value); mem.set('vozg', $('c-vozg').value); geminiFalhou = false; $('c-msg').textContent = 'Gerando a voz…'; S.erroVoz = ''; falar('Olá, Edson. Eu sou o Jarvis, seu assistente da Nuvio. Como posso ajudar hoje?', () => { $('c-msg').textContent = S.erroVoz ? '⚠️ ' + S.erroVoz : (mem.get('motor', 'gemini') === 'gemini' ? '✅ Voz humana funcionando.' : '✅ Voz do navegador.'); }); };
+  $('c-testar').onclick = () => { mem.set('voz', $('c-voz').value); mem.set('motor', $('c-motor').value); mem.set('vozg', $('c-vozg').value); geminiFalhou = false; $('c-msg').textContent = 'Gerando a voz…'; S.erroVoz = ''; falar('Olá, Edson. Eu sou o Jarvis, seu assistente da Nuvio. Como posso ajudar hoje?', () => { $('c-msg').textContent = S.erroVoz ? '⚠️ ' + S.erroVoz : (mem.get('motor', 'navegador') === 'gemini' ? '✅ Voz humana funcionando.' : '✅ Voz do navegador.'); }); };
   $('c-notif').onclick = async () => { if (!('Notification' in window)) { $('c-msg').textContent = 'Este navegador não mostra notificações.'; return; } const p = await Notification.requestPermission(); $('c-msg').textContent = p === 'granted' ? '✅ Notificações permitidas.' : 'Notificações não foram permitidas.'; };
 
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('/jarvis/sw.js', { scope: '/jarvis/' }).catch(() => {});
