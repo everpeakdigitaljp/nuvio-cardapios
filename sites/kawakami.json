@@ -53,17 +53,23 @@
       }
     },
     {
-      "numero": "Sob medida",
+      "numero": {
+        "pt": "Sob medida",
+        "ja": "オーダーメイド"
+      },
       "texto": {
         "pt": "cada projeto para o seu uso",
         "ja": "用途に合わせて一点ずつ製作"
       }
     },
     {
-      "numero": "PT · 日本語",
+      "numero": {
+        "pt": "2 idiomas",
+        "ja": "2言語"
+      },
       "texto": {
-        "pt": "atendimento em dois idiomas",
-        "ja": "ポルトガル語・日本語で対応"
+        "pt": "atendimento em português e japonês",
+        "ja": "日本語・ポルトガル語で対応"
       }
     }
   ],
@@ -97,7 +103,7 @@
           "pt": "Juntas, peças e reparos em aço, na oficina ou no local.",
           "ja": "鋼材の接合・部品製作・修理を工場または現場で。"
         },
-        "foto": "https://images.pexels.com/photos/73833/pexels-photo-73833.jpeg?auto=compress&cs=tinysrgb&w=700"
+        "foto": "https://images.pexels.com/photos/73833/weld-hot-soldering-radio-welder-73833.jpeg?auto=compress&cs=tinysrgb&w=700"
       },
       {
         "nome": {
@@ -208,5 +214,13 @@
       "pt": "Mande o que precisa, a cidade e as medidas aproximadas. A Kawakami responde pelo WhatsApp.",
       "ja": "内容・場所・寸法をお送りください。WhatsAppでお返事します。"
     }
+  },
+  "nomes": {
+    "pt": "Indústria Kawakami",
+    "ja": "川上工業"
+  },
+  "endereco_local": {
+    "pt": "Kakegawa, Shizuoka",
+    "ja": "静岡県掛川市"
   }
 }

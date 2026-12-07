@@ -340,6 +340,9 @@ body.e-leve{--bg:#f6f2ea;--ink:#1f1d1a;--muted:#6d675e;--card:#fffdf8;--line:#e6
   function waNum(v) { var d = String(v || '').replace(/\D/g, ''); if (d.indexOf('00') === 0) d = d.slice(2); else if (d.charAt(0) === '0') d = '81' + d.slice(1); return d; }
   function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
   /* *texto* vira itálico de destaque nos títulos */
+  /* nome e endereço podem vir traduzidos (campos opcionais nomes / endereco_local); senão usa o texto único */
+  function nm() { return (D.nomes && t(D.nomes)) || D.nome; }
+  function end() { return (D.endereco_local && t(D.endereco_local)) || D.endereco; }
   function rich(s) { return esc(s).replace(/\*(.+?)\*/g, '<em>$1</em>'); }
 
   var parts = location.pathname.replace(/^\/+|\/+$/g, '').split('/');
@@ -361,14 +364,14 @@ body.e-leve{--bg:#f6f2ea;--ink:#1f1d1a;--muted:#6d675e;--card:#fffdf8;--line:#e6
   function render() {
     document.documentElement.lang = lang;
     document.body.className = 'e-' + estilo;
-    document.title = D.nome + ' — ' + t(D.tipo);
+    document.title = nm() + ' — ' + t(D.tipo);
     var ct = D.contato || {}, h = '', langs = D.idiomas || ['pt'];
     var wa = 'https://wa.me/' + waNum(ct.whatsapp);
 
     if (D.vitrine) h += '<div class="vitrine"><span>Estilo</span>' + Object.keys(ESTILOS).map(function (k) { return '<button class="vt' + (k === estilo ? ' on' : '') + '" data-estilo="' + k + '">' + ESTILOS[k] + '</button>'; }).join('') + '</div>';
-    if (D.demo) h += '<div class="demo-bar">' + esc(u('demo')) + ' <b>' + esc(D.nome) + '</b> — ' + esc(u('demo2')) + '</div>';
+    if (D.demo) h += '<div class="demo-bar">' + esc(u('demo')) + ' <b>' + esc(nm()) + '</b> — ' + esc(u('demo2')) + '</div>';
 
-    h += '<header class="nav" id="nav"><div class="wrap"><a class="marca" href="#topo">' + esc(D.nome) + '</a><nav class="links">' +
+    h += '<header class="nav" id="nav"><div class="wrap"><a class="marca" href="#topo">' + esc(nm()) + '</a><nav class="links">' +
       '<a href="#sobre">' + esc(u('sobre')) + '</a><a href="#esp">' + esc(u('esp')) + '</a>' + ((D.galeria || []).length ? '<a href="#gal">' + esc(u('gal')) + '</a>' : '') + '<a href="#contato">' + esc(u('cont')) + '</a></nav><div class="lado">' +
       (langs.length > 1 ? '<select class="langsel" aria-label="idioma">' + langs.map(function (l) { return '<option value="' + l + '"' + (l === lang ? ' selected' : '') + '>' + NOMES[l] + '</option>'; }).join('') + '</select>' : '') +
       (D.cardapio ? '<a class="btn pri sm" href="' + esc(D.cardapio) + '">' + esc(u('cardapio')) + '</a>' : '') + '</div></div></header>';
@@ -380,11 +383,11 @@ body.e-leve{--bg:#f6f2ea;--ink:#1f1d1a;--muted:#6d675e;--card:#fffdf8;--line:#e6
     var ctas = (D.cardapio ? '<a class="btn pri" href="' + esc(D.cardapio) + '">' + esc(u('cardapio')) + ' →</a>' : '') +
       (temReserva ? '<a class="btn sec" href="#reservar">' + esc(t(D.reserva && D.reserva.botao) || u('reservar')) + '</a>'
         : '<a class="btn ' + (D.cardapio ? 'sec' : 'pri') + '" target="_blank" rel="noopener" href="' + esc(waTxt) + '">' + esc(t(D.whatsapp_botao) || u('falar')) + '</a>');
-    var heroTxt = '<div class="tipo">' + esc(t(D.tipo)) + '</div><h1>' + rich(t(D.titulo) || D.nome) + '</h1><p>' + esc(t(D.slogan)) + '</p><div class="ctas">' + ctas + '</div>';
+    var heroTxt = '<div class="tipo">' + esc(t(D.tipo)) + '</div><h1>' + rich(t(D.titulo) || nm()) + '</h1><p>' + esc(t(D.slogan)) + '</p><div class="ctas">' + ctas + '</div>';
     if (estilo === 'editorial') {
       h += '<section class="hero" id="topo" style="padding:0">' + (D.capa ? '<img class="bg" src="' + esc(D.capa) + '" alt="">' : '') + '<div class="wrap">' + heroTxt + '</div></section>';
     } else {
-      var extra = estilo === 'pop' ? (D.selo ? '<div class="sticker">' + esc(t(D.selo)) + '</div>' : '') : ((D.destaques || [])[0] ? '<div class="selo"><b>' + esc(D.destaques[0].numero) + '</b>' + esc(t(D.destaques[0].texto)) + '</div>' : '');
+      var extra = estilo === 'pop' ? (D.selo ? '<div class="sticker">' + esc(t(D.selo)) + '</div>' : '') : ((D.destaques || [])[0] ? '<div class="selo"><b>' + esc(t(D.destaques[0].numero)) + '</b>' + esc(t(D.destaques[0].texto)) + '</div>' : '');
       var img = '<div class="bgbox">' + (estilo === 'leve' ? extra : '') + (D.capa ? '<img class="bg" src="' + esc(D.capa) + '" alt="" style="width:100%;height:100%;object-fit:cover">' : '') + '</div>';
       if (estilo === 'leve') h += '<section class="hero" id="topo"><div class="wrap">' + (D.badge ? '<span class="badge">' + esc(t(D.badge)) + '</span>' : '') + heroTxt + img + '</div></section>';
       else h += '<section class="hero" id="topo"><div class="wrap"><div>' + heroTxt + '</div><div style="position:relative">' + extra + img + '</div></div></section>';
@@ -394,7 +397,7 @@ body.e-leve{--bg:#f6f2ea;--ink:#1f1d1a;--muted:#6d675e;--card:#fffdf8;--line:#e6
       h += '<div class="marq" aria-hidden="true"><div><span>' + esc(mq) + '</span><span>' + esc(mq) + '</span></div></div>';
     }
 
-    if ((D.destaques || []).length) h += '<div class="wrap"><div class="nums">' + D.destaques.map(function (x) { return '<div class="rv"><b>' + esc(x.numero) + '</b><span>' + esc(t(x.texto)) + '</span></div>'; }).join('') + '</div></div>';
+    if ((D.destaques || []).length) h += '<div class="wrap"><div class="nums">' + D.destaques.map(function (x) { return '<div class="rv"><b>' + esc(t(x.numero)) + '</b><span>' + esc(t(x.texto)) + '</span></div>'; }).join('') + '</div></div>';
 
     /* sobre */
     if (D.sobre) h += '<section id="sobre"><div class="wrap sobre"><div class="foto rv">' + (D.sobre.foto ? '<img loading="lazy" src="' + esc(D.sobre.foto) + '" alt="">' : '') + '</div><div class="txt rv"><div class="kicker">' + esc(u('sobre')) + '</div><h2>' + rich(t(D.sobre.titulo)) + '</h2><p>' + esc(t(D.sobre.texto)) + '</p></div></div></section>';
@@ -427,9 +430,9 @@ body.e-leve{--bg:#f6f2ea;--ink:#1f1d1a;--muted:#6d675e;--card:#fffdf8;--line:#e6
     if ((D.faq || []).length) h += '<section><div class="wrap"><div class="kicker rv">' + esc(u('faq')) + '</div><div class="faq">' + D.faq.map(function (f) { return '<details class="rv"><summary>' + esc(t(f.p)) + '</summary><p>' + esc(t(f.r)) + '</p></details>'; }).join('') + '</div></div></section>';
 
     /* contato */
-    h += '<section id="contato"><div class="wrap"><div class="kicker rv">' + esc(u('onde')) + '</div><h2 class="rv">' + esc(D.nome) + '</h2><div class="contato"><div class="bloco rv">' +
+    h += '<section id="contato"><div class="wrap"><div class="kicker rv">' + esc(u('onde')) + '</div><h2 class="rv">' + esc(nm()) + '</h2><div class="contato"><div class="bloco rv">' +
       (D.horarios ? '<small>' + esc(u('horario')) + '</small><div>' + esc(t(D.horarios)).replace(/\n/g, '<br>') + '</div>' : '') +
-      (D.endereco ? '<small>' + esc(u('endereco')) + '</small><div>' + esc(D.endereco) + '</div>' : '') +
+      (D.endereco ? '<small>' + esc(u('endereco')) + '</small><div>' + esc(end()) + '</div>' : '') +
       '<div class="acoes"><a class="btn pri sm" target="_blank" rel="noopener" href="' + esc(wa) + '">WhatsApp</a>' +
       (ct.line ? '<a class="btn sec sm" target="_blank" rel="noopener" href="' + esc(lineUrl(ct.line)) + '">LINE</a>' : '') +
       (ct.instagram ? '<a class="btn sec sm" target="_blank" rel="noopener" href="https://instagram.com/' + esc(ct.instagram.replace(/^@/, '')) + '">Instagram</a>' : '') +
@@ -440,7 +443,7 @@ body.e-leve{--bg:#f6f2ea;--ink:#1f1d1a;--muted:#6d675e;--card:#fffdf8;--line:#e6
     /* chamada final */
     if (D.chamada) h += '<div class="cta"><div class="wrap"><h2 class="rv">' + rich(t(D.chamada.titulo)) + '</h2><p class="rv">' + esc(t(D.chamada.texto)) + '</p><div class="rv" style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">' + ctas.replace('btn sec', 'btn sec') + '</div></div></div>';
 
-    h += '<footer>© ' + new Date().getFullYear() + ' ' + esc(D.nome) + ' · ' + esc(u('feito')) + ' <a href="' + esc(D.creditos_url || '#') + '" style="text-decoration:underline">Nuvio</a></footer>';
+    h += '<footer>© ' + new Date().getFullYear() + ' ' + esc(nm()) + ' · ' + esc(u('feito')) + ' <a href="' + esc(D.creditos_url || '#') + '" style="text-decoration:underline">Nuvio</a></footer>';
     h += '<a class="wa-flut" target="_blank" rel="noopener" href="' + esc(wa) + '" aria-label="WhatsApp">💬</a>';
     h += '<div class="modal" id="modal"><div class="caixa" id="caixa"></div></div>';
     app.innerHTML = h;
@@ -480,7 +483,7 @@ body.e-leve{--bg:#f6f2ea;--ink:#1f1d1a;--muted:#6d675e;--card:#fffdf8;--line:#e6
   function abrirCupom() {
     lerForm();
     if (!form.nome || !form.data || !form.hora) { alertaCampo(); return; }
-    var h = '<div class="recibo"><div class="loja">' + esc(D.nome) + '</div>' + (D.endereco ? '<div class="sub">' + esc(D.endereco) + '</div>' : '') +
+    var h = '<div class="recibo"><div class="loja">' + esc(nm()) + '</div>' + (D.endereco ? '<div class="sub">' + esc(end()) + '</div>' : '') +
       '<hr><div class="big">' + esc(u('reserva')).toUpperCase() + ' #' + codigo() + '</div><hr>' +
       '<div class="ln"><span>' + esc(u('cliente')) + '</span><span>' + esc(form.nome) + '</span></div>' +
       '<div class="ln"><span>' + esc(u('data')) + '</span><span>' + esc(dataBonita(form.data)) + '</span></div>' +
