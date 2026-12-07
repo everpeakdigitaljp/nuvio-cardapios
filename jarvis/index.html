@@ -139,7 +139,7 @@ footer button{font:inherit;border-radius:14px;border:1px solid rgba(124,243,255,
       pararEscuta(); if (synth) synth.cancel(); S.falando = true; S.pensando = true; pintar();
       try {
         const r = await fetch('/api/voz', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ texto: String(txt), voz: mem.get('vozg', 'Charon') }) });
-        if (!r.ok) { const j = await r.json().catch(() => ({})); throw new Error(j.erro === 'sem_chave' ? 'falta a chave do Gemini na Vercel' : (j.detalhe || j.erro || r.status)); }
+        if (!r.ok) { const j = await r.json().catch(() => ({})); throw new Error(j.erro === 'sem_chave' ? 'falta a chave do Gemini na Vercel' : j.erro === 'cota' ? 'acabou a cota grátis de hoje da voz do Gemini (10 falas por dia)' : (j.detalhe || j.erro || r.status)); }
         const url = URL.createObjectURL(await r.blob()); const a = new Audio(url); audioAtual = a; S.pensando = false; pintar();
         a.onended = a.onerror = () => { URL.revokeObjectURL(url); audioAtual = null; terminarFala(); };
         await a.play(); return;
