@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Espaço VIP Festas &amp; Eventos — Fukuroi, Shizuoka</title>
+<meta name="description" content="Espaço VIP Festas & Eventos em Fukuroi, Shizuoka: salão para festas com decoração e palco para shows e eventos.">
+<meta name="theme-color" content="#120b1f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --night:#120b1f;--night2:#1c1230;--line:#33264d;
+  --pink:#ff3d7f;--orange:#ff7a1a;--yellow:#ffd23f;--teal:#19d3c5;--violet:#8b5cf6;--cyan:#38d6e8;
+  --paper:#fff8f1;--ink:#24152f;--soft:#6a5a73;--wa:#22b358;
+  --jp:"Hiragino Sans","Noto Sans JP","Yu Gothic",sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:"Nunito Sans",var(--jp),system-ui,sans-serif;background:var(--night);color:#fff;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+h1,h2,h3{font-family:"Bricolage Grotesque","Nunito Sans",var(--jp),sans-serif;line-height:1.05;letter-spacing:-.015em}
+.wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+.kick{display:inline-block;font-size:.74rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase}
+html[lang="ja"] .kick{letter-spacing:.08em}
+section{padding:84px 0;position:relative}
+.sec-head{max-width:640px;margin-bottom:34px}
+.sec-head h2{font-size:clamp(2rem,6.4vw,3.2rem);margin:10px 0 12px}
+.sec-head p{font-size:1.05rem}
+
+/* ---------- topo ---------- */
+.top{position:fixed;inset:12px 12px auto;z-index:40;display:flex;justify-content:space-between;align-items:flex-start;gap:8px;pointer-events:none}
+.top>*{pointer-events:auto}
+.lang{display:flex;gap:2px;background:rgba(18,11,31,.62);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:4px}
+.lang button{all:unset;cursor:pointer;white-space:nowrap;color:#fff;font-weight:800;font-size:.74rem;padding:6px 10px;border-radius:999px}
+.lang button[aria-pressed="true"]{background:#fff;color:var(--pink)}
+.lang button:focus-visible{outline:2px solid var(--yellow)}
+.demo{font-size:.66rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;background:rgba(18,11,31,.62);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:8px 11px;white-space:nowrap}
+html[lang="ja"] .demo{letter-spacing:.04em}
+
+/* ---------- hero ---------- */
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;isolation:isolate;padding:0}
+.slides{position:absolute;inset:0;z-index:-3}
+.slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.12);transition:opacity 1.4s ease}
+.slides img.on{opacity:1;animation:kb 7s ease-out forwards}
+@keyframes kb{from{transform:scale(1.14) translate(1%,1%)}to{transform:scale(1.02) translate(0,0)}}
+.hero::before{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(180deg,rgba(18,11,31,.55) 0%,rgba(18,11,31,.1) 35%,rgba(18,11,31,.92) 82%,var(--night) 100%)}
+.beams{position:absolute;inset:-20% -10% auto;height:120%;z-index:-1;pointer-events:none;mix-blend-mode:screen;opacity:.7}
+.beam{position:absolute;top:-10%;width:34vw;max-width:340px;height:120%;transform-origin:50% 0;filter:blur(18px)}
+.beam.b1{left:6%;background:linear-gradient(180deg,rgba(255,61,127,.75),transparent 75%);clip-path:polygon(45% 0,55% 0,100% 100%,0 100%);animation:sway 6.5s ease-in-out infinite alternate}
+.beam.b2{left:40%;background:linear-gradient(180deg,rgba(56,214,232,.65),transparent 75%);clip-path:polygon(45% 0,55% 0,100% 100%,0 100%);animation:sway 8s ease-in-out -3s infinite alternate-reverse}
+.beam.b3{right:4%;background:linear-gradient(180deg,rgba(139,92,246,.75),transparent 75%);clip-path:polygon(45% 0,55% 0,100% 100%,0 100%);animation:sway 7s ease-in-out -1s infinite alternate}
+@keyframes sway{from{transform:rotate(-22deg)}to{transform:rotate(22deg)}}
+.hero-in{padding:120px 0 40px}
+.place{font-size:.78rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:#ffd1e2}
+html[lang="ja"] .place{letter-spacing:.06em}
+.hero h1{font-size:clamp(3rem,13vw,6.6rem);font-weight:800;margin:10px 0 8px;text-shadow:0 6px 40px rgba(0,0,0,.5)}
+.hero h1 .w{display:inline-block;opacity:0;transform:translateY(40px) rotate(-4deg);animation:wordin .8s cubic-bezier(.2,1.3,.4,1) forwards}
+.hero h1 .w:nth-child(2){animation-delay:.12s}.hero h1 .w:nth-child(3){animation-delay:.24s}.hero h1 .w:nth-child(4){animation-delay:.36s}
+.hero h1 .amp{background:linear-gradient(90deg,var(--pink),var(--orange),var(--yellow));-webkit-background-clip:text;background-clip:text;color:transparent}
+@keyframes wordin{to{opacity:1;transform:none}}
+.hero .sub{font-size:clamp(1.05rem,3.6vw,1.4rem);font-weight:600;max-width:36ch;color:#f4ecff;opacity:0;animation:fadeup .8s .5s forwards}
+@keyframes fadeup{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.chip{display:inline-flex;align-items:center;gap:10px;margin-top:18px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);backdrop-filter:blur(6px);padding:8px 14px;border-radius:999px;font-weight:700;font-size:.92rem;opacity:0;animation:fadeup .8s .7s forwards}
+.stars{color:var(--yellow);letter-spacing:2px}
+.paths{display:grid;gap:12px;margin-top:24px;opacity:0;animation:fadeup .8s .9s forwards}
+@media(min-width:720px){.paths{grid-template-columns:1fr 1fr;max-width:780px}}
+.path{position:relative;overflow:hidden;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 20px;border-radius:20px;color:#fff;text-decoration:none;font-family:"Bricolage Grotesque",var(--jp),sans-serif;font-weight:800;font-size:1.18rem;min-height:76px;transition:transform .25s}
+.path small{display:block;font-family:"Nunito Sans",var(--jp),sans-serif;font-weight:600;font-size:.85rem;opacity:.9}
+.path:active{transform:scale(.97)}
+.path.festa{background:linear-gradient(120deg,var(--pink),var(--orange),var(--yellow),var(--pink));background-size:300% 100%;animation:grad 6s linear infinite}
+.path.show{background:linear-gradient(120deg,#3b1d7a,var(--violet),#1b6f8a,#3b1d7a);background-size:300% 100%;animation:grad 7s linear infinite;border:1px solid rgba(255,255,255,.2)}
+@keyframes grad{to{background-position:300% 0}}
+.path .arr{font-size:1.5rem;transition:transform .25s}
+.path:hover .arr{transform:translateX(5px)}
+.scroll-hint{position:absolute;left:50%;bottom:14px;width:24px;height:38px;border:2px solid rgba(255,255,255,.5);border-radius:14px;transform:translateX(-50%)}
+.scroll-hint::after{content:"";position:absolute;left:50%;top:7px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:#fff;animation:hint 1.6s infinite}
+@keyframes hint{0%{opacity:0;transform:translateY(0)}40%{opacity:1}100%{opacity:0;transform:translateY(12px)}}
+@media(max-height:700px){.scroll-hint{display:none}}
+
+/* ---------- letreiro ---------- */
+.marquee{background:linear-gradient(90deg,var(--pink),var(--orange));color:#fff;overflow:hidden;white-space:nowrap;padding:12px 0;font-family:"Bricolage Grotesque",var(--jp),sans-serif;font-weight:800;font-size:1.05rem;transform:rotate(-1.5deg) scale(1.03);margin:-6px 0;position:relative;z-index:2;box-shadow:0 10px 30px rgba(255,61,127,.35)}
+.marquee .track{display:inline-flex;gap:28px;animation:mq 26s linear infinite;padding-left:28px}
+.marquee span::after{content:"✦";margin-left:28px;color:var(--yellow)}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* ---------- festas (claro, colorido) ---------- */
+.festas{background:var(--paper);color:var(--ink);overflow:hidden}
+.festas .kick{color:var(--pink)}
+.festas .sec-head p{color:var(--soft)}
+.blob{position:absolute;border-radius:50%;filter:blur(60px);opacity:.35;z-index:0;animation:float 12s ease-in-out infinite alternate}
+.blob.a{width:340px;height:340px;background:var(--pink);top:-80px;right:-80px}
+.blob.b{width:300px;height:300px;background:var(--yellow);bottom:10%;left:-120px;animation-delay:-4s}
+.blob.c{width:260px;height:260px;background:var(--teal);bottom:-60px;right:20%;animation-delay:-8s}
+@keyframes float{to{transform:translate(40px,30px) scale(1.15)}}
+.festas .wrap{position:relative;z-index:1}
+.cards{display:grid;gap:16px}
+@media(min-width:720px){.cards{grid-template-columns:repeat(3,1fr)}}
+.card{position:relative;border-radius:24px;overflow:hidden;aspect-ratio:4/5;background:#eee;box-shadow:0 18px 40px rgba(36,21,47,.18);cursor:zoom-in}
+.card img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.card:hover img{transform:scale(1.07)}
+.card figcaption{position:absolute;inset:auto 0 0;padding:52px 18px 16px;color:#fff;background:linear-gradient(transparent,rgba(20,8,30,.85))}
+.card figcaption strong{display:block;font-family:"Bricolage Grotesque",var(--jp),sans-serif;font-size:1.3rem}
+.card figcaption span{font-size:.9rem;opacity:.9}
+.card .tag{position:absolute;top:14px;left:14px;background:#fff;color:var(--pink);font-weight:800;font-size:.74rem;padding:5px 10px;border-radius:999px}
+.feats{display:grid;gap:12px;margin-top:30px}
+@media(min-width:720px){.feats{grid-template-columns:repeat(4,1fr)}}
+.feat{background:#fff;border:1px solid #f4dfe8;border-radius:20px;padding:18px}
+.feat .ic{display:grid;place-items:center;width:46px;height:46px;border-radius:14px;color:#fff;margin-bottom:10px;font-size:1.3rem}
+.feat:nth-child(1) .ic{background:var(--pink)}.feat:nth-child(2) .ic{background:var(--orange)}.feat:nth-child(3) .ic{background:var(--teal)}.feat:nth-child(4) .ic{background:var(--violet)}
+.feat strong{display:block;font-size:1.02rem}
+.feat p{color:var(--soft);font-size:.92rem}
+.steps{margin-top:34px;background:var(--ink);color:#fff;border-radius:28px;padding:26px}
+.steps h3{font-size:1.5rem;margin-bottom:16px}
+.steps ol{list-style:none;display:grid;gap:14px}
+@media(min-width:720px){.steps ol{grid-template-columns:repeat(3,1fr)}}
+.steps li{display:flex;gap:12px}
+.steps .n{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--pink),var(--orange));font-weight:800}
+.steps p{color:#d9cfe6;font-size:.92rem}
+
+/* ---------- shows (escuro, palco) ---------- */
+.shows{background:radial-gradient(ellipse at 50% 0,#2a1550 0,var(--night) 60%);overflow:hidden}
+.shows .beams{opacity:.45;height:100%;inset:0 -10% auto}
+.shows .kick{color:var(--cyan)}
+.shows .sec-head p{color:#cfc4e6}
+.strip{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 20px 18px;margin:0 -20px;scrollbar-width:none}
+.strip::-webkit-scrollbar{display:none}
+.show-card{flex:0 0 min(74vw,300px);scroll-snap-align:start;position:relative;border-radius:22px;overflow:hidden;aspect-ratio:3/4;border:1px solid var(--line);cursor:zoom-in;background:var(--night2)}
+.show-card img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.show-card:hover img{transform:scale(1.06)}
+.show-card figcaption{position:absolute;inset:auto 0 0;padding:50px 16px 14px;background:linear-gradient(transparent,rgba(10,5,20,.92));font-family:"Bricolage Grotesque",var(--jp),sans-serif;font-weight:800;font-size:1.12rem}
+.show-card figcaption span{display:block;font-family:"Nunito Sans",var(--jp),sans-serif;font-weight:600;font-size:.82rem;color:#c9bbff}
+.show-card::after{content:"";position:absolute;inset:0;border-radius:22px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06);pointer-events:none}
+.strip-nav{display:flex;gap:8px;justify-content:flex-end;margin-top:4px}
+.strip-nav button{all:unset;cursor:pointer;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);font-size:1.2rem}
+.strip-nav button:hover{border-color:var(--cyan);color:var(--cyan)}
+.passaram{margin-top:28px}
+.passaram h3{font-size:1.2rem;margin-bottom:12px;color:#e9e2ff}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tags span{border:1px solid var(--line);border-radius:999px;padding:7px 13px;font-size:.88rem;font-weight:700;color:#ddd3f5}
+.tags .hot{border-color:var(--pink);color:#fff;background:rgba(255,61,127,.18)}
+.estr{display:grid;gap:12px;margin-top:28px}
+@media(min-width:720px){.estr{grid-template-columns:repeat(3,1fr)}}
+.estr div{border:1px solid var(--line);border-radius:20px;padding:18px;background:rgba(255,255,255,.03)}
+.estr .ic{font-size:1.5rem}
+.estr strong{display:block;margin:6px 0 2px}
+.estr p{color:#bfb3d9;font-size:.92rem}
+
+/* ---------- avaliações ---------- */
+.reviews{background:linear-gradient(135deg,var(--pink),var(--orange));text-align:center;overflow:hidden}
+.reviews .big{font-family:"Bricolage Grotesque",sans-serif;font-size:clamp(4rem,16vw,6.5rem);font-weight:800;line-height:1}
+.reviews .stars{font-size:1.6rem;color:#fff}
+.reviews .lead{font-weight:700;margin:6px auto 26px;max-width:40ch}
+.rv-stage{position:relative;max-width:620px;margin:0 auto;min-height:220px}
+.rv{position:absolute;inset:0;background:#fff;color:var(--ink);border-radius:26px;padding:26px 24px;box-shadow:0 24px 50px rgba(80,10,40,.3);opacity:0;transform:translateY(20px) scale(.97);transition:opacity .7s,transform .7s;display:flex;flex-direction:column;justify-content:center}
+.rv.on{opacity:1;transform:none}
+.rv blockquote{font-family:"Bricolage Grotesque",var(--jp),sans-serif;font-size:clamp(1.25rem,4.4vw,1.6rem);font-weight:600;line-height:1.25;margin:10px 0 14px}
+.rv strong{display:block}
+.rv small{color:var(--soft)}
+.dots{display:flex;gap:8px;justify-content:center;margin-top:18px}
+.dots button{all:unset;cursor:pointer;width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.5);transition:width .3s}
+.dots button.on{width:28px;border-radius:6px;background:#fff}
+
+/* ---------- sobre ---------- */
+.sobre{background:var(--paper);color:var(--ink)}
+.sobre-g{display:grid;gap:28px;align-items:center}
+@media(min-width:820px){.sobre-g{grid-template-columns:1fr 1.1fr}}
+.sobre img{border-radius:28px;width:100%;aspect-ratio:4/3;object-fit:cover;box-shadow:0 20px 50px rgba(36,21,47,.2)}
+.sobre .kick{color:var(--pink)}
+.sobre h2{font-size:clamp(2rem,6vw,2.8rem);margin:10px 0 14px}
+.sobre p{color:var(--soft);margin-bottom:12px}
+.sobre strong{color:var(--ink)}
+
+/* ---------- orçamento ---------- */
+.orc{background:var(--night2)}
+.orc .kick{color:var(--yellow)}
+.orc .sec-head p{color:#cfc4e6}
+.form{display:grid;gap:14px;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:28px;padding:22px;max-width:720px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.seg button{all:unset;cursor:pointer;text-align:center;padding:14px;border-radius:16px;border:1px solid var(--line);font-weight:800}
+.seg button[aria-pressed="true"]{background:linear-gradient(120deg,var(--pink),var(--orange));border-color:transparent}
+.seg button.sh[aria-pressed="true"]{background:linear-gradient(120deg,#3b1d7a,var(--violet))}
+.form label{display:grid;gap:6px;font-weight:700;font-size:.92rem}
+.form .row{display:grid;gap:14px}
+@media(min-width:620px){.form .row{grid-template-columns:1fr 1fr}}
+.form select,.form input{font:inherit;color:#fff;background:var(--night);border:1px solid var(--line);border-radius:14px;padding:13px 14px;min-height:50px;color-scheme:dark;width:100%}
+.form select option{background:var(--night);color:#fff}
+.send{all:unset;cursor:pointer;display:flex;justify-content:center;align-items:center;gap:10px;background:var(--wa);border-radius:18px;padding:17px;font-weight:800;font-size:1.05rem;text-align:center}
+.send:active{transform:scale(.98)}
+.form .note{font-size:.82rem;color:#a99cc6}
+
+/* ---------- faq ---------- */
+.faq{background:var(--paper);color:var(--ink)}
+.faq .kick{color:var(--pink)}
+details{border:1px solid #f0d9e4;border-radius:18px;margin-bottom:10px;background:#fff;transition:box-shadow .3s}
+details[open]{box-shadow:0 10px 30px rgba(214,51,108,.12)}
+summary{cursor:pointer;list-style:none;padding:18px 20px;font-weight:800;display:flex;justify-content:space-between;gap:12px;align-items:center;min-height:58px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#ffe3ee;color:var(--pink);font-size:1.2rem;transition:transform .3s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{padding:0 20px 18px;color:var(--soft)}
+
+/* ---------- contato ---------- */
+.contato{text-align:center}
+.contato .kick{color:var(--cyan)}
+.contato h2{font-size:clamp(2rem,7vw,3rem);margin:10px 0 12px}
+.contato p{color:#cfc4e6}
+.btns{display:grid;gap:10px;max-width:420px;margin:22px auto 10px}
+.btn{display:flex;justify-content:center;align-items:center;gap:10px;padding:16px;border-radius:18px;font-weight:800;text-decoration:none;color:#fff}
+.btn.wa{background:var(--wa)}
+.btn.tel{border:1px solid var(--line)}
+.end{margin-top:14px;font-weight:700;color:#fff}
+.end span{display:block;font-weight:600;font-size:.9rem;color:#bfb3d9}
+.mapa{position:relative;max-width:720px;margin:20px auto 0;border-radius:22px;overflow:hidden;border:1px solid var(--line)}
+.mapa a{position:absolute;right:12px;bottom:12px;background:#fff;color:var(--ink);font-weight:800;padding:10px 14px;border-radius:999px;text-decoration:none;font-size:.9rem}
+.attrib{display:inline-block;margin-top:8px;font-size:.72rem;color:#8b7da8}
+footer{padding:26px 0 90px;text-align:center;font-size:.85rem;color:#8b7da8;border-top:1px solid var(--line)}
+footer strong{color:#fff}
+
+/* ---------- whatsapp flutuante ---------- */
+.wa-float{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:45;width:62px;height:62px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 12px 28px rgba(23,138,67,.5)}
+.wa-float::before{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--wa);animation:ring 2.2s infinite}
+@keyframes ring{from{transform:scale(1);opacity:.8}to{transform:scale(1.6);opacity:0}}
+.wa-float svg{width:32px;height:32px}
+
+/* ---------- revelar ao rolar ---------- */
+.rv-in{opacity:0;transform:translateY(34px);transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1)}
+.rv-in.vis{opacity:1;transform:none}
+
+/* ---------- foto em tela cheia ---------- */
+.lb{position:fixed;inset:0;z-index:60;background:rgba(10,5,20,.94);display:none;align-items:center;justify-content:center;padding:16px}
+.lb.on{display:flex}
+.lb img{max-height:82vh;border-radius:16px;animation:pop .35s ease}
+@keyframes pop{from{transform:scale(.92);opacity:0}}
+.lb p{position:absolute;bottom:22px;left:0;right:0;text-align:center;font-weight:700}
+.lb button{all:unset;cursor:pointer;position:absolute;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.12);font-size:1.4rem}
+.lb .x{top:14px;right:14px}.lb .pv{left:10px;top:50%}.lb .nx{right:10px;top:50%}
+
+/* ---------- confete ---------- */
+.cf{position:fixed;z-index:70;width:9px;height:14px;border-radius:2px;pointer-events:none;will-change:transform}
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .hero h1 .w,.hero .sub,.chip,.paths{opacity:1;transform:none}
+  .rv-in{opacity:1;transform:none}
+  .slides img.on{transform:none}
+}
+</style>
+</head>
+<body>
+
+<div class="top">
+  <div class="lang" role="group" aria-label="Idioma · 言語 · Language · Idioma">
+    <button type="button" data-lang="pt" aria-pressed="true">PT</button>
+    <button type="button" data-lang="ja" aria-pressed="false">日本語</button>
+    <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    <button type="button" data-lang="es" aria-pressed="false">ES</button>
+  </div>
+  <span class="demo" data-t="demo">Prévia de demonstração</span>
+</div>
+
+<!-- ================= HERO ================= -->
+<header class="hero">
+  <div class="slides" aria-hidden="true">
+    <img src="espaco-vip/hero-flashback.jpg" alt="" class="on" fetchpriority="high">
+    <img src="espaco-vip/cha-de-bebe.jpg" alt="">
+    <img src="espaco-vip/balada-vip.jpg" alt="">
+    <img src="espaco-vip/formatura.jpg" alt="">
+  </div>
+  <div class="beams" aria-hidden="true"><i class="beam b1"></i><i class="beam b2"></i><i class="beam b3"></i></div>
+  <div class="wrap hero-in">
+    <span class="place" data-t="place">Fukuroi · Shizuoka · 静岡県袋井市</span>
+    <h1 aria-label="Espaço VIP Festas &amp; Eventos"><span class="w">Espaço</span> <span class="w">VIP</span><br><span class="w">Festas</span> <span class="w"><span class="amp">&amp;</span> Eventos</span></h1>
+    <p class="sub" data-t="sub">O salão da comunidade brasileira em Fukuroi. Aqui a sua festa acontece e o seu show ganha palco.</p>
+    <span class="chip" data-t="chip"><strong>4,9</strong> <span class="stars" aria-hidden="true">★★★★★</span> 23 avaliações no Google</span>
+    <div class="paths">
+      <a class="path festa" href="#festas" data-confete><span data-t="p1">Quero fazer minha festa<small>Aniversário, chá de bebê, 15 anos, formatura</small></span><span class="arr" aria-hidden="true">→</span></a>
+      <a class="path show" href="#shows"><span data-t="p2">Quero produzir meu evento<small>Shows, baladas e eventos com público</small></span><span class="arr" aria-hidden="true">→</span></a>
+    </div>
+  </div>
+  <span class="scroll-hint" aria-hidden="true"></span>
+</header>
+
+<div class="marquee" aria-hidden="true"><div class="track">
+  <span data-t="m1">Chá de bebê</span><span data-t="m2">Aniversários</span><span>Pagode Night</span><span>Flashback Night</span><span data-t="m3">Formaturas</span><span>Balada VIP</span><span data-t="m4">15 anos</span><span>Halloween Party</span><span data-t="m5">Noite Sertaneja</span><span>Country Fest 2026</span>
+  <span data-t="m1">Chá de bebê</span><span data-t="m2">Aniversários</span><span>Pagode Night</span><span>Flashback Night</span><span data-t="m3">Formaturas</span><span>Balada VIP</span><span data-t="m4">15 anos</span><span>Halloween Party</span><span data-t="m5">Noite Sertaneja</span><span>Country Fest 2026</span>
+</div></div>
+
+<!-- ================= FESTAS ================= -->
+<section class="festas" id="festas">
+  <i class="blob a"></i><i class="blob b"></i><i class="blob c"></i>
+  <div class="wrap">
+    <div class="sec-head rv-in">
+      <span class="kick" data-t="k_festas">パーティー会場 · Festas</span>
+      <h2 data-t="h_festas">Sua festa, do seu jeito</h2>
+      <p data-t="d_festas">Aniversário, chá de bebê, 15 anos, formatura ou confraternização da empresa: o salão é seu, a decoração fica com a nossa equipe e você só traz a alegria.</p>
+    </div>
+    <div class="cards">
+      <figure class="card rv-in" data-lb><img src="espaco-vip/cha-de-bebe.jpg" alt="Família reunida em volta do bolo em um chá de bebê decorado no Espaço VIP" loading="lazy"><span class="tag" data-t="tg1">Decoração inclusa</span><figcaption data-t="g1"><strong>Chá de bebê</strong><span>Decoração completa, com capricho em cada detalhe.</span></figcaption></figure>
+      <figure class="card rv-in" data-lb><img src="espaco-vip/aniversario.jpg" alt="Amigos reunidos e sorrindo em uma festa de aniversário no Espaço VIP" loading="lazy"><figcaption data-t="g2"><strong>Aniversários</strong><span>Espaço para reunir todo mundo que você ama.</span></figcaption></figure>
+      <figure class="card rv-in" data-lb><img src="espaco-vip/formatura.jpg" alt="Turma de formandos posando no palco do Espaço VIP" loading="lazy"><figcaption data-t="g3"><strong>Formaturas</strong><span>Um palco à altura dessa conquista.</span></figcaption></figure>
+    </div>
+    <div class="feats">
+      <div class="feat rv-in"><span class="ic" aria-hidden="true">🏛</span><div data-t="i1"><strong>Salão amplo</strong><p>Espaço de sobra para a festa que você imaginou.</p></div></div>
+      <div class="feat rv-in"><span class="ic" aria-hidden="true">🎈</span><div data-t="i2"><strong>Decoração da casa</strong><p>A equipe do Espaço VIP monta a decoração no tema que você escolher.</p></div></div>
+      <div class="feat rv-in"><span class="ic" aria-hidden="true">💬</span><div data-t="i3"><strong>Atendimento da Andréa</strong><p>Ela combina cada detalhe com você, do orçamento ao dia da festa.</p></div></div>
+      <div class="feat rv-in"><span class="ic" aria-hidden="true">🚗</span><div data-t="i4"><strong>Estacionamento gratuito</strong><p>Seus convidados estacionam sem custo.</p></div></div>
+    </div>
+    <div class="steps rv-in">
+      <h3 data-t="h_como">Como funciona</h3>
+      <ol>
+        <li><span class="n">1</span><div data-t="st1"><strong>Consulte a data</strong><p>Chame no WhatsApp e veja se o dia está livre.</p></div></li>
+        <li><span class="n">2</span><div data-t="st2"><strong>Receba o orçamento</strong><p>A Andréa monta a proposta do seu jeito, sem compromisso.</p></div></li>
+        <li><span class="n">3</span><div data-t="st3"><strong>É só festejar</strong><p>No dia, é só chegar e comemorar com quem você ama.</p></div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SHOWS ================= -->
+<section class="shows" id="shows">
+  <div class="beams" aria-hidden="true"><i class="beam b1"></i><i class="beam b2"></i><i class="beam b3"></i></div>
+  <div class="wrap">
+    <div class="sec-head rv-in">
+      <span class="kick" data-t="k_shows">ライブ・イベント · Shows</span>
+      <h2 data-t="h_shows">Um palco para o seu evento</h2>
+      <p data-t="d_shows">Pagode, balada, noite sertaneja, festa temática: o Espaço VIP já recebeu shows que lotaram o salão. O próximo pode ser o seu.</p>
+    </div>
+    <div class="strip" id="strip">
+      <figure class="show-card" data-lb><img src="espaco-vip/balada-vip.jpg" alt="Cantor no palco da Balada VIP sob luzes roxas" loading="lazy"><figcaption>Balada VIP<span data-t="regis">Show de Régis Nascimento</span></figcaption></figure>
+      <figure class="show-card" data-lb><img src="espaco-vip/pagode-adriano.jpg" alt="Show do Pagode do Adriano no Espaço VIP" loading="lazy"><figcaption>Pagode do Adriano</figcaption></figure>
+      <figure class="show-card" data-lb><img src="espaco-vip/flashback-night.jpg" alt="Público fantasiado cantando na Flashback Night" loading="lazy"><figcaption>Flashback Night<span>Cover Duo</span></figcaption></figure>
+      <figure class="show-card" data-lb><img src="espaco-vip/halloween.jpg" alt="Festa de Halloween no Espaço VIP" loading="lazy"><figcaption>Halloween Party</figcaption></figure>
+      <figure class="show-card" data-lb><img src="espaco-vip/pagode-night.jpg" alt="Show na Pagode Night" loading="lazy"><figcaption>Pagode Night</figcaption></figure>
+      <figure class="show-card" data-lb><img src="espaco-vip/noite-sertaneja.jpg" alt="Show da Noite Sertaneja" loading="lazy"><figcaption><span data-t="m5" style="display:inline;color:inherit;font:inherit">Noite Sertaneja</span></figcaption></figure>
+      <figure class="show-card" data-lb><img src="espaco-vip/show-all-mix.jpg" alt="Show All Mix no Espaço VIP" loading="lazy"><figcaption>Show All Mix</figcaption></figure>
+      <figure class="show-card" data-lb><img src="espaco-vip/confraternizacao.jpg" alt="Confraternização de empresa no Espaço VIP" loading="lazy"><figcaption><span data-t="confra" style="display:inline;color:inherit;font:inherit">Confraternização 2025</span><span>Tokai Kougyou</span></figcaption></figure>
+    </div>
+    <div class="strip-nav"><button type="button" id="sp" aria-label="Anterior">←</button><button type="button" id="sn" aria-label="Próximo">→</button></div>
+    <div class="passaram rv-in">
+      <h3 data-t="h_ja">Já passaram por aqui</h3>
+      <div class="tags"><span class="hot" data-t="country">Country Fest 2026 · com a Primeiros Passos</span><span>Pagode do Adriano</span><span>Balada VIP</span><span>Flashback Night</span><span>Halloween Party</span><span>Pagode Night</span><span data-t="m5">Noite Sertaneja</span><span>Show All Mix</span></div>
+    </div>
+    <div class="estr">
+      <div class="rv-in"><span class="ic" aria-hidden="true">🎤</span><span data-t="e1"><strong>Palco para o show</strong><p>Pronto para artistas e bandas ao vivo.</p></span></div>
+      <div class="rv-in"><span class="ic" aria-hidden="true">🕺</span><span data-t="e2"><strong>Salão para o público</strong><p>Espaço amplo para curtir de pé ou sentado.</p></span></div>
+      <div class="rv-in"><span class="ic" aria-hidden="true">🚗</span><span data-t="e3"><strong>Estacionamento gratuito</strong><p>Comodidade para o público e para a equipe.</p></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= AVALIAÇÕES ================= -->
+<section class="reviews">
+  <div class="wrap">
+    <div class="big" id="nota">4,9</div>
+    <div class="stars" aria-hidden="true">★★★★★</div>
+    <p class="lead" data-t="rv_d">Nota no Google, com 23 avaliações de quem já festejou aqui.</p>
+    <div class="rv-stage" id="rvs">
+      <figure class="rv on"><span class="stars" aria-label="5 de 5 estrelas">★★★★★</span><blockquote>“Super profissionais, atendimento excelente e muita qualidade!!”</blockquote><figcaption><strong>Cíntia Sato Oliveira</strong><small data-t="rv_2a">há 2 anos · avaliação no Google</small></figcaption></figure>
+      <figure class="rv"><span class="stars" aria-label="5 de 5 estrelas">★★★★★</span><blockquote>“Lugar de pessoas agradáveis, simpáticas e ambiente aconchegante”</blockquote><figcaption><strong>Silvia Cristina Ishihira</strong><small data-t="rv_1m">há um mês · avaliação no Google</small></figcaption></figure>
+      <figure class="rv"><span class="stars" aria-label="5 de 5 estrelas">★★★★★</span><blockquote>“Melhor lugar de todooooossss”</blockquote><figcaption><strong>KumAdventure</strong><small data-t="rv_2a">há 2 anos · avaliação no Google</small></figcaption></figure>
+    </div>
+    <div class="dots" id="dots"></div>
+  </div>
+</section>
+
+<!-- ================= SOBRE ================= -->
+<section class="sobre">
+  <div class="wrap sobre-g">
+    <img class="rv-in" src="espaco-vip/publico.jpg" alt="Público reunido e sorrindo durante um show no Espaço VIP" loading="lazy">
+    <div class="rv-in">
+      <span class="kick" data-t="k_sobre">私たちについて · Quem recebe você</span>
+      <h2 data-t="h_sobre">Andréa e Marcelo</h2>
+      <p data-t="sobre1">O Espaço VIP é o negócio da <strong>Andréa e do Marcelo</strong>, casal conhecido da comunidade brasileira de Fukuroi. São eles que recebem cada festa e cada evento pessoalmente, do primeiro orçamento até o dia da comemoração.</p>
+      <p data-t="sobre2">Eles também estão ligados à <strong>escola Primeiros Passos</strong>, da comunidade brasileira local, parceria que já rendeu eventos como o Country Fest 2026. É esse cuidado de quem é da comunidade que faz cada festa aqui ter cara de casa.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ORÇAMENTO ================= -->
+<section class="orc" id="orcamento">
+  <div class="wrap">
+    <div class="sec-head rv-in">
+      <span class="kick" data-t="k_orc">見積もり · Orçamento</span>
+      <h2 data-t="h_orc">Peça seu orçamento em 30 segundos</h2>
+      <p data-t="d_orc">Escolha as opções e a mensagem já vai pronta para o WhatsApp da Andréa.</p>
+    </div>
+    <div class="form rv-in">
+      <div class="seg" role="group">
+        <button type="button" data-tipo="festa" aria-pressed="true" data-t="o_festa">🎉 Festa</button>
+        <button type="button" class="sh" data-tipo="show" aria-pressed="false" data-t="o_show">🎤 Show / evento</button>
+      </div>
+      <div class="row">
+        <label><span data-t="l_oc">Ocasião</span>
+          <select id="oc">
+            <option value="1" data-t="oc1">Aniversário</option>
+            <option value="2" data-t="oc2">Chá de bebê</option>
+            <option value="3" data-t="oc3">15 anos</option>
+            <option value="4" data-t="oc4">Formatura</option>
+            <option value="5" data-t="oc5">Confraternização de empresa</option>
+            <option value="6" data-t="oc6">Show / balada</option>
+            <option value="7" data-t="oc7">Outro</option>
+          </select>
+        </label>
+        <label><span data-t="l_data">Data desejada</span><input type="date" id="dt"></label>
+      </div>
+      <label><span data-t="l_conv">Número de pessoas</span>
+        <select id="cv">
+          <option data-t="cv1">até 30</option><option>30 – 60</option><option>60 – 100</option><option>100 +</option>
+        </select>
+      </label>
+      <button type="button" class="send" id="send"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21c5.46 0 9.9-4.45 9.9-9.91A9.86 9.86 0 0 0 12.04 2"/></svg><span data-t="enviar">Enviar pelo WhatsApp</span></button>
+      <p class="note" data-t="nota">Sem compromisso. A Andréa responde com a disponibilidade e o orçamento.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section class="faq">
+  <div class="wrap">
+    <div class="sec-head rv-in">
+      <span class="kick" data-t="k_faq">よくある質問 · Perguntas frequentes</span>
+      <h2 data-t="h_faq">Dúvidas comuns</h2>
+    </div>
+    <div class="rv-in">
+      <details><summary data-t="q1"></summary><p data-t="a1"></p></details>
+      <details><summary data-t="q2"></summary><p data-t="a2"></p></details>
+      <details><summary data-t="q3"></summary><p data-t="a3"></p></details>
+      <details><summary data-t="q4"></summary><p data-t="a4"></p></details>
+      <details><summary data-t="q5"></summary><p data-t="a5"></p></details>
+      <details><summary data-t="q6"></summary><p data-t="a6"></p></details>
+      <details><summary data-t="q7"></summary><p data-t="a7"></p></details>
+      <details><summary data-t="q8"></summary><p data-t="a8"></p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTATO ================= -->
+<section class="contato">
+  <div class="wrap">
+    <span class="kick" data-t="k_contato">お問い合わせ · Contato</span>
+    <h2 data-t="h_contato">Bora tirar sua festa do papel?</h2>
+    <p data-t="d_contato">Consulte sua data, peça um orçamento ou apresente seu evento. Quem responde é a própria Andréa.</p>
+    <div class="btns">
+      <a class="btn wa" id="wa2" href="https://wa.me/819066116626" target="_blank" rel="noopener" data-t="b_wa">Chamar no WhatsApp</a>
+      <a class="btn tel" href="tel:+819066116626"><span data-t="ligar">Ligar</span>&nbsp;· +81 90-6611-6626</a>
+    </div>
+    <p class="end">Minato 73-1, Fukuroi-shi, Shizuoka 437-1115<span>〒437-1115 静岡県袋井市湊73-1</span></p>
+    <div class="mapa">
+      <img src="espaco-vip/mapa.png" alt="Mapa da localização do Espaço VIP em Minato 73-1, Fukuroi" width="800" height="450" loading="lazy">
+      <a href="https://www.google.com/maps/dir/?api=1&destination=Espa%C3%A7o%20VIP%20Festas%20%26%20Eventos%2C%20Minato%2073-1%2C%20Fukuroi-shi%2C%20Shizuoka&travelmode=driving" target="_blank" rel="noopener" data-t="chegar">Como chegar →</a>
+    </div>
+    <a class="attrib" href="https://www.facebook.com/maps/attribution_terms" target="_blank" rel="noopener">© OpenStreetMap contributors, Map Data Legal Notices</a>
+  </div>
+</section>
+
+<footer><div class="wrap"><strong>Espaço VIP Festas &amp; Eventos</strong> · Fukuroi, Shizuoka<br><span data-t="foot">Prévia de demonstração · Everpeak Digital / Nuvio</span></div></footer>
+
+<a class="wa-float" id="wa" href="https://wa.me/819066116626" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.9-4.45 9.9-9.91A9.86 9.86 0 0 0 12.04 2m4.52 11.97c-.25-.13-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.13-1.05-.38-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.81-1.6"/></svg></a>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Foto"><button type="button" class="x" aria-label="Fechar">✕</button><button type="button" class="pv" aria-label="Anterior">‹</button><img alt=""><button type="button" class="nx" aria-label="Próxima">›</button><p></p></div>
+
+<script>
+(function(){
+  var D={"pt": {"q1": "Quantos convidados cabem no salão?", "a1": "O salão é amplo, e a capacidade muda conforme o formato da festa (com mesas ou com pista livre). Conte no WhatsApp quantos convidados você espera que a Andréa indica a melhor montagem.", "q2": "Com quanto tempo de antecedência devo reservar?", "a2": "Quanto antes, melhor: sábados e datas comemorativas costumam ser os primeiros a serem reservados. Assim que tiver a data em mente, consulte a disponibilidade pelo WhatsApp.", "q3": "Como faço para reservar minha data?", "a3": "Chame no WhatsApp e informe a data, o tipo de festa e o número de convidados. A Andréa confirma se a data está livre e envia o orçamento com as condições para garantir a reserva.", "q4": "A decoração está incluída? Posso fazer a minha?", "a4": "A decoração das festas é feita pela equipe do Espaço VIP, no tema que você escolher. Se tiver alguma ideia ou item especial, é só combinar pelo WhatsApp.", "q5": "Posso levar meu buffet ou minha comida?", "a5": "Comida e bebida são combinadas caso a caso no orçamento, do jeito que for melhor para a sua festa. Fale com a gente pelo WhatsApp.", "q6": "Quais são os horários de locação?", "a6": "Os horários variam conforme o tipo de festa ou evento. Fale com a gente pelo WhatsApp que a gente combina tudo com você.", "q7": "Tem estacionamento?", "a7": "Sim, o estacionamento é gratuito. Em festas com muitos convidados, vale combinar caronas para todo mundo chegar com tranquilidade.", "q8": "Posso alugar o salão para um show ou evento aberto ao público?", "a8": "Pode. O Espaço VIP já recebeu pagode, balada, noite sertaneja e festas temáticas. Apresente sua ideia pelo WhatsApp para combinar data, estrutura e condições.", "wa_msg": "Olá! Vi o site do Espaço VIP e quero saber mais.", "orc_msg": "Olá, Andréa! Vi o site do Espaço VIP e quero um orçamento.\n• Tipo: {tipo}\n• Data: {data}\n• Pessoas: {pessoas}", "sem_data": "ainda não definida"}, "ja": {"demo": "デモプレビュー", "place": "静岡県袋井市 · Fukuroi, Shizuoka", "sub": "袋井のブラジル人コミュニティが集まるホール。パーティーも、ライブも、ここで実現します。", "chip": "<strong>4.9</strong> <span class=\"stars\" aria-hidden=\"true\">★★★★★</span> Googleの口コミ23件", "p1": "パーティーを開きたい<small>誕生日、ベビーシャワー、15歳のお祝い、卒業</small>", "p2": "イベントを企画したい<small>ライブ、クラブイベント、一般向けイベント</small>", "m1": "ベビーシャワー", "m2": "誕生日", "m3": "卒業パーティー", "m4": "15歳のお祝い", "m5": "セルタネージョ・ナイト", "k_festas": "パーティー会場", "h_festas": "あなたらしいパーティーを", "d_festas": "誕生日、ベビーシャワー、15歳のお祝い、卒業、会社の懇親会。会場はあなたのもの。飾り付けは私たちのスタッフが担当します。あなたは笑顔で来るだけです。", "tg1": "飾り付け込み", "g1": "<strong>ベビーシャワー</strong><span>細部までこだわった、トータルな飾り付け。</span>", "g2": "<strong>誕生日</strong><span>大切な人みんなが集まれる空間。</span>", "g3": "<strong>卒業パーティー</strong><span>大きな節目にふさわしいステージ。</span>", "i1": "<strong>広々としたホール</strong><p>思い描いたパーティーができる、ゆとりある空間。</p>", "i2": "<strong>会場による飾り付け</strong><p>お好みのテーマで、Espaço VIP のスタッフが飾り付けをします。</p>", "i3": "<strong>アンドレアが対応</strong><p>お見積もりから当日まで、細かいことも一緒に決めていきます。</p>", "i4": "<strong>無料駐車場</strong><p>ゲストは無料で駐車できます。</p>", "h_como": "ご利用の流れ", "st1": "<strong>日程を確認</strong><p>WhatsAppで、ご希望の日が空いているか確認してください。</p>", "st2": "<strong>見積もりを受け取る</strong><p>アンドレアがご希望に合わせてプランを作成します。お気軽にどうぞ。</p>", "st3": "<strong>あとは楽しむだけ</strong><p>当日は来て、大切な人とお祝いするだけです。</p>", "k_shows": "ライブ・イベント", "h_shows": "あなたのイベントにステージを", "d_shows": "パゴージ、クラブイベント、セルタネージョの夜、テーマパーティー。Espaço VIP では満員のライブを数多く開催してきました。次はあなたの番です。", "regis": "レジス・ナシメント ライブ", "confra": "2025年 懇親会", "h_ja": "これまでのイベント", "country": "Country Fest 2026 · Primeiros Passos と共催", "e1": "<strong>ライブ用ステージ</strong><p>アーティストやバンドの生演奏に対応。</p>", "e2": "<strong>観客用ホール</strong><p>立っても座っても楽しめる広いスペース。</p>", "e3": "<strong>無料駐車場</strong><p>お客様にもスタッフにも便利です。</p>", "rv_d": "Googleでの評価。ここでお祝いした方々からの口コミ23件。", "rv_1m": "1か月前 · Googleの口コミ（ポルトガル語）", "rv_2a": "2年前 · Googleの口コミ（ポルトガル語）", "k_sobre": "私たちについて", "h_sobre": "アンドレアとマルセロ", "sobre1": "Espaço VIP は、袋井のブラジル人コミュニティでおなじみの夫婦、<strong>アンドレアとマルセロ</strong>が営むお店です。最初のお見積もりからお祝いの当日まで、すべてのパーティーとイベントを二人が直接お迎えします。", "sobre2": "二人は地元ブラジル人コミュニティの<strong>学校「Primeiros Passos」</strong>ともつながりがあり、その協力から Country Fest 2026 などのイベントも生まれました。コミュニティの一員だからこその心配りで、どのパーティーもわが家のような雰囲気になります。", "k_orc": "見積もり", "h_orc": "30秒でお見積もり依頼", "d_orc": "項目を選ぶと、アンドレアのWhatsApp宛てのメッセージが自動で作成されます。", "o_festa": "🎉 パーティー", "o_show": "🎤 ライブ・イベント", "l_oc": "内容", "oc1": "誕生日", "oc2": "ベビーシャワー", "oc3": "15歳のお祝い", "oc4": "卒業", "oc5": "会社の懇親会", "oc6": "ライブ・クラブイベント", "oc7": "その他", "l_data": "希望日", "l_conv": "人数", "cv1": "30人まで", "enviar": "WhatsAppで送る", "nota": "お気軽にどうぞ。アンドレアが空き状況とお見積もりをお返事します。", "k_faq": "よくある質問 · FAQ", "h_faq": "気になることにお答えします", "k_contato": "お問い合わせ", "h_contato": "パーティーを形にしませんか？", "d_contato": "日程の確認、お見積もり、イベントのご相談はこちらから。お返事するのはアンドレア本人です。", "b_wa": "WhatsAppで問い合わせる", "ligar": "電話する", "chegar": "道順を見る →", "foot": "デモプレビュー · Everpeak Digital / Nuvio", "wa_msg": "こんにちは！Espaço VIPのサイトを見て、詳しく知りたいです。", "orc_msg": "アンドレアさん、こんにちは！Espaço VIPのサイトを見て、見積もりをお願いしたいです。\n• 内容：{tipo}\n• 日にち：{data}\n• 人数：{pessoas}", "sem_data": "未定", "q1": "ホールには何人まで入れますか？", "a1": "ホールは広く、収容人数はパーティーの形式（テーブル席か、フロアを広く使うか）によって変わります。予定のゲスト人数をWhatsAppでお知らせいただければ、アンドレアが最適なレイアウトをご提案します。", "q2": "予約はどのくらい前にすればいいですか？", "a2": "早ければ早いほど安心です。土曜日や記念日は先に埋まりやすい傾向があります。日にちが決まったら、WhatsAppで空き状況をご確認ください。", "q3": "日にちの予約はどうすればいいですか？", "a3": "WhatsAppで、ご希望の日にち、パーティーの種類、ゲストの人数をお知らせください。アンドレアが空き状況を確認し、予約の条件を含めたお見積もりをお送りします。", "q4": "飾り付けは含まれていますか？自分で飾り付けできますか？", "a4": "パーティーの飾り付けは、お好みのテーマで Espaço VIP のスタッフが行います。アイデアや特別なアイテムがあれば、WhatsAppでご相談ください。", "q5": "料理やケータリングを持ち込めますか？", "a5": "料理や飲み物については、パーティーに合わせてお見積もりの際に個別にご相談します。WhatsAppでお気軽にお問い合わせください。", "q6": "利用できる時間帯は？", "a6": "パーティーやイベントの種類によって異なります。WhatsAppでご相談いただければ、すべて一緒に決めていきます。", "q7": "駐車場はありますか？", "a7": "はい、無料駐車場があります。ゲストが多い場合は、乗り合わせでのご来場をおすすめします。", "q8": "ライブや一般向けイベントにホールを借りられますか？", "a8": "はい。これまでにパゴージ、クラブイベント、セルタネージョの夜、テーマパーティーなどを開催してきました。日程、設備、条件はWhatsAppでご相談ください。"}, "en": {"demo": "Demo preview", "place": "Fukuroi · Shizuoka · 静岡県袋井市", "sub": "The Brazilian community's event hall in Fukuroi. Your party happens here, and your show gets a stage.", "chip": "<strong>4.9</strong> <span class=\"stars\" aria-hidden=\"true\">★★★★★</span> 23 Google reviews", "p1": "I want to throw a party<small>Birthday, baby shower, sweet 15, graduation</small>", "p2": "I want to host an event<small>Live shows, parties and public events</small>", "m1": "Baby showers", "m2": "Birthdays", "m3": "Graduations", "m4": "Sweet 15", "m5": "Sertanejo Night", "k_festas": "パーティー会場 · Parties", "h_festas": "Your party, your way", "d_festas": "Birthday, baby shower, sweet 15, graduation or company party: the hall is yours, our team handles the decoration, and all you bring is the joy.", "tg1": "Decoration included", "g1": "<strong>Baby showers</strong><span>Full decoration, with care in every detail.</span>", "g2": "<strong>Birthdays</strong><span>Room for everyone you love.</span>", "g3": "<strong>Graduations</strong><span>A stage worthy of this achievement.</span>", "i1": "<strong>Spacious hall</strong><p>Plenty of room for the party you have in mind.</p>", "i2": "<strong>In-house decoration</strong><p>The Espaço VIP team decorates in the theme you choose.</p>", "i3": "<strong>Service by Andréa</strong><p>She plans every detail with you, from the quote to the party day.</p>", "i4": "<strong>Free parking</strong><p>Your guests park at no cost.</p>", "h_como": "How it works", "st1": "<strong>Check the date</strong><p>Message us on WhatsApp to see if the day is free.</p>", "st2": "<strong>Get a quote</strong><p>Andréa puts together a proposal your way, with no commitment.</p>", "st3": "<strong>Just celebrate</strong><p>On the day, just arrive and celebrate with the people you love.</p>", "k_shows": "ライブ・イベント · Shows", "h_shows": "A stage for your event", "d_shows": "Pagode, club nights, sertanejo nights, theme parties: Espaço VIP has already hosted shows that packed the hall. The next one could be yours.", "regis": "Régis Nascimento live", "confra": "Company party 2025", "h_ja": "Already held here", "country": "Country Fest 2026 · with Primeiros Passos", "e1": "<strong>Stage for live shows</strong><p>Ready for artists and live bands.</p>", "e2": "<strong>Room for your audience</strong><p>A large floor, standing or seated.</p>", "e3": "<strong>Free parking</strong><p>Convenient for your audience and crew.</p>", "rv_d": "Google rating, from 23 reviews by people who celebrated here.", "rv_1m": "a month ago · Google review (in Portuguese)", "rv_2a": "2 years ago · Google review (in Portuguese)", "k_sobre": "私たちについて · Your hosts", "h_sobre": "Andréa and Marcelo", "sobre1": "Espaço VIP is run by <strong>Andréa and Marcelo</strong>, a couple well known in Fukuroi's Brazilian community. They personally welcome every party and event, from the first quote to the day of the celebration.", "sobre2": "They are also connected to <strong>Primeiros Passos school</strong>, part of the local Brazilian community, a partnership that has already brought events like Country Fest 2026. That community care is what makes every party here feel like home.", "k_orc": "見積もり · Quote", "h_orc": "Get a quote in 30 seconds", "d_orc": "Pick the options and the message goes ready to Andréa's WhatsApp.", "o_festa": "🎉 Party", "o_show": "🎤 Show / event", "l_oc": "Occasion", "oc1": "Birthday", "oc2": "Baby shower", "oc3": "Sweet 15", "oc4": "Graduation", "oc5": "Company party", "oc6": "Show / club night", "oc7": "Other", "l_data": "Preferred date", "l_conv": "Number of people", "cv1": "up to 30", "enviar": "Send on WhatsApp", "nota": "No commitment. Andréa replies with availability and a quote.", "k_faq": "よくある質問 · FAQ", "h_faq": "Frequently asked questions", "k_contato": "お問い合わせ · Contact", "h_contato": "Ready to make your party happen?", "d_contato": "Check your date, ask for a quote or pitch your event. Andréa herself will reply.", "b_wa": "Message on WhatsApp", "ligar": "Call", "chegar": "Get directions →", "foot": "Demo preview · Everpeak Digital / Nuvio", "wa_msg": "Hello! I saw the Espaço VIP website and would like to know more.", "orc_msg": "Hi Andréa! I saw the Espaço VIP website and would like a quote.\n• Type: {tipo}\n• Date: {data}\n• People: {pessoas}", "sem_data": "not decided yet", "q1": "How many guests does the hall hold?", "a1": "The hall is spacious, and capacity depends on the party layout (with tables or an open dance floor). Tell us on WhatsApp how many guests you expect and Andréa will suggest the best setup.", "q2": "How far in advance should I book?", "a2": "The sooner the better: Saturdays and holidays tend to be booked first. As soon as you have a date in mind, check availability on WhatsApp.", "q3": "How do I book my date?", "a3": "Message us on WhatsApp with the date, type of party and number of guests. Andréa will confirm whether the date is free and send a quote with the terms to secure your booking.", "q4": "Is decoration included? Can I decorate myself?", "a4": "Party decoration is done by the Espaço VIP team, in the theme of your choice. If you have an idea or a special item, just arrange it with us on WhatsApp.", "q5": "Can I bring my own catering or food?", "a5": "Food and drinks are arranged case by case in the quote, in whatever way works best for your party. Talk to us on WhatsApp.", "q6": "What are the rental hours?", "a6": "Hours vary depending on the type of party or event. Talk to us on WhatsApp and we will arrange everything with you.", "q7": "Is there parking?", "a7": "Yes, parking is free. For parties with many guests, carpooling helps everyone arrive stress-free.", "q8": "Can I rent the hall for a show or public event?", "a8": "Yes. Espaço VIP has already hosted pagode, club nights, sertanejo nights and theme parties. Share your idea on WhatsApp to arrange the date, setup and terms."}, "es": {"demo": "Vista previa de demostración", "place": "Fukuroi · Shizuoka · 静岡県袋井市", "sub": "El salón de la comunidad brasileña en Fukuroi. Aquí tu fiesta se hace realidad y tu show tiene escenario.", "chip": "<strong>4,9</strong> <span class=\"stars\" aria-hidden=\"true\">★★★★★</span> 23 reseñas en Google", "p1": "Quiero hacer mi fiesta<small>Cumpleaños, baby shower, quinceañera, graduación</small>", "p2": "Quiero producir mi evento<small>Shows, fiestas y eventos con público</small>", "m1": "Baby shower", "m2": "Cumpleaños", "m3": "Graduaciones", "m4": "Quinceañeras", "m5": "Noche Sertaneja", "k_festas": "パーティー会場 · Fiestas", "h_festas": "Tu fiesta, a tu manera", "d_festas": "Cumpleaños, baby shower, quinceañera, graduación o fiesta de empresa: el salón es tuyo, la decoración la hace nuestro equipo y tú solo traes la alegría.", "tg1": "Decoración incluida", "g1": "<strong>Baby shower</strong><span>Decoración completa y cuidado en cada detalle.</span>", "g2": "<strong>Cumpleaños</strong><span>Espacio para reunir a todos los que quieres.</span>", "g3": "<strong>Graduaciones</strong><span>Un escenario a la altura de este logro.</span>", "i1": "<strong>Salón amplio</strong><p>Espacio de sobra para la fiesta que imaginaste.</p>", "i2": "<strong>Decoración de la casa</strong><p>El equipo del Espaço VIP decora con el tema que elijas.</p>", "i3": "<strong>Te atiende Andréa</strong><p>Acuerda cada detalle contigo, del presupuesto al día de la fiesta.</p>", "i4": "<strong>Estacionamiento gratuito</strong><p>Tus invitados estacionan sin costo.</p>", "h_como": "Cómo funciona", "st1": "<strong>Consulta la fecha</strong><p>Escríbenos por WhatsApp y mira si el día está libre.</p>", "st2": "<strong>Recibe el presupuesto</strong><p>Andréa arma la propuesta a tu manera, sin compromiso.</p>", "st3": "<strong>Solo queda celebrar</strong><p>El día de la fiesta, solo llega y celebra con quienes quieres.</p>", "k_shows": "ライブ・イベント · Shows", "h_shows": "Un escenario para tu evento", "d_shows": "Pagode, fiestas, noches sertanejas, fiestas temáticas: el Espaço VIP ya recibió shows que llenaron el salón. El próximo puede ser el tuyo.", "regis": "Show de Régis Nascimento", "confra": "Fiesta de empresa 2025", "h_ja": "Ya pasaron por aquí", "country": "Country Fest 2026 · con Primeiros Passos", "e1": "<strong>Escenario para el show</strong><p>Listo para artistas y bandas en vivo.</p>", "e2": "<strong>Salón para el público</strong><p>Espacio amplio para disfrutar de pie o sentado.</p>", "e3": "<strong>Estacionamiento gratuito</strong><p>Comodidad para el público y el equipo.</p>", "rv_d": "Nota en Google, con 23 reseñas de quienes ya celebraron aquí.", "rv_1m": "hace un mes · reseña en Google (en portugués)", "rv_2a": "hace 2 años · reseña en Google (en portugués)", "k_sobre": "私たちについて · Quién te recibe", "h_sobre": "Andréa y Marcelo", "sobre1": "El Espaço VIP es el negocio de <strong>Andréa y Marcelo</strong>, una pareja conocida en la comunidad brasileña de Fukuroi. Ellos reciben personalmente cada fiesta y cada evento, desde el primer presupuesto hasta el día de la celebración.", "sobre2": "También están vinculados a la <strong>escuela Primeiros Passos</strong>, de la comunidad brasileña local, una alianza que ya dio eventos como el Country Fest 2026. Ese cariño de quien es de la comunidad hace que cada fiesta aquí se sienta como en casa.", "k_orc": "見積もり · Presupuesto", "h_orc": "Pide tu presupuesto en 30 segundos", "d_orc": "Elige las opciones y el mensaje va listo al WhatsApp de Andréa.", "o_festa": "🎉 Fiesta", "o_show": "🎤 Show / evento", "l_oc": "Ocasión", "oc1": "Cumpleaños", "oc2": "Baby shower", "oc3": "Quinceañera", "oc4": "Graduación", "oc5": "Fiesta de empresa", "oc6": "Show / fiesta", "oc7": "Otro", "l_data": "Fecha deseada", "l_conv": "Número de personas", "cv1": "hasta 30", "enviar": "Enviar por WhatsApp", "nota": "Sin compromiso. Andréa responde con la disponibilidad y el presupuesto.", "k_faq": "よくある質問 · Preguntas frecuentes", "h_faq": "Preguntas frecuentes", "k_contato": "お問い合わせ · Contacto", "h_contato": "¿Hacemos realidad tu fiesta?", "d_contato": "Consulta tu fecha, pide un presupuesto o presenta tu evento. Responde la propia Andréa.", "b_wa": "Escribir por WhatsApp", "ligar": "Llamar", "chegar": "Cómo llegar →", "foot": "Vista previa de demostración · Everpeak Digital / Nuvio", "wa_msg": "¡Hola! Vi la página del Espaço VIP y quiero saber más.", "orc_msg": "¡Hola, Andréa! Vi la página del Espaço VIP y quiero un presupuesto.\n• Tipo: {tipo}\n• Fecha: {data}\n• Personas: {pessoas}", "sem_data": "aún sin definir", "q1": "¿Cuántos invitados caben en el salón?", "a1": "El salón es amplio y la capacidad cambia según el formato de la fiesta (con mesas o con pista libre). Cuéntanos por WhatsApp cuántos invitados esperas y Andréa te indicará el mejor montaje.", "q2": "¿Con cuánta anticipación debo reservar?", "a2": "Cuanto antes, mejor: los sábados y las fechas festivas suelen ser los primeros en reservarse. Cuando tengas la fecha en mente, consulta la disponibilidad por WhatsApp.", "q3": "¿Cómo reservo mi fecha?", "a3": "Escríbenos por WhatsApp con la fecha, el tipo de fiesta y el número de invitados. Andréa confirma si la fecha está libre y te envía el presupuesto con las condiciones para asegurar la reserva.", "q4": "¿La decoración está incluida? ¿Puedo decorar yo?", "a4": "La decoración de las fiestas la hace el equipo del Espaço VIP, con el tema que elijas. Si tienes alguna idea o algún objeto especial, solo tienes que acordarlo por WhatsApp.", "q5": "¿Puedo llevar mi propio buffet o comida?", "a5": "La comida y la bebida se acuerdan caso por caso en el presupuesto, de la forma que mejor funcione para tu fiesta. Escríbenos por WhatsApp.", "q6": "¿Cuáles son los horarios de alquiler?", "a6": "Los horarios varían según el tipo de fiesta o evento. Escríbenos por WhatsApp y lo acordamos todo contigo.", "q7": "¿Hay estacionamiento?", "a7": "Sí, el estacionamiento es gratuito. En fiestas con muchos invitados, conviene organizarse para compartir auto y que todos lleguen tranquilos.", "q8": "¿Puedo alquilar el salón para un show o un evento abierto al público?", "a8": "Sí. El Espaço VIP ya recibió pagode, fiestas, noches sertanejas y fiestas temáticas. Presenta tu idea por WhatsApp para acordar la fecha, la estructura y las condiciones."}};
+  var calmo=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var L='pt';
+  /* ---------- idiomas ---------- */
+  var PT={};
+  document.querySelectorAll('[data-t]').forEach(function(el){var k=el.dataset.t;if(!(k in PT))PT[k]=el.innerHTML;});
+  Object.keys(D.pt).forEach(function(k){PT[k]=D.pt[k];});
+  var HL={pt:'pt-BR',ja:'ja',en:'en',es:'es'};
+  function t(k){var d=L==='pt'?PT:D[L];return d[k]!=null?d[k]:PT[k];}
+  function setLang(l){
+    L=l;
+    document.querySelectorAll('[data-t]').forEach(function(el){var v=t(el.dataset.t);if(v!=null)el.innerHTML=v;});
+    document.documentElement.lang=HL[l];
+    document.querySelectorAll('.lang button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.lang===l?'true':'false');});
+    var m=encodeURIComponent(t('wa_msg'));
+    document.getElementById('wa').href='https://wa.me/819066116626?text='+m;
+    document.getElementById('wa2').href='https://wa.me/819066116626?text='+m;
+    try{localStorage.setItem('vip-lang',l);}catch(e){}
+  }
+  document.querySelectorAll('.lang button').forEach(function(b){b.addEventListener('click',function(){setLang(b.dataset.lang);});});
+  var ini='pt';try{ini=localStorage.getItem('vip-lang')||'pt';}catch(e){}
+  setLang(D[ini]||ini==='pt'?ini:'pt');
+
+  /* ---------- fotos do topo trocando ---------- */
+  var sl=document.querySelectorAll('.slides img'),si=0;
+  if(!calmo&&sl.length>1)setInterval(function(){sl[si].classList.remove('on');si=(si+1)%sl.length;sl[si].classList.add('on');},5500);
+
+  /* ---------- revelar ao rolar ---------- */
+  var rv=document.querySelectorAll('.rv-in');
+  if('IntersectionObserver' in window&&!calmo){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('vis');io.unobserve(e.target);}});},{threshold:.15,rootMargin:'0px 0px -40px 0px'});
+    rv.forEach(function(el,i){el.style.transitionDelay=(i%4)*90+'ms';io.observe(el);});
+  }else rv.forEach(function(el){el.classList.add('vis');});
+
+  /* ---------- carrossel de shows ---------- */
+  var st=document.getElementById('strip');
+  function passo(d){st.scrollBy({left:d*(st.querySelector('.show-card').offsetWidth+14),behavior:calmo?'auto':'smooth'});}
+  document.getElementById('sp').onclick=function(){passo(-1);};
+  document.getElementById('sn').onclick=function(){passo(1);};
+
+  /* ---------- avaliações girando ---------- */
+  var rs=document.querySelectorAll('#rvs .rv'),dt=document.getElementById('dots'),ri=0,rt;
+  rs.forEach(function(r,i){var b=document.createElement('button');b.type='button';b.setAttribute('aria-label',String(i+1));if(!i)b.className='on';b.onclick=function(){vai(i);clearInterval(rt);};dt.appendChild(b);});
+  function vai(i){rs[ri].classList.remove('on');dt.children[ri].className='';ri=i;rs[ri].classList.add('on');dt.children[ri].className='on';}
+  if(!calmo)rt=setInterval(function(){vai((ri+1)%rs.length);},5000);
+
+  /* ---------- foto em tela cheia ---------- */
+  var fotos=[].slice.call(document.querySelectorAll('[data-lb]')),lb=document.getElementById('lb'),li=0;
+  function abre(i){li=(i+fotos.length)%fotos.length;var f=fotos[li];lb.querySelector('img').src=f.querySelector('img').src;lb.querySelector('img').alt=f.querySelector('img').alt;lb.querySelector('p').textContent=f.querySelector('figcaption').innerText.split('\n')[0];lb.classList.add('on');}
+  fotos.forEach(function(f,i){f.addEventListener('click',function(){abre(i);});});
+  lb.querySelector('.x').onclick=function(){lb.classList.remove('on');};
+  lb.querySelector('.pv').onclick=function(){abre(li-1);};
+  lb.querySelector('.nx').onclick=function(){abre(li+1);};
+  lb.addEventListener('click',function(e){if(e.target===lb)lb.classList.remove('on');});
+  document.addEventListener('keydown',function(e){if(!lb.classList.contains('on'))return;if(e.key==='Escape')lb.classList.remove('on');if(e.key==='ArrowLeft')abre(li-1);if(e.key==='ArrowRight')abre(li+1);});
+  var x0=null;lb.addEventListener('touchstart',function(e){x0=e.touches[0].clientX;},{passive:true});
+  lb.addEventListener('touchend',function(e){if(x0==null)return;var dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>50)abre(li+(dx<0?1:-1));x0=null;});
+
+  /* ---------- confete ---------- */
+  function confete(x,y){
+    if(calmo)return;
+    var cores=['#ff3d7f','#ff7a1a','#ffd23f','#19d3c5','#8b5cf6','#fff'];
+    for(var i=0;i<46;i++){(function(){
+      var c=document.createElement('i');c.className='cf';c.style.left=x+'px';c.style.top=y+'px';c.style.background=cores[i%cores.length];document.body.appendChild(c);
+      var a=Math.random()*Math.PI*2,v=140+Math.random()*260,dx=Math.cos(a)*v,dy=Math.sin(a)*v-220,r=Math.random()*720-360;
+      c.animate([{transform:'translate(0,0) rotate(0)',opacity:1},{transform:'translate('+dx+'px,'+(dy+380)+'px) rotate('+r+'deg)',opacity:0}],{duration:1300+Math.random()*700,easing:'cubic-bezier(.2,.7,.4,1)'}).onfinish=function(){c.remove();};
+    })();}
+  }
+  document.querySelectorAll('[data-confete]').forEach(function(a){a.addEventListener('click',function(e){var r=a.getBoundingClientRect();confete(r.left+r.width/2,r.top+r.height/2);});});
+
+  /* ---------- orçamento pelo WhatsApp ---------- */
+  var tipo='festa';
+  document.querySelectorAll('[data-tipo]').forEach(function(b){b.addEventListener('click',function(){tipo=b.dataset.tipo;document.querySelectorAll('[data-tipo]').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});var oc=document.getElementById('oc');if(tipo==='show')oc.value='6';else if(oc.value==='6')oc.value='1';});});
+  document.getElementById('send').addEventListener('click',function(e){
+    var oc=document.getElementById('oc'),d=document.getElementById('dt').value,cv=document.getElementById('cv').value;
+    var dTxt=d?d.split('-').reverse().join('/'):t('sem_data');
+    var msg=t('orc_msg').replace('{tipo}',oc.options[oc.selectedIndex].text).replace('{data}',dTxt).replace('{pessoas}',cv);
+    if(tipo==='festa'){var r=e.currentTarget.getBoundingClientRect();confete(r.left+r.width/2,r.top);}
+    window.open('https://wa.me/819066116626?text='+encodeURIComponent(msg),'_blank','noopener');
+  });
+})();
+</script>
+</body>
+</html>
