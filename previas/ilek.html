@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Ilek Esfiha Truck — Cardápio · Iwata & Fukuroi</title>
+<meta name="description" content="Cardápio do Ilek Esfiha Truck: esfiha aberta, pizza e açaí no pote em Iwata e Fukuroi, Shizuoka. Monte o pedido e envie pelo WhatsApp.">
+<meta name="theme-color" content="#2a120a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,800&display=swap" rel="stylesheet">
+<style>
+:root{--brasa:#e2551b;--brasa2:#ff8a3d;--mel:#ffc45c;--carvao:#2a120a;--carvao2:#3a1d12;--creme:#fff6ea;--ink:#2a1a12;--soft:#7a6457;--line:#f0dfcc;--ok:#1fa855;--jp:"Hiragino Sans","Noto Sans JP","Yu Gothic",sans-serif}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:118px}
+body{font-family:"Nunito Sans",var(--jp),system-ui,sans-serif;background:var(--creme);color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased;padding-bottom:110px;overflow-x:hidden}
+img{display:block;max-width:100%}
+h1,h2,h3{font-family:"Fraunces",var(--jp),Georgia,serif;line-height:1.05;letter-spacing:-.01em}
+.wrap{width:min(760px,100% - 32px);margin-inline:auto}
+button{font:inherit;color:inherit}
+
+/* topo fixo */
+.top{position:absolute;inset:10px 10px auto;z-index:40;display:flex;justify-content:space-between;gap:8px;pointer-events:none}
+.top>*{pointer-events:auto}
+.lang{display:flex;gap:2px;background:rgba(42,18,10,.65);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:4px}
+.lang button{all:unset;cursor:pointer;color:#fff;font-weight:800;font-size:.74rem;padding:6px 10px;border-radius:999px;white-space:nowrap}
+.lang button[aria-pressed="true"]{background:#fff;color:var(--brasa)}
+.vag{all:unset;cursor:pointer;font-size:.68rem;font-weight:800;letter-spacing:.06em;color:#fff;background:rgba(42,18,10,.65);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:8px 11px;white-space:nowrap}
+
+/* hero */
+.hero{position:relative;min-height:88svh;display:flex;flex-direction:column;justify-content:flex-end;color:#fff;overflow:hidden;isolation:isolate}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-3;animation:kb 18s ease-in-out infinite alternate}
+@keyframes kb{from{transform:scale(1.15) translate(2%,0)}to{transform:scale(1.02) translate(-2%,-1%)}}
+.hero::before{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(180deg,rgba(42,18,10,.45),rgba(42,18,10,.05) 30%,rgba(42,18,10,.9) 80%,var(--carvao))}
+.vapor{position:absolute;left:0;right:0;bottom:30%;height:60%;z-index:-1;pointer-events:none}
+.vapor i{position:absolute;bottom:0;width:90px;height:220px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.55),transparent);filter:blur(14px);opacity:0;animation:vap 6s ease-in infinite}
+.vapor i:nth-child(1){left:12%}.vapor i:nth-child(2){left:38%;animation-delay:1.5s}.vapor i:nth-child(3){left:62%;animation-delay:3s}.vapor i:nth-child(4){left:82%;animation-delay:4.5s}
+@keyframes vap{0%{opacity:0;transform:translateY(40px) scaleX(.6)}30%{opacity:.6}100%{opacity:0;transform:translateY(-220px) scaleX(1.4) rotate(8deg)}}
+.hero-in{padding:110px 0 34px}
+.pill{display:inline-flex;gap:8px;align-items:center;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);backdrop-filter:blur(6px);padding:7px 13px;border-radius:999px;font-size:.82rem;font-weight:700}
+.pill b{color:var(--mel)}
+.hero h1{font-size:clamp(3.2rem,15vw,5.6rem);font-weight:900;margin:12px 0 2px}
+.hero h1 span{display:inline-block;opacity:0;transform:translateY(30px);animation:up .8s cubic-bezier(.2,1.3,.4,1) forwards}
+.hero h1 span:nth-child(2){animation-delay:.12s;color:var(--mel)}.hero h1 span:nth-child(3){animation-delay:.24s}
+@keyframes up{to{opacity:1;transform:none}}
+.jp-sub{font-family:var(--jp);font-weight:700;letter-spacing:.12em;opacity:.85;font-size:.9rem}
+.hero p.sub{font-size:1.08rem;max-width:34ch;margin-top:10px;opacity:0;animation:fade .8s .5s forwards}
+@keyframes fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;opacity:0;animation:fade .8s .7s forwards}
+.badges span{background:rgba(226,85,27,.25);border:1px solid rgba(255,196,92,.5);border-radius:14px;padding:8px 12px;font-weight:700;font-size:.88rem}
+.badges b{color:var(--mel)}
+.ctas{display:grid;grid-template-columns:1.3fr 1fr;gap:10px;margin-top:20px;opacity:0;animation:fade .8s .9s forwards}
+.cta{display:flex;justify-content:center;align-items:center;gap:8px;min-height:54px;border-radius:16px;font-weight:800;text-decoration:none;color:#fff;text-align:center;padding:0 12px}
+.cta.main{background:linear-gradient(120deg,var(--brasa),var(--brasa2),var(--brasa));background-size:200% 100%;animation:shine 3s linear infinite;box-shadow:0 10px 30px rgba(226,85,27,.45)}
+@keyframes shine{to{background-position:200% 0}}
+.cta.ig{border:1px solid rgba(255,255,255,.4);font-size:.9rem}
+
+/* letreiro */
+.marquee{background:var(--brasa);color:#fff;overflow:hidden;white-space:nowrap;padding:11px 0;font-weight:800;letter-spacing:.04em;text-transform:uppercase;font-size:.88rem}
+.marquee .tr{display:inline-flex;gap:26px;padding-left:26px;animation:mq 24s linear infinite}
+.marquee span::after{content:"✦";margin-left:26px;color:var(--mel)}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* destaques */
+.dest{padding:34px 0 10px}
+.sec-t{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:14px}
+.sec-t h2{font-size:1.7rem}
+.sec-t small{color:var(--brasa);font-weight:800;font-family:var(--jp);font-size:.78rem}
+.rail{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 16px 14px;margin:0 -16px;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.hl{flex:0 0 72%;max-width:280px;scroll-snap-align:start;border-radius:22px;overflow:hidden;background:#fff;box-shadow:0 14px 30px rgba(42,18,10,.14);position:relative}
+.hl .ph{aspect-ratio:4/3;overflow:hidden;position:relative}
+.hl .ph img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.hl:hover .ph img{transform:scale(1.06)}
+.hl .ph .tile{font-size:3.4rem}
+.hl .tg{position:absolute;top:10px;left:10px;background:var(--mel);color:var(--carvao);font-size:.72rem;font-weight:800;padding:4px 9px;border-radius:999px}
+.hl .bd{padding:12px 14px 14px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.hl .bd b{display:block;font-size:1.02rem}
+.hl .bd span{color:var(--brasa);font-weight:800}
+.tile{width:100%;height:100%;display:grid;place-items:center;background:radial-gradient(circle at 30% 30%,#ffd9a8,#f3a35c 60%,#d9692c);font-size:2rem}
+.tile.d{background:radial-gradient(circle at 30% 30%,#ffe0ef,#f59ac0 60%,#c9487d)}
+.tile.p{background:radial-gradient(circle at 30% 30%,#ffe3a1,#f6b343 60%,#c8451f)}
+.tile.b{background:radial-gradient(circle at 30% 30%,#d9f2ff,#7cc4ef 60%,#2b78b8)}
+.tile.c{background:radial-gradient(circle at 30% 30%,#fff1c2,#f1c34b 60%,#b97a12)}
+
+/* abas */
+.tabs{position:sticky;top:0;z-index:30;background:rgba(255,246,234,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);margin-top:16px}
+.tabs .in{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:8px 12px;max-width:760px;margin:0 auto}
+@media(min-width:640px){.tabs .in{grid-template-columns:repeat(6,1fr)}}
+.tabs .in::-webkit-scrollbar{display:none}
+.tabs a{display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.15;min-height:42px;text-decoration:none;font-weight:800;font-size:.8rem;padding:6px 6px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);transition:background .25s,color .25s}
+.tabs a.on{background:var(--carvao);color:#fff;border-color:var(--carvao)}
+
+/* lista */
+.cat{padding:26px 0 6px}
+.cat-h{position:relative;border-radius:20px;overflow:hidden;min-height:110px;display:flex;align-items:flex-end;color:#fff;margin-bottom:12px}
+.cat-h img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cat-h::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(42,18,10,.85),rgba(42,18,10,.2))}
+.cat-h .tile{position:absolute;inset:0;font-size:3rem;justify-items:end;padding-right:22px}
+.cat-h div{position:relative;padding:14px 16px}
+.cat-h h2{font-size:1.6rem}
+.cat-h p{font-size:.88rem;opacity:.92;max-width:40ch}
+.it{display:flex;gap:12px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:18px;padding:10px;margin-bottom:10px}
+.it .th{flex:none;width:72px;height:72px;border-radius:14px;overflow:hidden;background:radial-gradient(circle at 30% 30%,#ffd9a8,#f3a35c)}
+.it .th img{width:100%;height:100%;object-fit:cover}
+.it .tx{flex:1;min-width:0}
+.it .tx b{display:block;font-size:1rem;line-height:1.25}
+.it .tx small{display:block;color:var(--soft);font-size:.84rem;line-height:1.35;margin-top:2px}
+.it .tx em{display:inline-block;font-style:normal;font-size:.7rem;font-weight:800;color:var(--brasa);background:#ffeadb;border-radius:999px;padding:2px 8px;margin-bottom:3px}
+.it .rt{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.it .pr{font-weight:800;color:var(--ink)}
+.add{all:unset;cursor:pointer;width:40px;height:40px;border-radius:50%;background:var(--brasa);color:#fff;display:grid;place-items:center;font-size:1.4rem;font-weight:800;box-shadow:0 6px 14px rgba(226,85,27,.35);transition:transform .15s}
+.add:active{transform:scale(.88)}
+.add .n{font-size:.95rem}
+.add.has{background:var(--carvao)}
+
+/* monte seu açaí */
+.acai{background:linear-gradient(150deg,#3b0f3f,#6a1b5f);color:#fff;border-radius:22px;padding:18px}
+.acai h3{font-size:1.35rem;margin-bottom:4px}
+.acai p.d{opacity:.85;font-size:.9rem;margin-bottom:12px}
+.acai .lbl{font-weight:800;font-size:.85rem;margin:12px 0 6px;opacity:.9}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts button{all:unset;cursor:pointer;border:1px solid rgba(255,255,255,.35);border-radius:14px;padding:10px 13px;font-weight:700;font-size:.9rem}
+.opts button[aria-pressed="true"]{background:#fff;color:#5a1450;border-color:#fff}
+.opts button:disabled{opacity:.35;cursor:not-allowed}
+.acai .go{all:unset;cursor:pointer;display:flex;justify-content:center;margin-top:16px;background:var(--mel);color:var(--carvao);font-weight:800;border-radius:16px;padding:14px}
+
+/* agenda */
+.ag{padding:34px 0 10px}
+.ag .note{font-size:.84rem;color:var(--soft);margin-bottom:12px}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.day{background:#fff;border:1px solid var(--line);border-radius:14px;padding:8px 4px;text-align:center;font-size:.72rem}
+.day b{display:block;font-size:.78rem}
+.day span{display:block;font-weight:800;color:var(--brasa);font-size:.72rem;margin-top:3px;word-break:break-word}
+.day.off span{color:var(--soft)}
+.day.hj{background:var(--carvao);color:#fff;border-color:var(--carvao)}
+.day.hj span{color:var(--mel)}
+.ig-card{display:flex;gap:14px;align-items:center;margin-top:14px;background:#fff;border:1px solid var(--line);border-radius:20px;padding:14px}
+.ig-card img{width:96px;height:96px;border-radius:10px}
+.ig-card a{color:var(--brasa);font-weight:800;text-decoration:none}
+
+footer{padding:30px 0;text-align:center;color:var(--soft);font-size:.82rem}
+footer b{color:var(--ink)}
+
+/* barra da cestinha */
+.bar{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:45;max-width:736px;margin:0 auto;background:var(--carvao);color:#fff;border-radius:20px;padding:10px 10px 10px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;box-shadow:0 14px 34px rgba(42,18,10,.4);transform:translateY(140%);transition:transform .45s cubic-bezier(.2,1.3,.4,1)}
+.bar.on{transform:none}
+body.modal .bar{display:none}
+.bar .cnt{display:flex;align-items:center;gap:10px}
+.bar .bag{position:relative;font-size:1.6rem}
+.bar .bag i{position:absolute;top:-6px;right:-10px;background:var(--brasa);color:#fff;font-style:normal;font-size:.72rem;font-weight:800;min-width:20px;height:20px;border-radius:10px;display:grid;place-items:center;padding:0 5px}
+.bar.bump .bag{animation:bump .5s}
+@keyframes bump{30%{transform:scale(1.35) rotate(-12deg)}60%{transform:scale(.9) rotate(6deg)}}
+.bar b{font-size:1.1rem}
+.bar small{display:block;opacity:.75;font-size:.78rem}
+.bar button{all:unset;cursor:pointer;background:var(--brasa);border-radius:14px;padding:13px 16px;font-weight:800}
+
+/* voar para a cestinha */
+.fly{position:fixed;z-index:60;width:28px;height:28px;border-radius:50%;background:var(--brasa);pointer-events:none;box-shadow:0 0 0 4px rgba(255,196,92,.6)}
+
+/* cupom */
+.ov{position:fixed;inset:0;z-index:50;background:rgba(20,8,4,.6);display:none;align-items:flex-end;justify-content:center}
+.ov.on{display:flex}
+.sheet{width:100%;max-width:520px;max-height:92vh;overflow:auto;padding:16px 14px calc(20px + env(safe-area-inset-bottom));animation:sheet .4s cubic-bezier(.2,1.2,.4,1)}
+@keyframes sheet{from{transform:translateY(100%)}}
+.cupom{background:#fffdf7;color:#222;border-radius:4px;padding:22px 18px;font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,var(--jp),monospace;position:relative;box-shadow:0 10px 30px rgba(0,0,0,.3);
+  -webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/16px 51% repeat-x,conic-gradient(from 135deg at top,#0000,#000 1deg 89deg,#0000 90deg) top/16px 51% repeat-x;
+  mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/16px 51% repeat-x,conic-gradient(from 135deg at top,#0000,#000 1deg 89deg,#0000 90deg) top/16px 51% repeat-x}
+.cupom .c{text-align:center}
+.cupom .big{font-weight:800;font-size:1.05rem}
+.cupom .s{font-size:.78rem;color:#666}
+.cupom hr{border:0;border-top:1px dashed #bbb;margin:12px 0}
+.ln{margin-bottom:10px}
+.ln .t{display:flex;justify-content:space-between;gap:8px;font-size:.9rem}
+.ln .q{display:flex;align-items:center;gap:8px;margin-top:4px}
+.ln .q button{all:unset;cursor:pointer;width:28px;height:28px;border:1px solid #ccc;border-radius:50%;text-align:center;line-height:28px;font-family:"Nunito Sans",sans-serif}
+.ln .q input{flex:1;min-width:0;border:1px solid #ddd;border-radius:8px;padding:6px 8px;font:inherit;font-size:.78rem;background:#fff}
+.tot{display:flex;justify-content:space-between;font-weight:800;font-size:1.15rem}
+.vazio{text-align:center;color:#888;padding:16px 0}
+.acts{display:grid;gap:8px;margin-top:14px}
+.acts button{all:unset;cursor:pointer;text-align:center;padding:15px;border-radius:16px;font-weight:800}
+.acts .wa{background:var(--ok);color:#fff}
+.acts .bk{background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.3)}
+.sim{display:none;margin-top:14px;background:#e9e2d8;border-radius:16px;padding:12px}
+.sim.on{display:block}
+.sim .h{font-size:.78rem;font-weight:800;color:#4b3b30;margin-bottom:8px}
+.bub{background:#dcf8c6;border-radius:12px 12px 2px 12px;padding:10px 12px;font-size:.84rem;white-space:pre-wrap;color:#111;margin-left:auto;max-width:92%}
+.bub small{display:block;text-align:right;color:#6b8b5e;font-size:.7rem}
+
+/* vagner */
+.vg .box{background:var(--creme);color:var(--ink);border-radius:24px 24px 0 0;padding:22px 18px calc(24px + env(safe-area-inset-bottom));max-width:560px;width:100%;animation:sheet .4s cubic-bezier(.2,1.2,.4,1)}
+.vg h3{font-size:1.4rem;margin-bottom:6px}
+.vg ol{list-style:none;display:grid;gap:12px;margin:14px 0}
+.vg li{display:flex;gap:12px}
+.vg li .n{flex:none;width:34px;height:34px;border-radius:50%;background:var(--brasa);color:#fff;display:grid;place-items:center;font-weight:800}
+.vg li p{color:var(--soft);font-size:.9rem}
+.vg .av{background:#fff3e6;border:1px solid #f4cfa9;border-radius:14px;padding:12px;font-size:.86rem}
+.vg button.x{all:unset;cursor:pointer;display:block;text-align:center;margin-top:14px;background:var(--carvao);color:#fff;border-radius:14px;padding:14px;font-weight:800}
+
+.rv-in{opacity:0;transform:translateY(26px);transition:opacity .7s,transform .7s cubic-bezier(.2,.8,.2,1)}
+.rv-in.vis{opacity:1;transform:none}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important;transition:none!important}.hero h1 span,.hero p.sub,.badges,.ctas,.rv-in{opacity:1;transform:none}.bar.on{transform:none}
+body.modal .bar{display:none}}
+</style>
+</head>
+<body>
+
+<div class="top">
+  <div class="lang" role="group" aria-label="Idioma · 言語 · Language · Idioma">
+    <button type="button" data-lang="pt" aria-pressed="true">PT</button><button type="button" data-lang="ja" aria-pressed="false">日本語</button><button type="button" data-lang="en" aria-pressed="false">EN</button><button type="button" data-lang="es" aria-pressed="false">ES</button>
+  </div>
+  <button type="button" class="vag" id="abreVag">👋 Vagner</button>
+</div>
+
+<header class="hero">
+  <img src="ilek/esfihas-tabua.jpg" alt="" fetchpriority="high">
+  <div class="vapor" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <div class="wrap hero-in">
+    <span class="pill" data-t="pill">🚚 Food truck · <b>Iwata</b> · <b>Fukuroi</b> · Shizuoka</span>
+    <h1><span>Ilek</span> <span>Esfiha</span> <span>Truck</span></h1>
+    <div class="jp-sub">エスフィーハ・キッチンカー</div>
+    <p class="sub" data-t="sub">Esfiha aberta, pizza e açaí no pote, feitos na hora. Massa leve, recheio generoso e um molho que é o segredo da casa.</p>
+    <div class="badges" data-t="badges"><span>🌶️ Molho de <b>16 ingredientes</b></span><span>🥖 Massa <b>leve e macia</b>, feita no dia</span></div>
+    <div class="ctas"><a class="cta main" href="#menu" data-t="ver">Ver o cardápio ↓</a><a class="cta ig" href="https://www.instagram.com/ilekitchen2020" target="_blank" rel="noopener">@ilekitchen2020</a></div>
+  </div>
+</header>
+
+<div class="marquee" aria-hidden="true"><div class="tr" id="mq"></div></div>
+
+<section class="dest">
+  <div class="wrap">
+    <div class="sec-t"><h2 data-t="h_dest">Os queridinhos</h2><small>人気メニュー</small></div>
+    <div class="rail" id="rail"></div>
+  </div>
+</section>
+
+<nav class="tabs" id="menu" aria-label="Categorias"><div class="in" id="tabs"></div></nav>
+<main class="wrap" id="lista"></main>
+
+<section class="ag">
+  <div class="wrap">
+    <div class="sec-t"><h2 data-t="h_ag">Onde o truck está</h2><small>出店スケジュール</small></div>
+    <p class="note" data-t="ag_note">Agenda de exemplo. O ponto de cada dia é confirmado no Instagram @ilekitchen2020.</p>
+    <div class="days" id="days"></div>
+    <div class="ig-card rv-in"><img src="ilek/qr-instagram.png" alt="QR Code do Instagram do Ilek Esfiha Truck"><div><b data-t="ig_t">Siga o truck no Instagram</b><p data-t="ig_d" style="color:var(--soft);font-size:.88rem">Ponto do dia, novidades e sabores da semana.</p><a href="https://www.instagram.com/ilekitchen2020" target="_blank" rel="noopener">@ilekitchen2020 →</a></div></div>
+  </div>
+</section>
+
+<footer><div class="wrap"><b>Ilek Esfiha Truck</b> · Iwata · Fukuroi · Shizuoka<br><span data-t="foot">Prévia de demonstração · Everpeak Digital / Nuvio Menu · preços de exemplo</span></div></footer>
+
+<div class="bar" id="bar"><div class="cnt"><span class="bag">🛍️<i id="bn">0</i></span><div><b id="bt">¥0</b><small data-t="cesta">na cestinha</small></div></div><button type="button" id="abreCupom" data-t="ver_ped">Ver pedido</button></div>
+
+<div class="ov" id="ovCupom" role="dialog" aria-modal="true"><div class="sheet">
+  <div class="cupom">
+    <div class="c big">ILEK ESFIHA TRUCK</div>
+    <div class="c s">Iwata · Fukuroi · Shizuoka</div>
+    <hr>
+    <div class="c big" id="cNum"></div>
+    <div class="c s" id="cData"></div>
+    <hr>
+    <div id="cLin"></div>
+    <hr>
+    <div class="tot"><span>TOTAL</span><span id="cTot">¥0</span></div>
+    <hr>
+    <div class="c s" data-t="cup_pe">Retire no balcão do truck · obrigado!</div>
+  </div>
+  <div class="sim" id="sim"><div class="h" data-t="sim_h">Assim o pedido chega no WhatsApp do truck:</div><div class="bub" id="bub"></div></div>
+  <div class="acts"><button type="button" class="wa" id="envia" data-t="enviar">Enviar pedido pelo WhatsApp</button><button type="button" class="bk" id="fechaCupom" data-t="continuar">Continuar escolhendo</button></div>
+</div></div>
+
+<div class="ov vg" id="ovVag" role="dialog" aria-modal="true"><div class="box">
+  <h3>Vagner, esta é a prévia do seu cardápio</h3>
+  <p style="color:var(--soft)">Veja como funciona para o seu cliente:</p>
+  <ol>
+    <li><span class="n">1</span><div><b>O cliente escaneia o QR</b><p>O QR fica na lateral do truck, no balcão e nas embalagens. O cardápio abre na hora, com foto e preço, em 4 idiomas.</p></div></li>
+    <li><span class="n">2</span><div><b>Monta o pedido com calma</b><p>Escolhe os sabores, monta o açaí e escreve observações (sem cebola, por exemplo) antes de chegar na fila.</p></div></li>
+    <li><span class="n">3</span><div><b>O pedido chega no seu WhatsApp</b><p>Item por item, com total e observações, sempre em português, mesmo se o cliente usou o cardápio em japonês.</p></div></li>
+  </ol>
+  <div class="av">⚠️ Nesta prévia, os <b>preços, as fotos e a agenda são de exemplo</b>. Na versão oficial, entram os seus valores, fotos do truck e o seu número de WhatsApp.</div>
+  <button type="button" class="x" id="fechaVag">Ver o cardápio</button>
+</div></div>
+
+<script>
+(function(){
+var calmo=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+var IMG={hero:'ilek/esfihas-tabua.jpg',esf:'ilek/esfihas-forno.jpg',choc:'ilek/esfiha-chocolate-morango.jpg',pizza:'ilek/pizza.jpg',carne:'ilek/esfiha-carne.jpg'};
+var U={"pt": {"add": "Adicionar", "mq": "Massa leve e macia · Molho de 16 ingredientes · Esfiha aberta · Pizza · Açaí no pote · Iwata · Fukuroi", "cat_salgadas": "Esfihas salgadas", "cat_doces": "Esfihas doces", "cat_pizzas": "Pizzas", "cat_acai": "Açaí no pote", "cat_combos": "Combos", "cat_bebidas": "Bebidas", "catd_salgadas": "Abertas, assadas na hora, com o molho de 16 ingredientes. Preço por unidade.", "catd_doces": "Para fechar com chave de ouro, quentinhas do forno.", "catd_pizzas": "A mesma massa leve, em tamanho família.", "catd_acai": "Cremoso, gelado e montado na hora.", "catd_combos": "Para a família, a galera do trabalho ou para levar.", "catd_bebidas": "Geladas, para acompanhar.", "dias": ["Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"], "ag_iwata": "Iwata", "ag_fukuroi": "Fukuroi", "ag_off": "Produção", "ag_ev": "Eventos", "ac_t": "🫐 Monte seu açaí", "ac_d": "Escolha o tamanho e até 3 acompanhamentos.", "ac_tam": "Tamanho", "ac_ext": "Acompanhamentos (até 3)", "ac_add": "Adicionar à cestinha", "x_ninho": "Leite Ninho", "x_granola": "Granola", "x_banana": "Banana", "x_morango": "Morango", "pedido": "Pedido", "vazio": "A cestinha está vazia.", "obs": "Observação (ex.: sem cebola)"}, "ja": {"add": "追加", "mq": "軽くてふんわり生地 · 16種の特製ソース · オープン・エスフィーハ · ピザ · アサイー · 磐田 · 袋井", "cat_salgadas": "エスフィーハ（おかず系）", "cat_doces": "エスフィーハ（スイーツ）", "cat_pizzas": "ピザ", "cat_acai": "アサイー", "cat_combos": "セット", "cat_bebidas": "ドリンク", "catd_salgadas": "注文ごとに焼き上げるオープンタイプ。16種の特製ソース入り。価格は1個あたり。", "catd_doces": "焼きたてのスイーツで締めくくり。", "catd_pizzas": "同じ軽い生地のファミリーサイズ。", "catd_acai": "なめらかで冷たい、注文ごとに盛り付け。", "catd_combos": "家族や職場の仲間に、お持ち帰りに。", "catd_bebidas": "冷たいドリンクと一緒に。", "dias": ["日", "月", "火", "水", "木", "金", "土"], "ag_iwata": "磐田", "ag_fukuroi": "袋井", "ag_off": "仕込み日", "ag_ev": "イベント", "ac_t": "🫐 アサイーを作ろう", "ac_d": "サイズとトッピング（3つまで）を選んでください。", "ac_tam": "サイズ", "ac_ext": "トッピング（3つまで）", "ac_add": "カゴに追加", "x_ninho": "粉ミルク（ニーニョ）", "x_granola": "グラノーラ", "x_banana": "バナナ", "x_morango": "いちご", "pedido": "注文", "vazio": "カゴは空です。", "obs": "メモ（例：玉ねぎ抜き）", "pill": "🚚 キッチンカー · <b>磐田</b> · <b>袋井</b> · 静岡", "sub": "オープン・エスフィーハ、ピザ、アサイーを注文ごとに。軽い生地、たっぷりの具、そして秘伝のソース。", "badges": "<span>🌶️ <b>16種</b>の特製ソース</span><span>🥖 毎日仕込む<b>ふんわり生地</b></span>", "ver": "メニューを見る ↓", "h_dest": "人気メニュー", "h_ag": "出店スケジュール", "ag_note": "スケジュールは例です。毎日の出店場所はInstagram @ilekitchen2020 でご確認ください。", "ig_t": "Instagramをフォロー", "ig_d": "今日の出店場所、新メニュー、今週の味。", "foot": "デモプレビュー · Everpeak Digital / Nuvio Menu · 価格は例です", "cesta": "カゴの中", "ver_ped": "注文を見る", "cup_pe": "キッチンカーのカウンターでお受け取りください · ありがとうございます！", "sim_h": "キッチンカーのWhatsAppにはこのように届きます：", "enviar": "WhatsAppで注文を送る", "continuar": "メニューに戻る"}, "en": {"add": "Add", "mq": "Light, soft dough · 16-ingredient sauce · Open esfiha · Pizza · Açaí bowl · Iwata · Fukuroi", "cat_salgadas": "Savory esfihas", "cat_doces": "Sweet esfihas", "cat_pizzas": "Pizzas", "cat_acai": "Açaí bowls", "cat_combos": "Combos", "cat_bebidas": "Drinks", "catd_salgadas": "Open-faced, baked to order, with the 16-ingredient sauce. Price per piece.", "catd_doces": "The sweet finish, warm from the oven.", "catd_pizzas": "The same light dough, family size.", "catd_acai": "Creamy, cold and made to order.", "catd_combos": "For the family, the work crew or to take home.", "catd_bebidas": "Ice cold, to go with it.", "dias": ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"], "ag_iwata": "Iwata", "ag_fukuroi": "Fukuroi", "ag_off": "Prep day", "ag_ev": "Events", "ac_t": "🫐 Build your açaí", "ac_d": "Pick the size and up to 3 toppings.", "ac_tam": "Size", "ac_ext": "Toppings (up to 3)", "ac_add": "Add to bag", "x_ninho": "Powdered milk (Ninho)", "x_granola": "Granola", "x_banana": "Banana", "x_morango": "Strawberry", "pedido": "Order", "vazio": "Your bag is empty.", "obs": "Note (e.g. no onion)", "pill": "🚚 Food truck · <b>Iwata</b> · <b>Fukuroi</b> · Shizuoka", "sub": "Open esfiha, pizza and açaí bowls, made to order. Light dough, generous toppings and a secret house sauce.", "badges": "<span>🌶️ <b>16-ingredient</b> sauce</span><span>🥖 <b>Light, soft</b> dough made daily</span>", "ver": "See the menu ↓", "h_dest": "Crowd favorites", "h_ag": "Where the truck is", "ag_note": "Sample schedule. Each day’s spot is confirmed on Instagram @ilekitchen2020.", "ig_t": "Follow the truck on Instagram", "ig_d": "Today’s spot, news and flavors of the week.", "foot": "Demo preview · Everpeak Digital / Nuvio Menu · sample prices", "cesta": "in your bag", "ver_ped": "View order", "cup_pe": "Pick up at the truck counter · thank you!", "sim_h": "This is how the order reaches the truck’s WhatsApp:", "enviar": "Send order on WhatsApp", "continuar": "Keep browsing"}, "es": {"add": "Agregar", "mq": "Masa ligera y suave · Salsa de 16 ingredientes · Esfiha abierta · Pizza · Açaí en vaso · Iwata · Fukuroi", "cat_salgadas": "Esfihas saladas", "cat_doces": "Esfihas dulces", "cat_pizzas": "Pizzas", "cat_acai": "Açaí en vaso", "cat_combos": "Combos", "cat_bebidas": "Bebidas", "catd_salgadas": "Abiertas, horneadas al momento, con la salsa de 16 ingredientes. Precio por unidad.", "catd_doces": "El cierre perfecto, calentitas del horno.", "catd_pizzas": "La misma masa ligera, tamaño familiar.", "catd_acai": "Cremoso, frío y preparado al momento.", "catd_combos": "Para la familia, los compañeros de trabajo o para llevar.", "catd_bebidas": "Bien frías, para acompañar.", "dias": ["Dom", "Lun", "Mar", "Mié", "Jue", "Vie", "Sáb"], "ag_iwata": "Iwata", "ag_fukuroi": "Fukuroi", "ag_off": "Producción", "ag_ev": "Eventos", "ac_t": "🫐 Arma tu açaí", "ac_d": "Elige el tamaño y hasta 3 complementos.", "ac_tam": "Tamaño", "ac_ext": "Complementos (hasta 3)", "ac_add": "Agregar a la bolsa", "x_ninho": "Leche en polvo (Ninho)", "x_granola": "Granola", "x_banana": "Plátano", "x_morango": "Fresa", "pedido": "Pedido", "vazio": "La bolsa está vacía.", "obs": "Nota (ej.: sin cebolla)", "pill": "🚚 Food truck · <b>Iwata</b> · <b>Fukuroi</b> · Shizuoka", "sub": "Esfiha abierta, pizza y açaí en vaso, hechos al momento. Masa ligera, relleno generoso y una salsa que es el secreto de la casa.", "badges": "<span>🌶️ Salsa de <b>16 ingredientes</b></span><span>🥖 Masa <b>ligera y suave</b>, hecha cada día</span>", "ver": "Ver el menú ↓", "h_dest": "Los favoritos", "h_ag": "Dónde está el truck", "ag_note": "Agenda de ejemplo. El lugar de cada día se confirma en Instagram @ilekitchen2020.", "ig_t": "Sigue al truck en Instagram", "ig_d": "Lugar del día, novedades y sabores de la semana.", "foot": "Vista previa de demostración · Everpeak Digital / Nuvio Menu · precios de ejemplo", "cesta": "en la bolsa", "ver_ped": "Ver pedido", "cup_pe": "Retira en el mostrador del truck · ¡gracias!", "sim_h": "Así llega el pedido al WhatsApp del truck:", "enviar": "Enviar pedido por WhatsApp", "continuar": "Seguir eligiendo"}};
+var CATS=[
+ {id:'salgadas',ic:'🥙',img:'esf'},{id:'doces',ic:'🍓',img:'choc'},{id:'pizzas',ic:'🍕',img:'pizza'},{id:'acai',ic:'🫐',img:'px:6637835'},{id:'combos',ic:'🧺',img:'px:36178132'},{id:'bebidas',ic:'🥤',img:'px:32183186'}];
+var M=[{"id": "caipira", "c": "salgadas", "p": 550, "tg": {"pt": "Exclusiva da casa", "ja": "当店オリジナル", "en": "House exclusive", "es": "Exclusiva de la casa"}, "hl": 1, "n": {"pt": "Caipira Nobre", "ja": "カイピラ・ノブレ", "en": "Caipira Nobre", "es": "Caipira Nobre"}, "d": {"pt": "Molho especial, queijo, frango, milho e bacon. Só o Ilek faz.", "ja": "特製ソース、チーズ、チキン、コーン、ベーコン。イレッキだけの味。", "en": "Special sauce, cheese, chicken, corn and bacon. Only at Ilek.", "es": "Salsa especial, queso, pollo, maíz y tocino. Solo en Ilek."}, "img": "px:32402085"}, {"id": "calabresa", "c": "salgadas", "p": 480, "tg": {"pt": "Mais vendida", "ja": "人気No.1", "en": "Best seller", "es": "La más vendida"}, "hl": 1, "n": {"pt": "Calabresa", "ja": "カラブレーザ", "en": "Calabresa", "es": "Calabresa"}, "d": {"pt": "Molho especial, queijo, calabresa fatiada e cebola.", "ja": "特製ソース、チーズ、カラブレーザ（ブラジル風ソーセージ）、玉ねぎ。", "en": "Special sauce, cheese, sliced calabresa sausage and onion.", "es": "Salsa especial, queso, longaniza calabresa y cebolla."}, "img": "px:17403246"}, {"id": "frango", "c": "salgadas", "p": 520, "n": {"pt": "Frango com Catupiry", "ja": "チキン＆カトゥピリー", "en": "Chicken & Catupiry", "es": "Pollo con Catupiry"}, "d": {"pt": "Frango desfiado temperado e catupiry cremoso.", "ja": "味付けしたほぐしチキンと、なめらかなカトゥピリーチーズ。", "en": "Seasoned shredded chicken and creamy catupiry cheese.", "es": "Pollo desmenuzado sazonado y queso crema catupiry."}, "img": "px:11176613"}, {"id": "brocolis", "c": "salgadas", "p": 480, "n": {"pt": "Brócolis ao Alho com Queijo", "ja": "ブロッコリー＆チーズ", "en": "Broccoli, Garlic & Cheese", "es": "Brócoli al Ajo con Queso"}, "d": {"pt": "Brócolis salteado no alho com queijo derretido.", "ja": "ガーリック炒めのブロッコリーにとろけるチーズ。", "en": "Garlic-sautéed broccoli with melted cheese.", "es": "Brócoli salteado al ajo con queso derretido."}, "img": "px:7092429"}, {"id": "carne", "c": "salgadas", "p": 420, "img": "carne", "n": {"pt": "Carne Tradicional", "ja": "伝統のミート", "en": "Traditional Beef", "es": "Carne Tradicional"}, "d": {"pt": "Carne moída temperada, tomate, cebola e limão. A original.", "ja": "味付けひき肉、トマト、玉ねぎ、レモン。定番の味。", "en": "Seasoned ground beef, tomato, onion and lime. The original.", "es": "Carne molida sazonada, tomate, cebolla y limón. La original."}}, {"id": "queijo", "c": "salgadas", "p": 380, "n": {"pt": "Queijo", "ja": "チーズ", "en": "Cheese", "es": "Queso"}, "d": {"pt": "Queijo derretido com toque de ervas.", "ja": "ハーブ香る、とろけるチーズ。", "en": "Melted cheese with a touch of herbs.", "es": "Queso derretido con un toque de hierbas."}, "img": "px:32402091"}, {"id": "choc", "c": "doces", "p": 450, "img": "choc", "tg": {"pt": "Favorita", "ja": "お気に入り", "en": "Favorite", "es": "Favorita"}, "hl": 1, "n": {"pt": "Chocolate com Morango", "ja": "チョコ＆いちご", "en": "Chocolate & Strawberry", "es": "Chocolate con Fresa"}, "d": {"pt": "Chocolate cremoso com morangos frescos.", "ja": "なめらかチョコと新鮮ないちご。", "en": "Creamy chocolate with fresh strawberries.", "es": "Chocolate cremoso con fresas frescas."}}, {"id": "brig", "c": "doces", "p": 420, "tg": {"pt": "Receita da casa", "ja": "自家製レシピ", "en": "House recipe", "es": "Receta de la casa"}, "hl": 1, "n": {"pt": "Brigadeiro com Coco", "ja": "ブリガデイロ＆ココナッツ", "en": "Brigadeiro & Coconut", "es": "Brigadeiro con Coco"}, "d": {"pt": "Brigadeiro cremoso com coco ralado.", "ja": "なめらかなブリガデイロ（ブラジルのチョコ菓子）にココナッツ。", "en": "Creamy brigadeiro (Brazilian fudge) with grated coconut.", "es": "Brigadeiro cremoso con coco rallado."}, "img": "px:41073895"}, {"id": "ddl", "c": "doces", "p": 420, "n": {"pt": "Doce de Leite com Coco", "ja": "ミルクジャム＆ココナッツ", "en": "Dulce de Leche & Coconut", "es": "Dulce de Leche con Coco"}, "d": {"pt": "Doce de leite cremoso com coco ralado.", "ja": "なめらかなミルクジャムにココナッツ。", "en": "Creamy dulce de leche with grated coconut.", "es": "Dulce de leche cremoso con coco rallado."}, "img": "px:34682283"}, {"id": "romeu", "c": "doces", "p": 420, "n": {"pt": "Romeu e Julieta", "ja": "ロメウ・イ・ジュリエッタ", "en": "Romeu & Julieta", "es": "Romeo y Julieta"}, "d": {"pt": "Queijo com goiabada, o clássico brasileiro.", "ja": "チーズとグァバジャム。ブラジルの定番デザート。", "en": "Cheese with guava paste, a Brazilian classic.", "es": "Queso con dulce de guayaba, el clásico brasileño."}, "img": "px:17711109"}, {"id": "pz_cal", "c": "pizzas", "p": 2800, "img": "pizza", "tg": {"pt": "Mais pedida", "ja": "一番人気", "en": "Most ordered", "es": "La más pedida"}, "hl": 1, "n": {"pt": "Pizza de Calabresa", "ja": "ピザ・カラブレーザ", "en": "Calabresa Pizza", "es": "Pizza de Calabresa"}, "d": {"pt": "Molho especial, queijo, calabresa e cebola. Tamanho família.", "ja": "特製ソース、チーズ、カラブレーザ、玉ねぎ。ファミリーサイズ。", "en": "Special sauce, cheese, calabresa and onion. Family size.", "es": "Salsa especial, queso, calabresa y cebolla. Tamaño familiar."}}, {"id": "pz_cai", "c": "pizzas", "p": 2800, "n": {"pt": "Pizza Caipira Nobre", "ja": "ピザ・カイピラ・ノブレ", "en": "Caipira Nobre Pizza", "es": "Pizza Caipira Nobre"}, "d": {"pt": "O sabor da casa em tamanho família: frango, milho, bacon e queijo.", "ja": "当店オリジナルをファミリーサイズで。チキン、コーン、ベーコン、チーズ。", "en": "The house flavor, family size: chicken, corn, bacon and cheese.", "es": "El sabor de la casa, tamaño familiar: pollo, maíz, tocino y queso."}, "img": "px:33458051"}, {"id": "pz_fra", "c": "pizzas", "p": 2800, "n": {"pt": "Pizza de Frango com Catupiry", "ja": "ピザ・チキン＆カトゥピリー", "en": "Chicken & Catupiry Pizza", "es": "Pizza de Pollo con Catupiry"}, "d": {"pt": "Frango desfiado, catupiry e queijo gratinado.", "ja": "ほぐしチキン、カトゥピリー、こんがりチーズ。", "en": "Shredded chicken, catupiry and golden melted cheese.", "es": "Pollo desmenuzado, catupiry y queso gratinado."}, "img": "px:38187201"}, {"id": "pz_que", "c": "pizzas", "p": 2800, "n": {"pt": "Pizza de Queijo", "ja": "ピザ・チーズ", "en": "Cheese Pizza", "es": "Pizza de Queso"}, "d": {"pt": "Molho especial e muito queijo. A preferida das crianças.", "ja": "特製ソースとたっぷりチーズ。子どもに大人気。", "en": "Special sauce and lots of cheese. A kids’ favorite.", "es": "Salsa especial y mucho queso. La favorita de los niños."}, "img": "px:20154166"}, {"id": "c10", "c": "combos", "p": 4500, "n": {"pt": "Combo 10 Esfihas Salgadas", "ja": "エスフィーハ10個セット", "en": "10 Savory Esfihas", "es": "Combo 10 Esfihas Saladas"}, "d": {"pt": "Escolha os sabores na observação do pedido.", "ja": "味は注文のメモ欄でお選びください。", "en": "Choose the flavors in the order notes.", "es": "Elige los sabores en la nota del pedido."}, "img": "px:6889716"}, {"id": "cfam", "c": "combos", "p": 6800, "n": {"pt": "Combo Família", "ja": "ファミリーセット", "en": "Family Combo", "es": "Combo Familia"}, "d": {"pt": "1 pizza + 6 salgadas + 2 doces + 1 açaí 500 ml.", "ja": "ピザ1枚＋エスフィーハ6個＋スイーツ2個＋アサイー500ml。", "en": "1 pizza + 6 savory + 2 sweet + 1 açaí 500 ml.", "es": "1 pizza + 6 saladas + 2 dulces + 1 açaí 500 ml."}, "img": "px:36178132"}, {"id": "ccas", "c": "combos", "p": 2600, "n": {"pt": "Combo Casal", "ja": "ペアセット", "en": "Couple Combo", "es": "Combo Pareja"}, "d": {"pt": "6 esfihas salgadas + 2 doces.", "ja": "エスフィーハ6個＋スイーツ2個。", "en": "6 savory + 2 sweet esfihas.", "es": "6 esfihas saladas + 2 dulces."}, "img": "px:32592733"}, {"id": "c6d", "c": "combos", "p": 2300, "n": {"pt": "Combo 6 Esfihas Doces", "ja": "スイーツ6個セット", "en": "6 Sweet Esfihas", "es": "Combo 6 Esfihas Dulces"}, "d": {"pt": "Brigadeiro com coco, chocolate com morango e doce de leite.", "ja": "ブリガデイロ、チョコいちご、ミルクジャムの詰め合わせ。", "en": "Brigadeiro, chocolate & strawberry and dulce de leche.", "es": "Brigadeiro, chocolate con fresa y dulce de leche."}, "img": "px:9285188"}, {"id": "guarana", "c": "bebidas", "p": 250, "n": {"pt": "Guaraná Antarctica", "ja": "ガラナ・アンタルチカ", "en": "Guaraná Antarctica", "es": "Guaraná Antarctica"}, "d": {"pt": "Lata 350 ml. O par perfeito da esfiha.", "ja": "350ml缶。エスフィーハとの相性抜群。", "en": "350 ml can. The perfect match for esfiha.", "es": "Lata 350 ml. La pareja perfecta de la esfiha."}, "img": "px:32183186"}, {"id": "coca", "c": "bebidas", "p": 200, "n": {"pt": "Coca-Cola", "ja": "コカ・コーラ", "en": "Coca-Cola", "es": "Coca-Cola"}, "d": {"pt": "Lata 350 ml, bem gelada.", "ja": "350ml缶、よく冷えています。", "en": "350 ml can, ice cold.", "es": "Lata 350 ml, bien fría."}, "img": "px:11256166"}, {"id": "suco", "c": "bebidas", "p": 250, "n": {"pt": "Suco de Laranja", "ja": "オレンジジュース", "en": "Orange Juice", "es": "Jugo de Naranja"}, "d": {"pt": "Garrafa 500 ml.", "ja": "500mlボトル。", "en": "500 ml bottle.", "es": "Botella 500 ml."}, "img": "px:30900665"}, {"id": "agua", "c": "bebidas", "p": 120, "n": {"pt": "Água Mineral", "ja": "ミネラルウォーター", "en": "Mineral Water", "es": "Agua Mineral"}, "d": {"pt": "Garrafa 500 ml.", "ja": "500mlボトル。", "en": "500 ml bottle.", "es": "Botella 500 ml."}, "img": "px:2479095"}];
+var L='pt',cart={},ordem=null;
+function u(k){return (U[L]&&U[L][k]!=null)?U[L][k]:U.pt[k];}
+function tr(o){return typeof o==='string'?o:(o[L]||o.pt);}
+function yen(n){return '¥'+n.toLocaleString('ja-JP');}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function src(k,w){return k.indexOf('px:')===0?'https://images.pexels.com/photos/'+k.slice(3)+'/pexels-photo-'+k.slice(3)+'.jpeg?auto=compress&cs=tinysrgb&w='+(w||300):IMG[k];}
+function thumb(it,big){
+  if(it.img)return '<img onerror="this.style.visibility=\'hidden\'" src="'+src(it.img,big?600:200)+'" alt="'+esc(tr(it.n))+'" loading="lazy">';
+  var c=CATS.find(function(x){return x.id===it.c;});
+  return '<div class="tile '+(c.tile||'')+'" aria-hidden="true">'+(it.ic||c.ic)+'</div>';
+}
+function qtdDe(id){var q=0;for(var k in cart)if(cart[k].id===id)q+=cart[k].q;return q;}
+function btnAdd(it){var q=qtdDe(it.id);return '<button type="button" class="add'+(q?' has':'')+'" data-add="'+it.id+'" aria-label="'+esc(u('add'))+' '+esc(tr(it.n))+'">'+(q?'<span class="n">'+q+'</span>':'+')+'</button>';}
+
+/* ---------- desenhar ---------- */
+function desenha(){
+  document.getElementById('mq').innerHTML=(u('mq')+'·'+u('mq')).split('·').map(function(x){return '<span>'+esc(x.trim())+'</span>';}).join('');
+  document.getElementById('rail').innerHTML=M.filter(function(i){return i.hl;}).map(function(it){
+    return '<article class="hl rv-in"><div class="ph">'+thumb(it,1)+(it.tg?'<span class="tg">'+esc(tr(it.tg))+'</span>':'')+'</div><div class="bd"><div><b>'+esc(tr(it.n))+'</b><span>'+yen(it.p)+'</span></div>'+btnAdd(it)+'</div></article>';}).join('');
+  document.getElementById('tabs').innerHTML=CATS.map(function(c){return '<a href="#c-'+c.id+'" data-cat="'+c.id+'">'+c.ic+' '+esc(u('cat_'+c.id))+'</a>';}).join('');
+  var h='';
+  CATS.forEach(function(c){
+    h+='<section class="cat" id="c-'+c.id+'"><div class="cat-h rv-in">'+(c.img?'<img src="'+src(c.img,800)+'" alt="" loading="lazy">':'<div class="tile '+(c.tile||'')+'" aria-hidden="true">'+c.ic+'</div>')+'<div><h2>'+esc(u('cat_'+c.id))+'</h2><p>'+esc(u('catd_'+c.id))+'</p></div></div>';
+    if(c.id==='acai')h+=acaiHTML();
+    M.filter(function(i){return i.c===c.id;}).forEach(function(it){
+      h+='<div class="it rv-in"><div class="th">'+thumb(it)+'</div><div class="tx">'+(it.tg?'<em>'+esc(tr(it.tg))+'</em>':'')+'<b>'+esc(tr(it.n))+'</b><small>'+esc(tr(it.d))+'</small></div><div class="rt"><span class="pr">'+yen(it.p)+'</span>'+btnAdd(it)+'</div></div>';
+    });
+    h+='</section>';
+  });
+  document.getElementById('lista').innerHTML=h;
+  var dias=u('dias'),hoje=new Date(Date.now()+9*3600e3).getUTCDay();
+  var AG=[['iwata','11–19'],['off',''],['iwata','11–20'],['fukuroi','11–20'],['iwata','11–20'],['fukuroi','11–20'],['ev','']];
+  document.getElementById('days').innerHTML=[1,2,3,4,5,6,0].map(function(i){var a=AG[i];return '<div class="day'+(i===hoje?' hj':'')+(a[0]==='off'?' off':'')+'"><b>'+dias[i]+'</b><span>'+esc(u('ag_'+a[0]))+'</span>'+(a[1]?'<small>'+a[1]+'</small>':'')+'</div>';}).join('');
+  acaiLiga();revela();abasLiga();
+}
+
+/* ---------- monte seu açaí ---------- */
+var AC={tam:300,ext:[]};
+var EXT=['ninho','granola','banana','morango'];
+function acaiHTML(){
+  return '<div class="acai rv-in"><h3>'+esc(u('ac_t'))+'</h3><p class="d">'+esc(u('ac_d'))+'</p>'+
+  '<div class="lbl">1. '+esc(u('ac_tam'))+'</div><div class="opts" id="acTam"><button type="button" data-tam="300" aria-pressed="'+(AC.tam===300)+'">300 ml · ¥800</button><button type="button" data-tam="500" aria-pressed="'+(AC.tam===500)+'">500 ml · ¥1,100</button></div>'+
+  '<div class="lbl">2. '+esc(u('ac_ext'))+'</div><div class="opts" id="acExt">'+EXT.map(function(e){return '<button type="button" data-ext="'+e+'" aria-pressed="'+(AC.ext.indexOf(e)>=0)+'">'+esc(u('x_'+e))+'</button>';}).join('')+'</div>'+
+  '<button type="button" class="go" id="acAdd">'+esc(u('ac_add'))+'</button></div>';
+}
+function acaiLiga(){
+  var t=document.getElementById('acTam'),x=document.getElementById('acExt');
+  t.onclick=function(e){var b=e.target.closest('[data-tam]');if(!b)return;AC.tam=+b.dataset.tam;t.querySelectorAll('button').forEach(function(z){z.setAttribute('aria-pressed',z===b);});};
+  function lim(){x.querySelectorAll('button').forEach(function(z){z.disabled=AC.ext.length>=3&&AC.ext.indexOf(z.dataset.ext)<0;});}
+  x.onclick=function(e){var b=e.target.closest('[data-ext]');if(!b)return;var k=b.dataset.ext,i=AC.ext.indexOf(k);if(i>=0)AC.ext.splice(i,1);else if(AC.ext.length<3)AC.ext.push(k);b.setAttribute('aria-pressed',AC.ext.indexOf(k)>=0);lim();};
+  lim();
+  document.getElementById('acAdd').onclick=function(e){
+    var id='acai'+AC.tam,key=id+'|'+AC.ext.slice().sort().join(',');
+    if(!cart[key])cart[key]={id:id,q:0,ext:AC.ext.slice(),obs:'',p:AC.tam===300?800:1100,nome:{pt:'Açaí no pote '+AC.tam+' ml',ja:'アサイーボウル '+AC.tam+'ml',en:'Açaí bowl '+AC.tam+' ml',es:'Açaí en vaso '+AC.tam+' ml'}};
+    cart[key].q++;voa(e.currentTarget);atualiza();
+  };
+}
+
+/* ---------- cestinha ---------- */
+function adiciona(id,el){
+  var it=M.find(function(i){return i.id===id;});var key=id+'|';
+  if(!cart[key])cart[key]={id:id,q:0,ext:[],obs:'',p:it.p,nome:it.n};
+  cart[key].q++;voa(el);atualiza();
+}
+function voa(el){
+  var bar=document.getElementById('bar');
+  if(calmo||!el.animate){bar.classList.add('bump');setTimeout(function(){bar.classList.remove('bump');},500);return;}
+  var r=el.getBoundingClientRect(),b=bar.classList.contains('on')?bar.querySelector('.bag').getBoundingClientRect():{left:innerWidth/2,top:innerHeight-40,width:0,height:0};
+  var f=document.createElement('i');f.className='fly';f.style.left=(r.left+r.width/2-14)+'px';f.style.top=(r.top+r.height/2-14)+'px';document.body.appendChild(f);
+  var dx=b.left+b.width/2-(r.left+r.width/2),dy=b.top+b.height/2-(r.top+r.height/2);
+  f.animate([{transform:'translate(0,0) scale(1)'},{transform:'translate('+dx*.5+'px,'+(dy*.5-120)+'px) scale(1.1)',offset:.5},{transform:'translate('+dx+'px,'+dy+'px) scale(.3)',opacity:.6}],{duration:650,easing:'cubic-bezier(.3,.7,.4,1)'}).onfinish=function(){f.remove();bar.classList.add('bump');setTimeout(function(){bar.classList.remove('bump');},500);};
+}
+function total(){var s=0,n=0;for(var k in cart){s+=cart[k].q*cart[k].p;n+=cart[k].q;}return {s:s,n:n};}
+function atualiza(){
+  var t=total(),bar=document.getElementById('bar');
+  bar.classList.toggle('on',t.n>0);
+  document.getElementById('bn').textContent=t.n;document.getElementById('bt').textContent=yen(t.s);
+  document.querySelectorAll('[data-add]').forEach(function(b){var q=qtdDe(b.dataset.add);b.classList.toggle('has',q>0);b.innerHTML=q?'<span class="n">'+q+'</span>':'+';});
+}
+function nomeLinha(c,lang){var n=typeof c.nome==='string'?c.nome:(c.nome[lang]||c.nome.pt);if(c.ext.length)n+=' ('+c.ext.map(function(e){return (U[lang]||U.pt)['x_'+e];}).join(', ')+')';return n;}
+function cupom(){
+  if(!ordem)ordem=1000+Math.floor(Math.random()*9000);
+  var d=new Date();document.getElementById('cNum').textContent=u('pedido')+' #'+ordem;
+  document.getElementById('cData').textContent=d.toLocaleDateString(L==='ja'?'ja-JP':L==='en'?'en-GB':'pt-BR')+' · '+('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2);
+  var ks=Object.keys(cart),h='';
+  if(!ks.length)h='<div class="vazio">'+esc(u('vazio'))+'</div>';
+  ks.forEach(function(k){var c=cart[k];h+='<div class="ln"><div class="t"><span>'+c.q+'x '+esc(nomeLinha(c,L))+'</span><span>'+yen(c.q*c.p)+'</span></div><div class="q"><button type="button" data-m="'+esc(k)+'" aria-label="−">−</button><button type="button" data-p="'+esc(k)+'" aria-label="+">+</button><input data-o="'+esc(k)+'" value="'+esc(c.obs)+'" placeholder="'+esc(u('obs'))+'"></div></div>';});
+  document.getElementById('cLin').innerHTML=h;document.getElementById('cTot').textContent=yen(total().s);
+  document.getElementById('envia').style.display=ks.length?'':'none';
+}
+function msgPT(){
+  var l=['*Novo pedido #'+ordem+' — Ilek Esfiha Truck*',''];
+  for(var k in cart){var c=cart[k];l.push(c.q+'x '+nomeLinha(c,'pt')+' — '+yen(c.q*c.p));if(c.obs)l.push('   Obs: '+c.obs);}
+  l.push('','*Total: '+yen(total().s)+'*');
+  if(L!=='pt')l.push('','(Cliente usou o cardápio em '+{ja:'japonês',en:'inglês',es:'espanhol'}[L]+')');
+  return l.join('\n');
+}
+document.addEventListener('click',function(e){
+  var a=e.target.closest('[data-add]');if(a){adiciona(a.dataset.add,a);return;}
+  var m=e.target.closest('[data-m]');if(m){var c=cart[m.dataset.m];c.q--;if(c.q<=0)delete cart[m.dataset.m];cupom();atualiza();return;}
+  var p=e.target.closest('[data-p]');if(p){cart[p.dataset.p].q++;cupom();atualiza();return;}
+});
+document.addEventListener('input',function(e){if(e.target.dataset.o!=null&&cart[e.target.dataset.o])cart[e.target.dataset.o].obs=e.target.value;});
+var ovC=document.getElementById('ovCupom');
+document.getElementById('abreCupom').onclick=function(){cupom();document.getElementById('sim').classList.remove('on');ovC.classList.add('on');document.body.style.overflow='hidden';document.body.classList.add('modal');};
+function fechaC(){ovC.classList.remove('on');document.body.style.overflow='';document.body.classList.remove('modal');}
+document.getElementById('fechaCupom').onclick=fechaC;
+ovC.addEventListener('click',function(e){if(e.target===ovC)fechaC();});
+document.getElementById('envia').onclick=function(){
+  var d=new Date();document.getElementById('bub').innerHTML=esc(msgPT()).replace(/\*([^*]+)\*/g,'<b>$1</b>')+'<small>'+('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2)+' ✓✓</small>';
+  var s=document.getElementById('sim');s.classList.add('on');s.scrollIntoView({behavior:calmo?'auto':'smooth',block:'center'});
+};
+var ovV=document.getElementById('ovVag');
+document.getElementById('abreVag').onclick=function(){ovV.classList.add('on');};
+document.getElementById('fechaVag').onclick=function(){ovV.classList.remove('on');};
+ovV.addEventListener('click',function(e){if(e.target===ovV)ovV.classList.remove('on');});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){fechaC();ovV.classList.remove('on');}});
+
+/* ---------- abas acompanham a rolagem ---------- */
+var abaObs;
+function abasLiga(){
+  if(abaObs)abaObs.disconnect();
+  var tabs=document.querySelectorAll('#tabs a');
+  if(!('IntersectionObserver' in window))return;
+  abaObs=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){var id=en.target.id.slice(2);tabs.forEach(function(t){var on=t.dataset.cat===id;t.classList.toggle('on',on);});}});},{rootMargin:'-80px 0px -70% 0px'});
+  document.querySelectorAll('.cat').forEach(function(s){abaObs.observe(s);});
+}
+var revObs;
+function revela(){
+  var els=document.querySelectorAll('.rv-in:not(.vis)');
+  if(calmo||!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('vis');});return;}
+  if(!revObs)revObs=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('vis');revObs.unobserve(e.target);}});},{threshold:.12});
+  els.forEach(function(e){revObs.observe(e);});
+}
+
+/* ---------- idiomas ---------- */
+var PT={};document.querySelectorAll('[data-t]').forEach(function(el){PT[el.dataset.t]=el.innerHTML;});
+function setLang(l){
+  L=l;document.documentElement.lang={pt:'pt-BR',ja:'ja',en:'en',es:'es'}[l];
+  document.querySelectorAll('[data-t]').forEach(function(el){var v=l==='pt'?PT[el.dataset.t]:U[l][el.dataset.t];if(v==null)v=PT[el.dataset.t];el.innerHTML=v;});
+  document.querySelectorAll('.lang button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.lang===l);});
+  try{localStorage.setItem('ilek-lang',l);}catch(e){}
+  desenha();atualiza();
+}
+document.querySelectorAll('.lang button').forEach(function(b){b.onclick=function(){setLang(b.dataset.lang);};});
+var ini='pt';try{ini=localStorage.getItem('ilek-lang')||'pt';}catch(e){}
+setLang(U[ini]?ini:'pt');
+})();
+</script>
+</body>
+</html>
