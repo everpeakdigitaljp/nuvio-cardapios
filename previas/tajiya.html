@@ -2,364 +2,310 @@
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Shima Bistro TAJIYA — メニュー · 宮古島</title>
-<meta name="description" content="宮古島・城辺砂川、築50年の古民家ビストロ「Shima Bistro TAJIYA」のデジタルメニュー。モーニング、オープンサンド、ボウル、テイクアウト。">
-<meta name="theme-color" content="#f6efe3">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Today's… Shima Bistro TAJIYA · 宮古島</title>
+<meta name="description" content="宮古島・城辺砂川の古民家ビストロ「Today's… Shima Bistro TAJIYA」。モーニングとランチ、メニュー、アクセス、ご予約。">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#fbfaf6">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600;800&family=Cormorant+Garamond:ital,wght@1,600&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,600&family=Shippori+Mincho:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{--sand:#f6efe3;--sand2:#efe4d1;--ink:#2d2a26;--soft:#6f675d;--sea:#1f8a8a;--sea2:#7fd1c7;--hibi:#e2604e;--sun:#f2b84b;--line:#e3d6c1;--wood:#6b4a33;--line-g:#06c755}
-*{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:118px}
-body{font-family:"Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP","PingFang SC","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;background:var(--sand);color:var(--ink);line-height:1.65;-webkit-font-smoothing:antialiased;padding-bottom:110px;overflow-x:hidden}
+/* VOICE calmo, claro, de praia · IDEA a placa azul "Today's…" na parede branca · PICTURE fotos reais da casa · COLOUR branco cal, azul da placa, areia, coral · TYPE serifa da placa + gótica japonesa · LAYOUT página única: casa → cardápio → história → como chegar → reservas */
+:root{--bg:#fbfaf6;--ink:#1f2b37;--soft:#66717c;--blue:#2457a6;--blue2:#e8eef8;--sand:#f1e9db;--coral:#e57b65;--line:#e7e1d5;--card:#fff;--lineG:#06c755}
+*{margin:0;padding:0;box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:110px}
+body{font-family:"Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP","PingFang TC","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.7;-webkit-font-smoothing:antialiased;padding-bottom:100px;overflow-x:clip}
 img{display:block;max-width:100%}
-h1,h2,h3,.serif{font-family:"Shippori Mincho","Hiragino Mincho ProN","Songti SC","Nanum Myeongjo",serif;letter-spacing:.02em;line-height:1.25}
-.it-lat{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic}
+h1,h2,h3{font-family:"Shippori Mincho","Hiragino Mincho ProN","Songti TC","Nanum Myeongjo",serif;line-height:1.3;letter-spacing:.02em}
+.pf{font-family:"Playfair Display",Georgia,serif}
 .wrap{width:min(760px,100% - 32px);margin-inline:auto}
-
-/* topo */
-.top{position:absolute;inset:10px 10px auto;z-index:40;display:flex;justify-content:space-between;gap:8px}
-.lang{display:flex;gap:2px;background:rgba(255,255,255,.72);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.8);border-radius:999px;padding:4px}
-.lang button{all:unset;cursor:pointer;color:var(--ink);font-weight:700;font-size:.74rem;padding:6px 9px;border-radius:999px;white-space:nowrap}
-.lang button[aria-pressed="true"]{background:var(--sea);color:#fff}
-.own{all:unset;cursor:pointer;font-size:.7rem;font-weight:700;color:var(--ink);background:rgba(255,255,255,.72);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.8);border-radius:999px;padding:8px 11px;white-space:nowrap}
-
-/* hero */
-.hero{position:relative;min-height:92svh;display:flex;flex-direction:column;justify-content:flex-end;color:#fff;overflow:hidden;isolation:isolate}
-.hero .sl{position:absolute;inset:0;z-index:-3}
-.hero .sl img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 2.4s ease}
-.hero .sl img.on{opacity:1;animation:kb 14s ease-out forwards}
-@keyframes kb{from{transform:scale(1.12)}to{transform:scale(1)}}
-.hero::before{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(180deg,rgba(20,30,30,.25),rgba(20,30,30,.05) 35%,rgba(25,22,18,.78) 82%)}
-.sol{position:absolute;top:-120px;right:-80px;width:360px;height:360px;border-radius:50%;background:radial-gradient(circle,rgba(255,226,160,.75),rgba(255,226,160,0) 65%);z-index:-1;animation:sol 9s ease-in-out infinite alternate;pointer-events:none}
-@keyframes sol{to{transform:translate(-30px,20px) scale(1.15);opacity:.7}}
-.hero-in{padding:110px 0 70px}
-.mood{font-size:clamp(1.3rem,5.4vw,1.8rem);color:#ffe7b3;opacity:0;animation:fade 1.4s .2s forwards}
-.hero h1{font-size:clamp(2.3rem,10vw,3.8rem);font-weight:800;margin:6px 0 10px;opacity:0;animation:fade 1.4s .5s forwards}
-.hero h1 small{display:block;font-size:.42em;font-weight:600;letter-spacing:.2em;opacity:.85}
-.hero p.sub{max-width:34ch;font-size:1.02rem;opacity:0;animation:fade 1.4s .9s forwards}
-@keyframes fade{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;opacity:0;animation:fade 1.4s 1.2s forwards}
-.chips span{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.4);backdrop-filter:blur(6px);border-radius:999px;padding:6px 12px;font-size:.84rem;font-weight:500}
-.status{display:inline-flex;align-items:center;gap:8px;margin-top:16px;background:rgba(255,255,255,.92);color:var(--ink);border-radius:14px;padding:9px 14px;font-weight:700;font-size:.9rem;opacity:0;animation:fade 1.4s 1.4s forwards}
-.status i{width:9px;height:9px;border-radius:50%;background:#aaa}
-.status.on i{background:#2bbf6a;box-shadow:0 0 0 0 rgba(43,191,106,.6);animation:pul 2.4s infinite}
-@keyframes pul{70%{box-shadow:0 0 0 9px rgba(43,191,106,0)}}
-.status small{font-weight:500;color:var(--soft)}
-.onda{position:absolute;left:0;right:0;bottom:-1px;height:60px;z-index:1}
-.onda svg{width:200%;height:100%;animation:onda 16s linear infinite}
-@keyframes onda{to{transform:translateX(-50%)}}
-
-/* sazonal */
-.saz{margin:18px auto 0;width:min(760px,100% - 32px);border-radius:22px;overflow:hidden;background:linear-gradient(135deg,#7a1f2b,#b2343b);color:#fff;display:grid;grid-template-columns:120px 1fr}
-.saz img{width:100%;height:100%;object-fit:cover}
-.saz div{padding:14px 16px}
-.saz b{display:block;font-family:"Shippori Mincho",serif;font-size:1.1rem}
-.saz p{font-size:.84rem;opacity:.92;margin:4px 0 10px}
-.saz a{display:inline-block;background:#fff;color:#7a1f2b;font-weight:700;font-size:.84rem;text-decoration:none;border-radius:999px;padding:7px 13px}
-
-/* abas */
-.tabs{position:sticky;top:0;z-index:30;background:rgba(246,239,227,.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);margin-top:22px}
-.tabs .in{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:8px 12px;max-width:760px;margin:0 auto}
-@media(min-width:640px){.tabs .in{grid-template-columns:repeat(5,1fr)}}
-.tabs a{display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.2;min-height:42px;text-decoration:none;font-weight:700;font-size:.8rem;padding:5px;border-radius:12px;border:1px solid var(--line);background:#fffaf2;color:var(--ink);transition:background .5s,color .5s}
-.tabs a.on{background:var(--sea);color:#fff;border-color:var(--sea)}
-
-/* lista */
-.cat{padding:28px 0 4px}
-.cat-h{margin-bottom:12px}
-.cat-h .lat{font-size:1.05rem;color:var(--sea)}
-.cat-h h2{font-size:1.55rem;font-weight:800}
-.cat-h p{color:var(--soft);font-size:.88rem}
-.it{display:flex;gap:12px;align-items:center;background:#fffaf2;border:1px solid var(--line);border-radius:18px;padding:10px;margin-bottom:10px;cursor:pointer}
-.it .th{flex:none;width:84px;height:84px;border-radius:14px;overflow:hidden;background:var(--sand2)}
-.it .th img{width:100%;height:100%;object-fit:cover;transition:transform 1.6s ease}
-.it:hover .th img{transform:scale(1.06)}
-.it .tx{flex:1;min-width:0}
-.it .tx b{display:block;font-size:.98rem;line-height:1.35}
-.it .tx small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:var(--soft);font-size:.82rem;line-height:1.45;margin-top:2px}
-.it .tx em{display:inline-block;font-style:normal;font-size:.68rem;font-weight:700;color:var(--hibi);background:#fde6e0;border-radius:999px;padding:1px 8px;margin-bottom:3px}
-.it .rt{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:6px}
-.it .pr{font-weight:700;font-size:.95rem;white-space:nowrap}
-.it .pr.ask{font-size:.74rem;color:var(--soft);font-weight:500;max-width:70px;text-align:right;white-space:normal}
-.add{all:unset;cursor:pointer;width:38px;height:38px;border-radius:50%;background:var(--sea);color:#fff;display:grid;place-items:center;font-size:1.3rem;font-weight:700;transition:transform .2s,background .4s}
-.add:active{transform:scale(.9)}
-.add .n{font-size:.92rem}
-.add.has{background:var(--wood)}
-.tel{all:unset;cursor:pointer;font-size:.74rem;font-weight:700;color:#fff;background:var(--hibi);border-radius:999px;padding:7px 10px;text-decoration:none;white-space:nowrap}
-
-/* detalhe */
-.ov{position:fixed;inset:0;z-index:50;background:rgba(30,25,20,.55);display:none;align-items:flex-end;justify-content:center}
-.ov.on{display:flex}
-.det{background:var(--sand);width:100%;max-width:560px;max-height:92vh;overflow:auto;border-radius:24px 24px 0 0;animation:sheet .55s cubic-bezier(.2,.9,.3,1)}
-@keyframes sheet{from{transform:translateY(100%)}}
-.det img{width:100%;aspect-ratio:4/3;object-fit:cover}
-.det .bd{padding:18px 18px calc(22px + env(safe-area-inset-bottom))}
-.det h3{font-size:1.35rem;margin-bottom:6px}
-.det p{color:var(--soft)}
-.det .row{display:flex;justify-content:space-between;align-items:center;margin-top:16px;gap:10px}
-.det .pr{font-size:1.3rem;font-weight:700}
-.det .go{all:unset;cursor:pointer;background:var(--sea);color:#fff;font-weight:700;border-radius:14px;padding:13px 18px}
-.det .x{all:unset;cursor:pointer;position:absolute;margin:12px;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.9);display:grid;place-items:center}
-
-/* sobre / info */
-.sobre{padding:40px 0 10px}
-.sobre .ph{border-radius:22px;overflow:hidden;aspect-ratio:16/10}
-.sobre .ph img{width:100%;height:100%;object-fit:cover;animation:kb2 20s ease-in-out infinite alternate}
-@keyframes kb2{from{transform:scale(1.08)}to{transform:scale(1)}}
-.sobre h2{font-size:1.5rem;margin:16px 0 8px}
-.sobre p{color:var(--soft)}
-.info{display:grid;gap:10px;margin-top:20px}
-@media(min-width:640px){.info{grid-template-columns:1fr 1fr}}
-.info .c{background:#fffaf2;border:1px solid var(--line);border-radius:18px;padding:16px}
-.info h3{font-size:1.05rem;margin-bottom:8px}
-.hrow{display:flex;justify-content:space-between;gap:10px;font-size:.9rem;padding:4px 0;border-bottom:1px dashed var(--line)}
-.hrow:last-child{border:0}
-.hrow span:last-child{text-align:right;color:var(--soft)}
-.info a{color:var(--sea);font-weight:700;text-decoration:none}
-.btns{display:grid;gap:8px;margin-top:10px}
-.btns a{display:flex;justify-content:center;gap:8px;padding:13px;border-radius:14px;font-weight:700;text-decoration:none}
-.btns .t{background:var(--hibi);color:#fff}
-.btns .m{border:1px solid var(--line);color:var(--ink);background:#fff}
-footer{padding:30px 0;text-align:center;color:var(--soft);font-size:.8rem}
-
-/* cestinha */
-.bar{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:45;max-width:736px;margin:0 auto;background:var(--ink);color:#fff;border-radius:20px;padding:10px 10px 10px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;box-shadow:0 14px 34px rgba(0,0,0,.3);transform:translateY(140%);transition:transform .7s cubic-bezier(.2,.9,.3,1)}
-.bar.on{transform:none}
-body.modal .bar{display:none}
-.bar .bag{position:relative;font-size:1.5rem;margin-right:10px}
-.bar .bag i{position:absolute;top:-6px;right:-10px;background:var(--hibi);font-style:normal;font-size:.72rem;font-weight:700;min-width:20px;height:20px;border-radius:10px;display:grid;place-items:center;padding:0 5px}
-.bar.bump .bag{animation:bump .7s}
-@keyframes bump{40%{transform:translateY(-6px) rotate(-8deg)}}
-.bar .l{display:flex;align-items:center}
-.bar b{font-size:1.08rem}
-.bar small{display:block;opacity:.75;font-size:.76rem}
-.bar button{all:unset;cursor:pointer;background:var(--sea);border-radius:14px;padding:12px 15px;font-weight:700}
-
-/* cupom */
-.sheet{width:100%;max-width:520px;max-height:92vh;overflow:auto;padding:16px 14px calc(20px + env(safe-area-inset-bottom));animation:sheet .55s cubic-bezier(.2,.9,.3,1)}
-.cupom{background:#fffdf7;color:#222;border-radius:4px;padding:22px 18px;font-family:ui-monospace,Menlo,Consolas,"Hiragino Sans","PingFang SC","Apple SD Gothic Neo",monospace;box-shadow:0 10px 30px rgba(0,0,0,.25);
- -webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/16px 51% repeat-x,conic-gradient(from 135deg at top,#0000,#000 1deg 89deg,#0000 90deg) top/16px 51% repeat-x;
- mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/16px 51% repeat-x,conic-gradient(from 135deg at top,#0000,#000 1deg 89deg,#0000 90deg) top/16px 51% repeat-x}
-.cupom .c{text-align:center}.cupom .big{font-weight:800}.cupom .s{font-size:.78rem;color:#666}
-.cupom hr{border:0;border-top:1px dashed #bbb;margin:12px 0}
-.ln{margin-bottom:10px}
-.ln .t{display:flex;justify-content:space-between;gap:8px;font-size:.88rem}
-.ln .q{display:flex;align-items:center;gap:8px;margin-top:4px}
-.ln .q button{all:unset;cursor:pointer;width:28px;height:28px;border:1px solid #ccc;border-radius:50%;text-align:center;line-height:28px}
-.ln .q input{flex:1;min-width:0;border:1px solid #ddd;border-radius:8px;padding:6px 8px;font:inherit;font-size:.78rem}
-.tot{display:flex;justify-content:space-between;font-weight:800;font-size:1.12rem}
-.vazio{text-align:center;color:#888;padding:14px 0}
-.acts{display:grid;gap:8px;margin-top:14px}
-.acts button{all:unset;cursor:pointer;text-align:center;padding:15px;border-radius:16px;font-weight:700}
-.acts .ln-g{background:var(--line-g);color:#fff}
-.acts .bk{background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.35)}
-.sim{display:none;margin-top:14px;background:#8cabd9;border-radius:16px;padding:12px}
-.sim.on{display:block}
-.sim .h{font-size:.76rem;font-weight:700;color:#fff;margin-bottom:8px}
-.bub{background:#fff;border-radius:14px 14px 14px 4px;padding:10px 12px;font-size:.84rem;white-space:pre-wrap;color:#111;max-width:94%}
-.bub small{display:block;text-align:right;color:#999;font-size:.7rem}
-
-/* dono */
-.ow .box{background:var(--sand);color:var(--ink);border-radius:24px 24px 0 0;padding:20px 18px calc(24px + env(safe-area-inset-bottom));max-width:620px;width:100%;max-height:92vh;overflow:auto;animation:sheet .55s cubic-bezier(.2,.9,.3,1)}
-.ow h3{font-size:1.3rem;margin-bottom:6px}
-.ow .av{background:#fff3e6;border:1px solid #f0cfa8;border-radius:14px;padding:12px;font-size:.86rem;margin:12px 0}
-.ow .msg{background:#fffaf2;border:1px solid var(--line);border-radius:14px;padding:14px;font-size:.88rem;white-space:pre-wrap;margin-top:8px}
-.ow .cp{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
-.ow button{all:unset;cursor:pointer;text-align:center;border-radius:12px;padding:12px;font-weight:700}
-.ow .cp button{background:var(--sea);color:#fff}
-.ow .x{display:block;margin-top:12px;background:var(--ink);color:#fff}
-.ow .tabm{display:flex;gap:6px;margin-top:10px}
-.ow .tabm button{border:1px solid var(--line);padding:7px 12px;font-size:.82rem}
-.ow .tabm button[aria-pressed="true"]{background:var(--ink);color:#fff}
-
-.rv-in{opacity:0;transform:translateY(20px);transition:opacity 1.2s ease,transform 1.2s ease}
-.rv-in.vis{opacity:1;transform:none}
-@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important;transition:none!important}.mood,.hero h1,.hero p.sub,.chips,.status,.rv-in{opacity:1;transform:none}.bar.on{transform:none}.hero .sl img.on{opacity:1}}
+.k{font-family:"Playfair Display",Georgia,serif;font-style:italic;color:var(--blue);font-size:1.05rem}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 
+<style>
+.top{position:absolute;inset:10px 10px auto;z-index:40;display:flex;justify-content:space-between;gap:8px}
+.lang{display:flex;gap:2px;background:rgba(255,255,255,.85);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:999px;padding:4px}
+.lang button{all:unset;cursor:pointer;font-weight:700;font-size:.74rem;padding:6px 9px;border-radius:999px;white-space:nowrap}
+.lang button[aria-pressed="true"]{background:var(--blue);color:#fff}
+.lang button:focus-visible,.own:focus-visible{outline:2px solid var(--coral)}
+.own{all:unset;cursor:pointer;font-size:.7rem;font-weight:700;background:rgba(255,255,255,.85);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:999px;padding:8px 11px;white-space:nowrap}
+.hero{position:relative;height:min(88svh,760px);overflow:hidden}
+.hero .sl img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 2.2s ease}
+.hero .sl img.on{opacity:1;animation:kb 12s ease-out forwards}
+@keyframes kb{from{transform:scale(1.1)}to{transform:scale(1)}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(251,250,246,.15) 62%,var(--bg) 98%)}
+.hero-in{position:relative;margin-top:-180px;z-index:2}
+.placa{display:inline-block;background:#fff;border:3px solid var(--blue);padding:12px 18px 10px;text-align:center;box-shadow:0 14px 34px rgba(36,87,166,.18);animation:up 1.2s .2s both}
+.placa b{display:block;font-family:"Playfair Display",Georgia,serif;font-style:italic;color:var(--blue);font-size:2rem;line-height:1}
+.placa small{display:block;font-family:"Playfair Display",Georgia,serif;color:var(--blue);font-size:.72rem;letter-spacing:.12em;margin-top:4px}
+@keyframes up{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.hero-in h1{font-size:clamp(1.7rem,6.6vw,2.4rem);margin:18px 0 6px;animation:up 1.2s .5s both}
+.hero-in p{color:var(--soft);font-size:1.02rem;animation:up 1.2s .7s both}
+.ctas{display:grid;grid-template-columns:1.2fr 1fr;gap:10px;margin-top:18px;animation:up 1.2s .9s both}
+.cta{display:flex;justify-content:center;align-items:center;min-height:52px;border-radius:14px;font-weight:700;text-decoration:none;text-align:center;padding:0 10px}
+.cta.a{background:var(--blue);color:#fff}
+.cta.b{border:1px solid var(--line);background:#fff;color:var(--ink)}
+.hoje{margin-top:14px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;font-size:.9rem;animation:up 1.2s 1.1s both}
+.hoje b{color:var(--blue)}
+.hoje a{color:var(--blue);font-weight:700}
+.nav{display:flex;gap:6px;flex-wrap:wrap;margin-top:16px}
+.nav a{flex:1 1 auto;text-align:center;font-size:.84rem;font-weight:700;color:var(--ink);text-decoration:none;border-bottom:2px solid var(--line);padding:8px 6px}
+</style>
 <div class="top">
-  <div class="lang" role="group" aria-label="言語 · Language · 语言 · 언어">
-    <button type="button" data-lang="ja" aria-pressed="true">日本語</button><button type="button" data-lang="en" aria-pressed="false">EN</button><button type="button" data-lang="zh" aria-pressed="false">中文</button><button type="button" data-lang="ko" aria-pressed="false">한국어</button>
-  </div>
+  <div class="lang" role="group" aria-label="言語 · Language · 語言 · 언어"><button type="button" data-lang="ja" aria-pressed="true">日本語</button><button type="button" data-lang="en" aria-pressed="false">EN</button><button type="button" data-lang="zh" aria-pressed="false">繁中</button><button type="button" data-lang="ko" aria-pressed="false">한국어</button></div>
   <button type="button" class="own" id="abreOwn">オーナー様へ</button>
 </div>
-
-<header class="hero">
-  <div class="sl" aria-hidden="true"><img src="tajiya/kominka.jpg" alt="" class="on" fetchpriority="high"><img src="tajiya/praia.jpg" alt=""><img src="tajiya/morning.jpg" alt=""></div>
-  <i class="sol" aria-hidden="true"></i>
+<header>
+  <div class="hero" aria-hidden="true"><div class="sl"><img src="tajiya/F3.jpg" alt="" class="on" fetchpriority="high"><img src="tajiya/F5.jpg" alt=""><img src="tajiya/F12.jpg" alt=""></div></div>
   <div class="wrap hero-in">
-    <div class="mood it-lat">Good food, good mood.</div>
-    <h1>Shima Bistro TAJIYA<small>しまびすとろ たじや</small></h1>
-    <p class="sub" data-u="sub"></p>
-    <div class="chips"><span data-u="chip1"></span><span data-u="chip2"></span><span data-u="chip3"></span></div>
-    <div class="status" id="status"><i></i><span id="stT"></span><small id="stS"></small></div>
+    <div class="placa"><b>Today's…</b><small>Shima Bistro TAJIYA · Est. 2024</small></div>
+    <h1 data-u="h1"></h1>
+    <p data-u="sub"></p>
+    <div class="ctas"><a class="cta a" href="#menu" data-u="b_menu"></a><a class="cta b" href="#chegar" data-u="b_chegar"></a></div>
+    <div class="hoje" id="hoje"></div>
+    <nav class="nav" aria-label="Sections"><a href="#menu" data-u="n_menu"></a><a href="#historia" data-u="n_hist"></a><a href="#chegar" data-u="n_cheg"></a><a href="#reservas" data-u="n_res"></a></nav>
   </div>
-  <div class="onda" aria-hidden="true"><svg viewBox="0 0 1440 60" preserveAspectRatio="none"><path fill="#f6efe3" d="M0 30 Q 90 5 180 30 T 360 30 T 540 30 T 720 30 T 900 30 T 1080 30 T 1260 30 T 1440 30 V60 H0Z"/></svg></div>
 </header>
 
-<a class="saz rv-in" href="#c-take"><img src="tajiya/box.jpg" alt=""><div><b data-u="saz_t"></b><p data-u="saz_d"></p><span style="display:inline-block;background:#fff;color:#7a1f2b;font-weight:700;font-size:.84rem;border-radius:999px;padding:7px 13px" data-u="saz_b"></span></div></a>
+<style>
+.tabs{position:sticky;top:0;z-index:30;background:rgba(251,250,246,.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);margin-top:26px}
+.tabs .in{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:8px 12px;max-width:760px;margin:0 auto}
+@media(min-width:640px){.tabs .in{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.tabs a{display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.2;min-height:42px;text-decoration:none;font-weight:700;font-size:.8rem;padding:4px;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--ink);transition:background .5s,color .5s}
+.tabs a.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.star{margin:24px 0 6px;border-radius:22px;overflow:hidden;background:#fff;border:1px solid var(--line);cursor:pointer}
+.star img{width:100%;aspect-ratio:16/10;object-fit:cover}
+.star div{padding:14px 16px}
+.star em{font-style:normal;font-size:.72rem;font-weight:700;color:#fff;background:var(--coral);border-radius:999px;padding:3px 10px}
+.star h3{font-size:1.2rem;margin:8px 0 4px}
+.star p{color:var(--soft);font-size:.9rem}
+.star .row{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
+.cat{padding:24px 0 4px}
+.cat h2{font-size:1.45rem}
+.cat .hr{color:var(--soft);font-size:.85rem;margin-bottom:10px}
+.it{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:10px;margin-bottom:10px;cursor:pointer}
+.it .th{flex:none;width:84px;height:84px;border-radius:14px;overflow:hidden;background:var(--blue2);display:grid;place-items:center;color:var(--blue);font-family:"Playfair Display",serif;font-style:italic;font-size:.9rem;text-align:center}
+.it .th img{width:100%;height:100%;object-fit:cover}
+.it .tx{flex:1}
+.it .tx b{display:block;font-size:.97rem;line-height:1.35}
+.it .tx small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:var(--soft);font-size:.82rem;line-height:1.45}
+.it .tx em,.tag{display:inline-block;font-style:normal;font-size:.68rem;font-weight:700;color:var(--coral);background:#fdece7;border-radius:999px;padding:1px 8px;margin-bottom:2px}
+.it .rt{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.pr{font-weight:700;white-space:nowrap}
+.pr sup{color:var(--soft);font-weight:400}
+.pr.ask{font-size:.72rem;color:var(--soft);font-weight:500;white-space:normal;max-width:72px;text-align:right}
+.add{all:unset;cursor:pointer;width:40px;height:40px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-size:1.3rem;font-weight:700;transition:transform .2s,background .4s}
+.add:active{transform:scale(.9)}
+.add.has{background:var(--ink);font-size:.95rem}
+.add:focus-visible{outline:3px solid var(--coral)}
+.nota{font-size:.78rem;color:var(--soft);margin-top:6px}
+</style>
+<nav class="tabs" id="menu" aria-label="Menu"><div class="in" id="tabs"></div></nav>
+<main class="wrap"><div id="destaque"></div><div id="lista"></div><p class="nota" data-u="nota"></p></main>
 
-<nav class="tabs" aria-label="Menu"><div class="in" id="tabs"></div></nav>
-<main class="wrap" id="lista"></main>
+<style>
+.hist{padding:46px 0 10px}
+.hist h2{font-size:1.6rem;margin:4px 0 14px}
+.hist p{color:var(--soft);margin-bottom:12px}
+.mos{display:grid;grid-template-columns:1.3fr 1fr;grid-template-rows:auto auto;gap:8px;margin:18px 0}
+.mos img{width:100%;height:100%;object-fit:cover;border-radius:16px}
+.mos img:first-child{grid-row:span 2;aspect-ratio:3/4}
+.mos img:not(:first-child){aspect-ratio:4/3}
+.rv-in{opacity:0;transform:translateY(18px);transition:opacity 1.1s ease,transform 1.1s ease}
+.rv-in.vis{opacity:1;transform:none}
+</style>
+<section class="hist" id="historia"><div class="wrap">
+  <div class="k rv-in">Our story</div>
+  <h2 class="rv-in" data-u="hist_t"></h2>
+  <div class="mos rv-in"><img src="tajiya/F10.jpg" alt="" loading="lazy"><img src="tajiya/F9.jpg" alt="" loading="lazy"><img src="tajiya/F7.jpg" alt="" loading="lazy"></div>
+  <p class="rv-in" data-u="hist_1"></p>
+  <p class="rv-in" data-u="hist_2"></p>
+  <p class="rv-in" data-u="hist_3"></p>
+</div></section>
 
-<section class="sobre">
-  <div class="wrap">
-    <div class="ph rv-in"><img src="tajiya/kominka.jpg" alt="" loading="lazy"></div>
-    <div class="rv-in"><div class="it-lat" style="color:var(--sea);font-size:1.1rem;margin-top:14px">Island time, island table.</div><h2 data-u="sobre_t"></h2><p data-u="sobre_d"></p></div>
-    <div class="info">
-      <div class="c rv-in"><h3 data-u="h_hor"></h3><div id="horas"></div></div>
-      <div class="c rv-in"><h3 data-u="h_ace"></h3><p style="font-size:.9rem" data-u="end"></p><p style="font-size:.9rem;margin-top:6px">Instagram：<a href="https://www.instagram.com/tajiya666" target="_blank" rel="noopener">@tajiya666</a></p>
-        <div class="btns"><a class="t" href="tel:+818044005131" data-u="b_tel"></a><a class="m" href="https://www.google.com/maps/search/?api=1&query=%E6%B2%96%E7%B8%84%E7%9C%8C%E5%AE%AE%E5%8F%A4%E5%B3%B6%E5%B8%82%E5%9F%8E%E8%BE%BA%E7%A0%82%E5%B7%9D1168-2" target="_blank" rel="noopener" data-u="b_map"></a></div>
-      </div>
-    </div>
-  </div>
-</section>
+<style>
+.cheg{padding:40px 0 10px}
+.cheg h2{font-size:1.6rem;margin:4px 0 14px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:10px}
+.box h3{font-size:1rem;margin-bottom:6px}
+.end{font-size:1rem;font-weight:700}
+.btn{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:.86rem;color:var(--blue);border:1px solid var(--blue);border-radius:999px;padding:7px 13px;margin:8px 8px 0 0;text-decoration:none}
+.hrow{display:flex;justify-content:space-between;gap:10px;font-size:.9rem;padding:5px 0;border-bottom:1px dashed var(--line)}
+.hrow:last-child{border:0}
+.hrow span:last-child{text-align:right;color:var(--soft)}
+.ent{border-radius:18px;overflow:hidden;margin-bottom:10px}
+.ent img{width:100%;aspect-ratio:4/5;max-height:520px;object-fit:cover;object-position:50% 100%}
+@media(min-width:640px){.ent img{aspect-ratio:4/3}}
+</style>
+<section class="cheg" id="chegar"><div class="wrap">
+  <div class="k rv-in">Access</div>
+  <h2 class="rv-in" data-u="cheg_t"></h2>
+  <div class="ent rv-in"><img src="tajiya/F2.jpg" alt="" loading="lazy"></div>
+  <div class="box rv-in"><h3 data-u="h_end"></h3><p class="end">〒906-0108 沖縄県宮古島市城辺砂川1168-2</p><p style="color:var(--soft);font-size:.86rem" data-u="end_l"></p>
+    <a class="btn" href="https://www.google.com/maps/search/?api=1&query=%E3%80%92906-0108%20%E6%B2%96%E7%B8%84%E7%9C%8C%E5%AE%AE%E5%8F%A4%E5%B3%B6%E5%B8%82%E5%9F%8E%E8%BE%BA%E7%A0%82%E5%B7%9D1168-2" target="_blank" rel="noopener" data-u="b_map"></a><button type="button" class="btn" id="copiaEnd" data-u="b_copia"></button></div>
+  <div class="box rv-in"><h3 data-u="h_hor"></h3><div id="horas"></div><p style="font-size:.84rem;color:var(--soft);margin-top:8px" data-u="hor_n"></p></div>
+  <div class="box rv-in"><h3 data-u="h_pag"></h3><p style="font-size:.9rem" data-u="pag"></p></div>
+  <div class="box rv-in"><h3 data-u="h_est"></h3><p style="font-size:.9rem" data-u="est"></p></div>
+</div></section>
+
+<style>
+.res{padding:40px 0 30px}
+.res h2{font-size:1.6rem;margin:4px 0 8px}
+.res p{color:var(--soft)}
+.rbtns{display:grid;gap:8px;margin-top:14px}
+.rbtns a,.rbtns button{all:unset;cursor:pointer;display:flex;justify-content:center;align-items:center;gap:8px;min-height:52px;border-radius:14px;font-weight:700;text-align:center}
+.rbtns .ln{background:var(--lineG);color:#fff}
+.rbtns .tl{background:var(--blue);color:#fff}
+.rbtns .ig{border:1px solid var(--line);background:#fff}
+.small{font-size:.8rem;color:var(--soft);margin-top:8px}
+footer{padding:24px 0 30px;text-align:center;color:var(--soft);font-size:.78rem;border-top:1px solid var(--line)}
+</style>
+<section class="res" id="reservas"><div class="wrap">
+  <div class="k rv-in">Reservations</div>
+  <h2 class="rv-in" data-u="res_t"></h2>
+  <p class="rv-in" data-u="res_d"></p>
+  <div class="rbtns rv-in"><button type="button" class="ln" id="lineBtn" data-u="b_line"></button><a class="tl" href="tel:+818044005131" data-u="b_tel"></a><a class="ig" href="https://www.instagram.com/tajiya666" target="_blank" rel="noopener">Instagram @tajiya666</a></div>
+  <p class="small" data-u="tel_txt"></p>
+</div></section>
 <footer><div class="wrap" data-u="foot"></div></footer>
 
-<div class="bar" id="bar"><div class="l"><span class="bag">🧺<i id="bn">0</i></span><div><b id="bt">¥0</b><small data-u="cesta"></small></div></div><button type="button" id="abreCupom" data-u="ver_ped"></button></div>
-
-<div class="ov" id="ovDet" role="dialog" aria-modal="true"><div class="det" id="det"></div></div>
-
-<div class="ov" id="ovCupom" role="dialog" aria-modal="true"><div class="sheet">
-  <div class="cupom">
-    <div class="c big">Shima Bistro TAJIYA</div><div class="c s">宮古島市城辺砂川1168-2</div><hr>
-    <div class="c big" id="cNum"></div><div class="c s" id="cData"></div><hr>
-    <div id="cLin"></div><hr>
-    <div class="tot"><span>TOTAL</span><span id="cTot">¥0</span></div><hr>
-    <div class="c s" data-u="cup_pe"></div>
-  </div>
-  <div class="sim" id="sim"><div class="h" data-u="sim_h"></div><div class="bub" id="bub"></div></div>
-  <div class="acts"><button type="button" class="ln-g" id="envia" data-u="enviar"></button><button type="button" class="bk" id="fechaCupom" data-u="continuar"></button></div>
-</div></div>
-
-<div class="ov ow" id="ovOwn" role="dialog" aria-modal="true"><div class="box">
-  <h3>TAJIYA様へ — デジタルメニューのご提案</h3>
-  <p style="color:var(--soft);font-size:.9rem">このページは、公開情報をもとに作成したプレビューです。お客さまはスマホで選んでカートに入れ、注文内容が店舗のLINEに届きます（プレビューでは送信されません）。</p>
-  <div class="av">価格について：TAJIYA BOX（¥1,680）とマルゲリータピザ（¥1,480）は店舗の公開価格です。その他の価格はプレビュー用の仮価格で、正式な価格は店舗さまと確認のうえで掲載します。写真の一部はイメージです。</div>
-  <div class="tabm"><button type="button" data-msg="ja" aria-pressed="true">日本語</button><button type="button" data-msg="en" aria-pressed="false">English</button></div>
+<style>
+.bar{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:45;max-width:736px;margin:0 auto;background:var(--ink);color:#fff;border-radius:18px;padding:9px 9px 9px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;box-shadow:0 14px 34px rgba(0,0,0,.25);transform:translateY(150%);transition:transform .7s cubic-bezier(.2,.9,.3,1)}
+.bar.on{transform:none}
+body.modal .bar{display:none}
+.bar b{font-size:1rem}
+.bar small{display:block;opacity:.7;font-size:.75rem}
+.bar button{all:unset;cursor:pointer;background:#fff;color:var(--ink);border-radius:12px;padding:12px 14px;font-weight:700;font-size:.9rem}
+.bar.bump{animation:bump .6s}
+@keyframes bump{40%{transform:translateY(-5px)}}
+.ov{position:fixed;inset:0;z-index:50;background:rgba(20,28,36,.55);display:none;align-items:flex-end;justify-content:center}
+.ov.on{display:flex}
+.sheet{background:var(--bg);width:100%;max-width:560px;max-height:92vh;overflow:auto;border-radius:24px 24px 0 0;animation:sh .55s cubic-bezier(.2,.9,.3,1);position:relative}
+@keyframes sh{from{transform:translateY(100%)}}
+.sheet .pad{padding:18px 18px calc(22px + env(safe-area-inset-bottom))}
+.x{all:unset;cursor:pointer;position:absolute;top:10px;right:10px;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center;z-index:2}
+.det img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.det h3{font-size:1.3rem;margin:6px 0}
+.det p{color:var(--soft)}
+.det .row{display:flex;justify-content:space-between;align-items:center;margin-top:14px}
+.go{all:unset;cursor:pointer;background:var(--blue);color:#fff;font-weight:700;border-radius:14px;padding:13px 18px}
+.ped h3{font-size:1.15rem;margin-bottom:10px}
+.ln2{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.ln2 .n{flex:1}
+.ln2 .n small{display:block;color:var(--soft);font-size:.78rem}
+.ln2 .q{display:flex;align-items:center;gap:6px}
+.ln2 .q button{all:unset;cursor:pointer;width:30px;height:30px;border:1px solid var(--line);border-radius:50%;text-align:center;line-height:30px;background:#fff}
+.tot{display:flex;justify-content:space-between;font-weight:700;margin-top:12px}
+.show{all:unset;cursor:pointer;display:block;text-align:center;margin-top:14px;background:var(--blue);color:#fff;font-weight:700;border-radius:14px;padding:15px}
+.staff{background:#fff;min-height:100%;padding:26px 22px calc(26px + env(safe-area-inset-bottom))}
+.staff .hd{font-family:"Shippori Mincho",serif;font-size:1.4rem;font-weight:700;border-bottom:3px solid var(--blue);padding-bottom:10px;margin-bottom:14px}
+.staff .l{display:flex;justify-content:space-between;gap:12px;font-size:1.2rem;padding:10px 0;border-bottom:1px dashed #ccc}
+.staff .l span:first-child{font-weight:700}
+.staff .ft{margin-top:14px;font-size:1rem;color:#444}
+.staff .tt{display:flex;justify-content:space-between;font-size:1.25rem;font-weight:700;margin-top:12px}
+.staff .back{all:unset;cursor:pointer;display:block;text-align:center;margin-top:20px;border:1px solid var(--line);border-radius:14px;padding:13px;font-weight:700}
+.ow .msg{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;font-size:.88rem;white-space:pre-wrap;margin-top:8px}
+.ow .av{background:#fff6ec;border:1px solid #f1d3b2;border-radius:14px;padding:12px;font-size:.84rem;margin:10px 0}
+.ow .tm{display:flex;gap:6px;margin-top:10px}
+.ow .tm button{all:unset;cursor:pointer;border:1px solid var(--line);border-radius:10px;padding:7px 12px;font-size:.82rem;font-weight:700}
+.ow .tm button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.ow .cp{all:unset;cursor:pointer;display:block;text-align:center;margin-top:10px;background:var(--blue);color:#fff;border-radius:12px;padding:12px;font-weight:700}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:12px;padding:10px 14px;font-size:.86rem;z-index:60;opacity:0;transition:opacity .4s;pointer-events:none;max-width:90vw;text-align:center}
+.toast.on{opacity:1}
+</style>
+<div class="bar" id="bar"><div><b id="bn"></b><small id="bt"></small></div><button type="button" id="abrePed" data-u="ver_ped"></button></div>
+<div class="ov" id="ovDet" role="dialog" aria-modal="true"><div class="sheet det" id="det"></div></div>
+<div class="ov" id="ovPed" role="dialog" aria-modal="true"><div class="sheet ped"><button type="button" class="x" data-fecha="ovPed" aria-label="✕">✕</button><div class="pad"><h3 data-u="ped_t"></h3><div id="pedLin"></div><div class="tot"><span data-u="tot_est"></span><span id="pedTot"></span></div><p class="small" data-u="ped_n"></p><button type="button" class="show" id="mostra" data-u="b_mostra"></button></div></div></div>
+<div class="ov" id="ovStaff" role="dialog" aria-modal="true" style="align-items:stretch"><div class="sheet" style="max-height:100vh;border-radius:0;max-width:640px"><div class="staff" id="staff"></div></div></div>
+<div class="ov ow" id="ovOwn" role="dialog" aria-modal="true"><div class="sheet"><button type="button" class="x" data-fecha="ovOwn" aria-label="✕">✕</button><div class="pad">
+  <h3 style="font-size:1.25rem">TAJIYA様へ — デジタルメニューのご提案</h3>
+  <p style="color:var(--soft);font-size:.88rem;margin-top:6px">このページは、公開されている情報と掲載記事の写真をもとに作成したプレビューです。外国人のお客さまは自分の言語でメニューを選び、「スタッフに見せる」で日本語の注文画面をスタッフに見せられます。</p>
+  <div class="av">・写真は「島Life」「宮古島経済新聞」の掲載記事から確認用にお借りしています。正式版では、オーナー様の写真に差し替えます。<br>・TJY BOWL（¥1,080）、POKI BOWL（¥1,300）、焼きチーズカリー（¥1,380）、TAJIYA BOX（¥1,680）、マルゲリータ（¥1,480）は公開情報の価格です。「*」の価格は仮の参考価格です。<br>・お支払い方法・駐車場・営業日は、オーナー様に確認のうえ掲載します。</div>
+  <div class="tm"><button type="button" data-msg="ja" aria-pressed="true">日本語</button><button type="button" data-msg="en" aria-pressed="false">English</button></div>
   <div class="msg" id="msg"></div>
-  <div class="cp"><button type="button" id="copia">メッセージをコピー</button><button type="button" id="fechaOwn2">メニューを見る</button></div>
-  <button type="button" class="x" id="fechaOwn">閉じる</button>
-</div></div>
+  <button type="button" class="cp" id="copiaMsg">メッセージをコピー</button>
+</div></div></div>
+<div class="toast" id="toast" role="status"></div>
 
 <script>
-(function(){
-var calmo=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-var U={"ja": {"sub": "築50年の古民家をリノベーションした、宮古島の小さなビストロ。島の旬の恵みと、ゆったり流れる「島時間」をどうぞ。", "chip1": "宮古島・城辺砂川", "chip2": "テイクアウト可", "chip3": "古民家ビストロ", "saz_t": "🎄 クリスマス＆お正月のご予約受付中", "saz_d": "TAJIYA BOX（テイクアウト）と、12/31お渡しのお正月オードブル。数量限定です。", "saz_b": "メニューを見る →", "cat_morning": "モーニング", "cat_open": "オープンサンド", "cat_bowl": "ボウル", "cat_take": "ピザ＆テイクアウト", "cat_drink": "ドリンク", "catd_morning": "8:00–10:00（L.O. 9:30）", "catd_open": "季節で変わる島のフルーツと野菜をのせて。", "catd_bowl": "朝にも昼にも。", "catd_take": "ご予約はお電話で承ります。", "catd_drink": "HAVE A GRATEFUL DAY.", "add": "追加", "add_cesta": "カートに入れる", "reservar": "電話で予約", "sob": "ご予約時にご案内", "aberto": "営業中", "fechado": "準備中", "p_morning": "モーニング", "p_lunch": "ランチ", "p_dinner": "ディナー", "ate": "{h}まで", "abre": "次は{d} {h}から", "hoje": "今日", "amanha": "明日", "dias": ["日", "月", "火", "水", "木", "金", "土"], "din_h": "金・土・日 17:30–21:00", "folga": "定休日", "folga_d": "木曜日＋不定休", "sobre_t": "築50年の古民家で、島時間を。", "sobre_d": "TAJIYAは2024年11月、宮古島・城辺砂川にオープンしました。リノベーションした古民家で、島の旬の野菜やフルーツを使ったオープンサンドやプレートをご用意しています。", "h_hor": "営業時間", "h_ace": "アクセス・ご予約", "end": "沖縄県宮古島市城辺砂川1168-2", "b_tel": "📞 電話する 080-4400-5131", "b_map": "📍 Google マップで開く", "foot": "デモプレビュー · Everpeak Digital / Nuvio Menu<br>一部の価格はプレビュー用です。写真はイメージです。", "cesta": "カートの中", "ver_ped": "注文を確認", "pedido": "ご注文", "vazio": "カートは空です。", "obs": "メモ（例：アレルギー、受け取り時間）", "cup_pe": "店頭でお会計・お受け取りください · ありがとうございます", "sim_h": "店舗のLINEにはこのように届きます（プレビュー）", "enviar": "LINEで注文を送る", "continuar": "メニューに戻る"}, "en": {"sub": "A small bistro in a renovated 50-year-old house on Miyakojima. Seasonal island ingredients, served at island pace.", "chip1": "Sunagawa, Miyakojima", "chip2": "Takeout OK", "chip3": "Old-house bistro", "saz_t": "🎄 Christmas & New Year reservations open", "saz_d": "TAJIYA BOX for takeout and the New Year platter for pickup on Dec 31. Limited quantities.", "saz_b": "See the menu →", "cat_morning": "Morning", "cat_open": "Open Sandwiches", "cat_bowl": "Bowls", "cat_take": "Pizza & Takeout", "cat_drink": "Drinks", "catd_morning": "8:00–10:00 (L.O. 9:30)", "catd_open": "Topped with the island’s seasonal fruit and vegetables.", "catd_bowl": "For morning or lunch.", "catd_take": "Reservations by phone.", "catd_drink": "HAVE A GRATEFUL DAY.", "add": "Add", "add_cesta": "Add to order", "reservar": "Reserve by phone", "sob": "Price on request", "aberto": "Open now", "fechado": "Closed now", "p_morning": "Morning", "p_lunch": "Lunch", "p_dinner": "Dinner", "ate": "until {h}", "abre": "opens {d} at {h}", "hoje": "today", "amanha": "tomorrow", "dias": ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"], "din_h": "Fri–Sun 17:30–21:00", "folga": "Closed", "folga_d": "Thursdays + irregular days", "sobre_t": "Island time, in a 50-year-old house.", "sobre_d": "TAJIYA opened in November 2024 in Sunagawa, Miyakojima. In a renovated traditional house, it serves open sandwiches and plates made with the island’s seasonal vegetables and fruit.", "h_hor": "Hours", "h_ace": "Access & reservations", "end": "1168-2 Sunagawa, Gusukube, Miyakojima, Okinawa", "b_tel": "📞 Call 080-4400-5131", "b_map": "📍 Open in Google Maps", "foot": "Demo preview · Everpeak Digital / Nuvio Menu<br>Some prices are preview samples. Photos are for illustration.", "cesta": "in your order", "ver_ped": "View order", "pedido": "Order", "vazio": "Your order is empty.", "obs": "Note (e.g. allergies, pickup time)", "cup_pe": "Please pay and pick up at the counter · thank you", "sim_h": "This is how the order reaches the shop’s LINE (preview)", "enviar": "Send order on LINE", "continuar": "Back to menu"}, "zh": {"sub": "由50年老宅改造的宫古岛小酒馆。品尝岛上当季的美味，享受悠闲的「岛时光」。", "chip1": "宫古岛·城边砂川", "chip2": "可外带", "chip3": "老宅小酒馆", "saz_t": "🎄 圣诞＆新年预约中", "saz_d": "TAJIYA BOX（外带）与12/31取货的新年拼盘，数量有限。", "saz_b": "查看菜单 →", "cat_morning": "早餐", "cat_open": "开放式三明治", "cat_bowl": "果碗", "cat_take": "披萨＆外带", "cat_drink": "饮品", "catd_morning": "8:00–10:00（最后点餐 9:30）", "catd_open": "放上随季节变化的岛上水果与蔬菜。", "catd_bowl": "早餐午餐都合适。", "catd_take": "预约请致电。", "catd_drink": "HAVE A GRATEFUL DAY.", "add": "加入", "add_cesta": "加入订单", "reservar": "电话预约", "sob": "预约时告知", "aberto": "营业中", "fechado": "休息中", "p_morning": "早餐", "p_lunch": "午餐", "p_dinner": "晚餐", "ate": "营业至 {h}", "abre": "下次营业：{d} {h}", "hoje": "今天", "amanha": "明天", "dias": ["周日", "周一", "周二", "周三", "周四", "周五", "周六"], "din_h": "周五·六·日 17:30–21:00", "folga": "公休日", "folga_d": "周四＋不定期休息", "sobre_t": "在50年老宅里，享受岛时光。", "sobre_d": "TAJIYA于2024年11月在宫古岛城边砂川开业。在改造后的老宅中，提供使用岛上当季蔬菜和水果制作的开放式三明治与拼盘。", "h_hor": "营业时间", "h_ace": "交通与预约", "end": "冲绳县宫古岛市城边砂川1168-2", "b_tel": "📞 致电 080-4400-5131", "b_map": "📍 在 Google 地图中打开", "foot": "演示预览 · Everpeak Digital / Nuvio Menu<br>部分价格为预览用，图片仅供参考。", "cesta": "已选", "ver_ped": "查看订单", "pedido": "订单", "vazio": "订单是空的。", "obs": "备注（如：过敏、取餐时间）", "cup_pe": "请在店内结账取餐 · 谢谢", "sim_h": "订单会这样送到店铺的 LINE（预览）", "enviar": "通过 LINE 发送订单", "continuar": "返回菜单"}, "ko": {"sub": "50년 된 고민가를 리노베이션한 미야코지마의 작은 비스트로. 섬의 제철 음식과 느긋한 \"섬의 시간\"을 즐겨 보세요.", "chip1": "미야코지마 · 스나가와", "chip2": "테이크아웃 가능", "chip3": "고민가 비스트로", "saz_t": "🎄 크리스마스 & 새해 예약 접수 중", "saz_d": "TAJIYA BOX(테이크아웃)와 12/31 수령 새해 오르되브르. 수량 한정입니다.", "saz_b": "메뉴 보기 →", "cat_morning": "모닝", "cat_open": "오픈 샌드", "cat_bowl": "볼", "cat_take": "피자 & 테이크아웃", "cat_drink": "음료", "catd_morning": "8:00–10:00 (L.O. 9:30)", "catd_open": "계절마다 바뀌는 섬의 과일과 채소를 올려서.", "catd_bowl": "아침에도 점심에도.", "catd_take": "예약은 전화로 받습니다.", "catd_drink": "HAVE A GRATEFUL DAY.", "add": "추가", "add_cesta": "주문에 추가", "reservar": "전화 예약", "sob": "예약 시 안내", "aberto": "영업 중", "fechado": "준비 중", "p_morning": "모닝", "p_lunch": "런치", "p_dinner": "디너", "ate": "{h}까지", "abre": "다음 영업: {d} {h}", "hoje": "오늘", "amanha": "내일", "dias": ["일", "월", "화", "수", "목", "금", "토"], "din_h": "금·토·일 17:30–21:00", "folga": "정기 휴일", "folga_d": "목요일 + 부정기 휴무", "sobre_t": "50년 된 고민가에서, 섬의 시간을.", "sobre_d": "TAJIYA는 2024년 11월 미야코지마 스나가와에 문을 열었습니다. 리노베이션한 고민가에서 섬의 제철 채소와 과일로 만든 오픈 샌드와 플레이트를 준비합니다.", "h_hor": "영업시간", "h_ace": "오시는 길 · 예약", "end": "오키나와현 미야코지마시 구스쿠베 스나가와 1168-2", "b_tel": "📞 전화하기 080-4400-5131", "b_map": "📍 Google 지도에서 열기", "foot": "데모 미리보기 · Everpeak Digital / Nuvio Menu<br>일부 가격은 미리보기용이며, 사진은 이미지입니다.", "cesta": "주문 중", "ver_ped": "주문 확인", "pedido": "주문", "vazio": "주문이 비어 있습니다.", "obs": "메모 (예: 알레르기, 픽업 시간)", "cup_pe": "매장에서 결제·수령해 주세요 · 감사합니다", "sim_h": "가게 LINE에는 이렇게 도착합니다 (미리보기)", "enviar": "LINE으로 주문 보내기", "continuar": "메뉴로 돌아가기"}},M=[{"id": "plate", "c": "morning", "p": 1280, "img": "morning", "tg": {"ja": "おすすめ", "en": "Recommended", "zh": "推荐", "ko": "추천"}, "n": {"ja": "本日のモーニングプレート", "en": "Today's Special Morning Plate", "zh": "今日早餐拼盘", "ko": "오늘의 모닝 플레이트"}, "d": {"ja": "島野菜のサラダ、トースト、その日のスープと一緒に。内容は季節と仕入れで変わります。", "en": "Island vegetable salad, toast and the soup of the day. The plate changes with the season.", "zh": "岛上蔬菜沙拉、吐司和每日例汤。内容随季节变化。", "ko": "섬 채소 샐러드, 토스트, 오늘의 수프. 계절에 따라 구성이 바뀝니다."}}, {"id": "gratin", "c": "open", "p": 980, "img": "gratin", "n": {"ja": "オープンサンド（ポテトグラタン）", "en": "Open Sandwich — Potato Gratin", "zh": "开放式三明治（焗土豆）", "ko": "오픈 샌드 (포테이토 그라탱)"}, "d": {"ja": "こんがり焼いたポテトグラタンを厚切りトーストに。ランチにもぴったり。", "en": "Golden baked potato gratin on thick-cut toast. Hearty enough for lunch.", "zh": "烤得金黄的焗土豆放在厚片吐司上，当午餐也刚好。", "ko": "노릇하게 구운 포테이토 그라탱을 두툼한 토스트에. 점심으로도 든든해요."}}, {"id": "pione", "c": "open", "p": 1180, "img": "pione", "tg": {"ja": "季節限定", "en": "Seasonal", "zh": "季节限定", "ko": "시즌 한정"}, "n": {"ja": "オープンサンド（ピオーネとシャインマスカットのアールグレイクリーム）", "en": "Pione & Shine Muscat with Earl Grey Cream", "zh": "开放式三明治（巨峰与阳光玫瑰伯爵茶奶油）", "ko": "오픈 샌드 (피오네·샤인머스캣 얼그레이 크림)"}, "d": {"ja": "旬のぶどう2種を、アールグレイ香るクリームで。", "en": "Two seasonal grapes over fragrant Earl Grey cream.", "zh": "两种当季葡萄，搭配伯爵茶香奶油。", "ko": "제철 포도 두 가지를 얼그레이 향 크림과 함께."}}, {"id": "peach", "c": "open", "p": 1180, "img": "peach", "tg": {"ja": "季節限定", "en": "Seasonal", "zh": "季节限定", "ko": "시즌 한정"}, "n": {"ja": "オープンサンド（桃のアールグレイマリネとシャインマスカット）", "en": "Peach Earl Grey Marinade & Shine Muscat", "zh": "开放式三明治（伯爵茶腌桃与阳光玫瑰）", "ko": "오픈 샌드 (복숭아 얼그레이 마리네·샤인머스캣)"}, "d": {"ja": "アールグレイでマリネした桃とシャインマスカット。夏のTAJIYAを代表する一皿。", "en": "Earl Grey–marinated peach with Shine Muscat. A signature of TAJIYA's summer.", "zh": "伯爵茶腌渍的桃子配阳光玫瑰葡萄，TAJIYA夏日招牌。", "ko": "얼그레이에 재운 복숭아와 샤인머스캣. TAJIYA 여름의 대표 메뉴."}}, {"id": "mango", "c": "open", "p": 1080, "img": "mango", "tg": {"ja": "島の恵み", "en": "From the island", "zh": "宫古岛特产", "ko": "섬의 선물"}, "n": {"ja": "オープンサンド（宮古島産マンゴージャムとピーチパイン）", "en": "Miyakojima Mango Jam & Peach Pineapple", "zh": "开放式三明治（宫古岛芒果酱与桃子菠萝）", "ko": "오픈 샌드 (미야코지마 망고잼·피치파인)"}, "d": {"ja": "宮古島産マンゴーのジャムと甘いピーチパイン。島の太陽をそのままのせて。", "en": "Miyakojima mango jam with sweet peach pineapple. Island sunshine on toast.", "zh": "宫古岛芒果酱配香甜桃子菠萝，把岛上的阳光放在吐司上。", "ko": "미야코지마 망고잼과 달콤한 피치파인. 섬의 햇살을 그대로."}}, {"id": "acai", "c": "bowl", "p": 1380, "img": "acai", "n": {"ja": "アサイーボウル", "en": "Açaí Bowl", "zh": "巴西莓果碗", "ko": "아사이볼"}, "d": {"ja": "バナナ、ベリー、グラノーラをのせた定番ボウル。", "en": "The classic bowl with banana, berries and granola.", "zh": "经典款，配香蕉、莓果和格兰诺拉麦片。", "ko": "바나나, 베리, 그래놀라를 올린 기본 볼."}}, {"id": "maqui", "c": "bowl", "p": 1480, "img": "maqui", "n": {"ja": "マキベリーボウル", "en": "Maqui Berry Bowl", "zh": "马基莓果碗", "ko": "마키베리 볼"}, "d": {"ja": "ポリフェノール豊富なマキベリー。アサイーよりすっきりした後味。", "en": "Maqui berry, rich in polyphenols, with a cleaner finish than açaí.", "zh": "富含多酚的马基莓，口感比巴西莓更清爽。", "ko": "폴리페놀이 풍부한 마키베리. 아사이보다 깔끔한 뒷맛."}}, {"id": "box", "c": "take", "p": 1680, "img": "box", "tg": {"ja": "クリスマス限定", "en": "Christmas only", "zh": "圣诞限定", "ko": "크리스마스 한정"}, "n": {"ja": "TAJIYA BOX（テイクアウト）", "en": "TAJIYA BOX — Takeout", "zh": "TAJIYA BOX（外带）", "ko": "TAJIYA BOX (테이크아웃)"}, "d": {"ja": "クラブハウスサンド4カット、県産鶏のグリルチキン2カット、ポテトフライの詰め合わせ。", "en": "Clubhouse sandwich (4 cuts), Okinawan grilled chicken (2 cuts) and fries.", "zh": "总汇三明治4块、冲绳产烤鸡2块和薯条的组合。", "ko": "클럽하우스 샌드 4조각, 오키나와산 그릴 치킨 2조각, 감자튀김."}}, {"id": "pizza", "c": "take", "p": 1480, "img": "pizza", "tg": {"ja": "TAJIYA special", "en": "TAJIYA special", "zh": "TAJIYA 招牌", "ko": "TAJIYA 스페셜"}, "n": {"ja": "マルゲリータピザ（9インチ）", "en": "Margherita Pizza (9 inch)", "zh": "玛格丽特披萨（9英寸）", "ko": "마르게리타 피자 (9인치)"}, "d": {"ja": "TAJIYAのスペシャルマルゲリータ。テイクアウトのご予約も承ります。", "en": "TAJIYA's special Margherita. Takeout reservations welcome.", "zh": "TAJIYA特制玛格丽特，可预约外带。", "ko": "TAJIYA 스페셜 마르게리타. 테이크아웃 예약 가능."}}, {"id": "osechi", "c": "take", "p": null, "img": "osechi", "tg": {"ja": "完全予約制 ・ 12/31お渡し", "en": "Reservation only · pickup 12/31", "zh": "需预约 · 12/31取货", "ko": "예약제 · 12/31 수령"}, "n": {"ja": "お正月オードブル", "en": "New Year Platter", "zh": "新年拼盘", "ko": "새해 오르되브르"}, "d": {"ja": "12月31日お渡しの数量限定オードブル。価格・内容はご予約時にご案内します。", "en": "Limited New Year platter for pickup on Dec 31. Price and contents at reservation.", "zh": "12月31日取货的限量新年拼盘，价格与内容预约时告知。", "ko": "12월 31일 수령 한정 수량. 가격과 구성은 예약 시 안내합니다."}}, {"id": "suika", "c": "drink", "p": 780, "img": "suika", "tg": {"ja": "宮古島産", "en": "Miyakojima grown", "zh": "宫古岛产", "ko": "미야코지마산"}, "n": {"ja": "スイカジュース「ブラックジャック」", "en": "Watermelon Juice \"Black Jack\"", "zh": "西瓜汁「Black Jack」", "ko": "수박 주스 \"블랙잭\""}, "d": {"ja": "宮古島産の種なしスイカをそのまま絞った、夏の看板ドリンク。", "en": "Freshly pressed seedless Miyakojima watermelon. The taste of summer.", "zh": "用宫古岛无籽西瓜现榨的夏日招牌饮品。", "ko": "미야코지마산 씨 없는 수박을 그대로 짠 여름 대표 음료."}}, {"id": "coffee", "c": "drink", "p": 550, "img": "coffee", "n": {"ja": "こだわりコーヒー", "en": "Specialty Coffee", "zh": "精品咖啡", "ko": "스페셜티 커피"}, "d": {"ja": "古民家の縁側で、島時間と一緒にどうぞ。", "en": "Best enjoyed slowly, on the veranda, in island time.", "zh": "在老宅的檐廊下，慢慢享受岛上时光。", "ko": "고민가 툇마루에서 섬의 시간과 함께."}}, {"id": "smoothie", "c": "drink", "p": 850, "img": "smoothie", "n": {"ja": "島フルーツのスムージー", "en": "Island Fruit Smoothie", "zh": "海岛水果冰沙", "ko": "섬 과일 스무디"}, "d": {"ja": "マンゴーやパインなど、その日の島フルーツで。内容はスタッフまで。", "en": "Made with the day's island fruit, like mango and pineapple. Ask our staff.", "zh": "用当天的芒果、菠萝等岛上水果制作，内容请询问店员。", "ko": "망고, 파인애플 등 그날의 섬 과일로. 내용은 직원에게 문의하세요."}}],OWN={"ja": "はじめまして。日本で小さな事業者さま向けのデジタルメニューを作っている、Everpeak Digital の Edson と申します。\n\nTAJIYAさまのInstagramを拝見しました。築50年の古民家で、島の旬のフルーツや野菜を使ったオープンサンド…とても素敵なお店ですね。\n\nひとつ気になったのが、メニューが投稿ごとに紹介されている点です。季節ごとに変わるメニューは魅力ですが、お客さまが「今日は何があるの？いくらなの？」を知るには、投稿をさかのぼる必要があると感じました。\n\nそこで、公開されている情報をもとに、TAJIYAさまのデジタルメニューを試作してみました（このページです）。写真・価格つきで、お客さまがスマホで選んでカートに入れると、注文内容がそのまま店舗のLINEに届く仕組みです。テーブルにQRコードを置くだけで、明日からでも使い始められます。\n\n費用は初期費用 ¥9,980＋月額 ¥1,980 で、想像よりずっと手軽に始められます。メニューの変更も、印刷し直す必要はありません。\n\nまずはこのプレビューをご覧いただけますか？気になるところがあれば直しますし、合わないと感じたらそのままで大丈夫です。ご負担のない形でご検討いただければ幸いです。\n\nEdson Carvalho\nEverpeak Digital", "en": "Hello, my name is Edson from Everpeak Digital. We build digital menus for small businesses here in Japan.\n\nI found TAJIYA on Instagram — a bistro in a renovated 50-year-old house, serving open sandwiches with the island's seasonal fruit and vegetables. It's a beautiful shop.\n\nOne thing I noticed: the menu is introduced post by post. Seasonal changes are part of the charm, but a customer who wants to know \"what's on today, and how much is it?\" has to scroll back through the feed.\n\nSo, using only your public information, I built a sample digital menu for TAJIYA (this page). Customers browse photos and prices, add items to a cart, and the order arrives formatted on your shop's LINE. Put a QR code on the tables, and it can be running as early as tomorrow.\n\nThe cost is a one-time ¥9,980 plus ¥1,980 per month — less than most people expect — and menu updates never need reprinting.\n\nWould you take a look at this preview? I'm happy to adjust anything, and if it doesn't feel right for your shop, no obligation at all.\n\nEdson Carvalho\nEverpeak Digital"};
-var CATS=['morning','open','bowl','take','drink'];
-var L='ja',cart={},ordem=null;
-function u(k){return (U[L][k]!=null)?U[L][k]:U.ja[k];}
-function tr(o){return o[L]||o.ja;}
-function yen(n){return '¥'+n.toLocaleString('ja-JP');}
-function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
-function q(id){var n=0;for(var k in cart)if(cart[k].id===id)n+=cart[k].q;return n;}
-function btn(it){if(it.p==null)return '<a class="tel" href="tel:+818044005131" onclick="event.stopPropagation()">'+esc(u('reservar'))+'</a>';var n=q(it.id);return '<button type="button" class="add'+(n?' has':'')+'" data-add="'+it.id+'" aria-label="'+esc(u('add'))+'">'+(n?'<span class="n">'+n+'</span>':'+')+'</button>';}
+{
+const calmo=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+const U={"ja": {"h1": "砂川の古い家。いまは、島のビストロ。", "sub": "島のリズムで、モーニングとランチを。宮古島・城辺砂川。", "b_menu": "メニューを見る", "b_chegar": "アクセス", "n_menu": "メニュー", "n_hist": "わたしたちのこと", "n_cheg": "アクセス", "n_res": "ご予約", "hoje_t": "今日（{d}）の営業時間：", "hoje_h": "モーニング 8:00–10:00 · ランチ 11:00–15:00", "hoje_n": "お休みは不定期です。最新の営業日はInstagramでご確認ください。", "dias": ["日曜", "月曜", "火曜", "水曜", "木曜", "金曜", "土曜"], "cat_morning": "モーニング", "cat_lunch": "ランチ", "cat_season": "季節のもの", "cat_drink": "ドリンク", "cat_order": "ご予約・テイクアウト", "catd_morning": "8:00–10:00（L.O. 9:30）", "catd_lunch": "11:00–15:00（L.O. 14:30）", "catd_season": "季節で変わるオープンサンド。", "catd_drink": "HAVE A GRATEFUL DAY.", "catd_order": "ご予約はLINE・お電話で。", "star": "いちばん人気", "sob": "ご予約時にご案内", "add": "追加", "add_ped": "注文リストに追加", "nota": "* 参考価格です。実際の価格は店頭でご確認ください。", "hist_t": "古い家が、TAJIYAになるまで", "hist_1": "TAJIYAは2024年11月29日、城辺砂川の古い家にオープンしました。イムギャーマリンガーデンの近く、築およそ半世紀の家をリノベーションしたビストロです。", "hist_2": "島が好きで宮古島に移り住んだふたりは、近くで働いていたころ、地域の人の紹介でこの家と出会いました。外壁はふたりで一緒に塗り、店内は奥さまが整え、壁の小さな絵も描いています。", "hist_3": "キッチンには、ご主人が育った家族の喫茶店の記憶。砂川を通る人が、島時間のなかでゆっくり食事できる場所です。", "cheg_t": "道から、玄関まで", "h_end": "住所", "end_l": "イムギャーマリンガーデンの近く。レンタカーでお越しの方はGoogleマップで「TAJIYA」と検索してください。", "b_map": "📍 Googleマップで開く", "b_copia": "住所をコピー", "copiado": "住所をコピーしました", "h_hor": "営業時間", "p_m": "モーニング", "p_l": "ランチ", "p_d": "ディナー", "din": "日程はお問い合わせください", "folga": "お休み", "folga_d": "不定休（Instagramでお知らせ）", "hor_n": "営業日は月ごとに変わることがあります。", "h_pag": "お支払い", "pag": "クレジットカード可（銀聯カードも可）。QRコード決済はご利用いただけません。", "h_est": "駐車場", "est": "駐車場あり。入口の場所はお店にご確認ください。", "res_t": "ご予約・テイクアウトのご相談", "res_d": "お席のご予約、TAJIYA BOX、お正月オードブルのご予約はLINE・お電話・InstagramのDMで。", "b_line": "LINEで予約・相談", "b_tel": "📞 電話する", "tel_txt": "お電話：080-4400-5131", "line_toast": "プレビューです。正式版ではお店のLINE公式アカウントが開きます。", "foot": "Today's… Shima Bistro TAJIYA · 宮古島市城辺砂川<br>プレビュー · Everpeak Digital / Nuvio", "ver_ped": "注文リスト", "n_itens": "{n}点", "tot_est": "合計（目安）", "ped_t": "注文リスト", "ped_n": "お会計は店頭です。料理を選んだら、この画面をスタッフに見せてください。", "b_mostra": "スタッフに見せる", "vazio": "まだ何も選ばれていません。", "voltar": "戻って編集"}, "en": {"h1": "An old house in Sunagawa. Now, an island bistro.", "sub": "Breakfast and lunch at island pace, in Miyakojima.", "b_menu": "See the menu", "b_chegar": "How to get here", "n_menu": "Menu", "n_hist": "Our story", "n_cheg": "Access", "n_res": "Reservations", "hoje_t": "Today ({d}):", "hoje_h": "Morning 8:00–10:00 · Lunch 11:00–15:00", "hoje_n": "Days off vary. Check the latest schedule on Instagram.", "dias": ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"], "cat_morning": "Morning", "cat_lunch": "Lunch", "cat_season": "Seasonal", "cat_drink": "Drinks", "cat_order": "Pre-order & takeout", "catd_morning": "8:00–10:00 (last order 9:30)", "catd_lunch": "11:00–15:00 (last order 14:30)", "catd_season": "Open sandwiches that change with the season.", "catd_drink": "HAVE A GRATEFUL DAY.", "catd_order": "Reserve by LINE or phone.", "star": "Most popular", "sob": "Price at reservation", "add": "Add", "add_ped": "Add to my list", "nota": "* Reference price. Please confirm the actual price at the shop.", "hist_t": "How an old house became TAJIYA", "hist_1": "TAJIYA opened on November 29, 2024, in an old house in Sunagawa, near Imgya Marine Garden. The house was about half a century old when it was renovated into a bistro.", "hist_2": "The couple moved to Miyakojima because they love the island. While working nearby, they found the house through people in the community. They painted the outside together; she arranged the interior and painted the small details on the walls.", "hist_3": "In the kitchen, he brings a memory from where he grew up: his family's café. Today it's a place to eat slowly, in island time, for anyone passing through Sunagawa.", "cheg_t": "From the road to the door", "h_end": "Address", "end_l": "Near Imgya Marine Garden. If you drive a rental car, search \"TAJIYA\" in Google Maps.", "b_map": "📍 Open in Google Maps", "b_copia": "Copy address (Japanese)", "copiado": "Address copied", "h_hor": "Hours", "p_m": "Morning", "p_l": "Lunch", "p_d": "Dinner", "din": "Please ask for dates", "folga": "Days off", "folga_d": "Irregular (posted on Instagram)", "hor_n": "Opening days may change month to month.", "h_pag": "Payment", "pag": "Credit cards accepted (UnionPay too). QR code payments are not accepted.", "h_est": "Parking", "est": "Parking available. Please ask the shop where the entrance is.", "res_t": "Reservations & takeout", "res_d": "Table reservations, TAJIYA BOX and the New Year platter: book by LINE, phone or Instagram DM.", "b_line": "Reserve on LINE", "b_tel": "📞 Call", "tel_txt": "Phone: 080-4400-5131", "line_toast": "Preview only. The final version opens the shop’s official LINE account.", "foot": "Today's… Shima Bistro TAJIYA · Sunagawa, Miyakojima<br>Preview · Everpeak Digital / Nuvio", "ver_ped": "My list", "n_itens": "{n} items", "tot_est": "Estimated total", "ped_t": "My order list", "ped_n": "You pay at the counter. When you are ready, show this screen to the staff — it appears in Japanese.", "b_mostra": "Show to staff", "vazio": "Nothing selected yet.", "voltar": "Back to edit"}, "zh": {"h1": "砂川的老房子，如今是島上的小酒館。", "sub": "在宮古島，用島上的節奏享用早餐與午餐。", "b_menu": "查看菜單", "b_chegar": "交通方式", "n_menu": "菜單", "n_hist": "我們的故事", "n_cheg": "交通", "n_res": "預約", "hoje_t": "今天（{d}）營業時間：", "hoje_h": "早餐 8:00–10:00 · 午餐 11:00–15:00", "hoje_n": "公休日不固定，最新營業日請見Instagram。", "dias": ["週日", "週一", "週二", "週三", "週四", "週五", "週六"], "cat_morning": "早餐", "cat_lunch": "午餐", "cat_season": "季節限定", "cat_drink": "飲品", "cat_order": "預約・外帶", "catd_morning": "8:00–10:00（最後點餐 9:30）", "catd_lunch": "11:00–15:00（最後點餐 14:30）", "catd_season": "隨季節變化的開放式三明治。", "catd_drink": "HAVE A GRATEFUL DAY.", "catd_order": "請透過LINE或電話預約。", "star": "人氣第一", "sob": "預約時告知", "add": "加入", "add_ped": "加入清單", "nota": "* 參考價格，實際價格請於店內確認。", "hist_t": "老房子變成TAJIYA的故事", "hist_1": "TAJIYA於2024年11月29日在城邊砂川的一棟老房子開幕，位於Imgya Marine Garden附近，由屋齡約半世紀的老屋改建而成。", "hist_2": "因為喜歡這座島而移居宮古島的兩人，在附近工作時經由當地人的介紹認識了這間房子。外牆是兩人一起粉刷的，店內由太太佈置，牆上的小圖案也是她畫的。", "hist_3": "廚房裡，有先生從小長大的家族咖啡館的記憶。這裡是讓經過砂川的人，在島上時光中慢慢用餐的地方。", "cheg_t": "從路口到門口", "h_end": "地址", "end_l": "位於Imgya Marine Garden附近。開租車的旅客請在Google地圖搜尋「TAJIYA」。", "b_map": "📍 在Google地圖開啟", "b_copia": "複製地址（日文）", "copiado": "已複製地址", "h_hor": "營業時間", "p_m": "早餐", "p_l": "午餐", "p_d": "晚餐", "din": "日期請洽詢", "folga": "公休日", "folga_d": "不定期（於Instagram公告）", "hor_n": "營業日可能每月變動。", "h_pag": "付款方式", "pag": "可使用信用卡（含銀聯卡）。不接受QR碼支付。", "h_est": "停車場", "est": "設有停車場，入口位置請向店家確認。", "res_t": "預約・外帶諮詢", "res_d": "座位預約、TAJIYA BOX與新年拼盤，請透過LINE、電話或Instagram私訊預約。", "b_line": "用LINE預約", "b_tel": "📞 撥打電話", "tel_txt": "電話：080-4400-5131", "line_toast": "這是預覽版。正式版會開啟店家的LINE官方帳號。", "foot": "Today's… Shima Bistro TAJIYA · 宮古島城邊砂川<br>預覽 · Everpeak Digital / Nuvio", "ver_ped": "我的清單", "n_itens": "{n} 項", "tot_est": "預估合計", "ped_t": "點餐清單", "ped_n": "請於櫃檯結帳。選好後，把這個畫面給店員看（會顯示日文）。", "b_mostra": "給店員看", "vazio": "尚未選擇任何品項。", "voltar": "返回修改"}, "ko": {"h1": "스나가와의 오래된 집, 지금은 섬의 비스트로.", "sub": "미야코지마에서, 섬의 리듬으로 즐기는 아침과 점심.", "b_menu": "메뉴 보기", "b_chegar": "오시는 길", "n_menu": "메뉴", "n_hist": "우리 이야기", "n_cheg": "오시는 길", "n_res": "예약", "hoje_t": "오늘({d}) 영업시간:", "hoje_h": "모닝 8:00–10:00 · 런치 11:00–15:00", "hoje_n": "휴무일은 부정기입니다. 최신 영업일은 Instagram에서 확인하세요.", "dias": ["일", "월", "화", "수", "목", "금", "토"], "cat_morning": "모닝", "cat_lunch": "런치", "cat_season": "계절 메뉴", "cat_drink": "음료", "cat_order": "예약 · 테이크아웃", "catd_morning": "8:00–10:00 (L.O. 9:30)", "catd_lunch": "11:00–15:00 (L.O. 14:30)", "catd_season": "계절마다 바뀌는 오픈 샌드.", "catd_drink": "HAVE A GRATEFUL DAY.", "catd_order": "예약은 LINE 또는 전화로.", "star": "가장 인기", "sob": "예약 시 안내", "add": "추가", "add_ped": "목록에 추가", "nota": "* 참고 가격입니다. 실제 가격은 매장에서 확인해 주세요.", "hist_t": "오래된 집이 TAJIYA가 되기까지", "hist_1": "TAJIYA는 2024년 11월 29일, 구스쿠베 스나가와의 오래된 집에 문을 열었습니다. 이무갸 마린 가든 근처, 지은 지 약 반세기 된 집을 리노베이션한 비스트로입니다.", "hist_2": "섬이 좋아 미야코지마로 이주한 두 사람은 근처에서 일하던 시절, 지역 사람들의 소개로 이 집을 만났습니다. 외벽은 둘이 함께 칠했고, 실내는 아내가 꾸미며 벽의 작은 그림도 그렸습니다.", "hist_3": "주방에는 남편이 자란 가족 카페의 기억이 있습니다. 스나가와를 지나는 누구나 섬의 시간 속에서 천천히 식사할 수 있는 곳입니다.", "cheg_t": "길에서 문 앞까지", "h_end": "주소", "end_l": "이무갸 마린 가든 근처. 렌터카로 오시는 분은 Google 지도에서 \"TAJIYA\"를 검색하세요.", "b_map": "📍 Google 지도에서 열기", "b_copia": "주소 복사 (일본어)", "copiado": "주소를 복사했습니다", "h_hor": "영업시간", "p_m": "모닝", "p_l": "런치", "p_d": "디너", "din": "날짜는 문의해 주세요", "folga": "휴무", "folga_d": "부정기 (Instagram 공지)", "hor_n": "영업일은 달마다 바뀔 수 있습니다.", "h_pag": "결제", "pag": "신용카드 가능 (유니온페이 포함). QR코드 결제는 불가합니다.", "h_est": "주차장", "est": "주차장 있음. 입구 위치는 매장에 확인해 주세요.", "res_t": "예약 · 테이크아웃 문의", "res_d": "좌석 예약, TAJIYA BOX, 새해 오르되브르 예약은 LINE, 전화, Instagram DM으로.", "b_line": "LINE으로 예약", "b_tel": "📞 전화하기", "tel_txt": "전화: 080-4400-5131", "line_toast": "미리보기입니다. 정식 버전에서는 가게의 LINE 공식 계정이 열립니다.", "foot": "Today's… Shima Bistro TAJIYA · 미야코지마 스나가와<br>미리보기 · Everpeak Digital / Nuvio", "ver_ped": "내 목록", "n_itens": "{n}개", "tot_est": "예상 합계", "ped_t": "주문 목록", "ped_n": "계산은 카운터에서 합니다. 다 고르면 이 화면을 직원에게 보여 주세요 (일본어로 표시됩니다).", "b_mostra": "직원에게 보여주기", "vazio": "아직 선택한 메뉴가 없습니다.", "voltar": "돌아가서 수정"}},M=[{"id": "agu", "c": "lunch", "f": "F12", "p": 1380, "s": 1, "star": 1, "tg": {"ja": "いちばん人気", "en": "Most popular", "zh": "人氣第一", "ko": "가장 인기"}, "n": {"ja": "アグー豚の宮古味噌バターボウル", "en": "Agu Pork Bowl with Miyako Miso Butter", "zh": "阿古豬宮古味噌奶油丼", "ko": "아구 돼지 미야코 된장 버터 볼"}, "d": {"ja": "沖縄のアグー豚を、宮古味噌とバターで香ばしく。TAJIYAでいちばん人気のボウル。", "en": "Okinawan Agu pork glazed with Miyako miso and butter. TAJIYA's most popular bowl.", "zh": "沖繩阿古豬以宮古味噌與奶油香煎，TAJIYA最受歡迎的丼飯。", "ko": "오키나와 아구 돼지를 미야코 된장과 버터로 고소하게. TAJIYA에서 가장 인기 있는 볼."}}, {"id": "tjy", "c": "lunch", "f": null, "p": 1080, "tg": {"ja": "日替わり", "en": "Changes daily", "zh": "每日更換", "ko": "매일 변경"}, "n": {"ja": "TJY BOWL（日替わり）", "en": "TJY BOWL (bowl of the day)", "zh": "TJY BOWL（每日丼飯）", "ko": "TJY BOWL (오늘의 볼)"}, "d": {"ja": "その日の仕入れで変わるボウル。和牛焼肉の日も。", "en": "Changes with the day’s ingredients — some days it’s wagyu yakiniku.", "zh": "依當日食材變化的丼飯，有時是和牛燒肉。", "ko": "그날의 재료로 바뀌는 볼. 와규 야키니쿠인 날도 있어요."}}, {"id": "haisai", "c": "lunch", "f": "F13", "p": 1280, "s": 1, "n": {"ja": "ハイサイボウル", "en": "Haisai Bowl", "zh": "Haisai 丼", "ko": "하이사이 볼"}, "d": {"ja": "島の食材をたっぷりのせた、TAJIYAのボウル。", "en": "A TAJIYA bowl loaded with island ingredients.", "zh": "滿滿島上食材的TAJIYA丼飯。", "ko": "섬 재료를 듬뿍 올린 TAJIYA의 볼."}}, {"id": "poki", "c": "lunch", "f": "F14", "p": 1300, "n": {"ja": "POKI BOWL", "en": "Poke Bowl", "zh": "夏威夷生魚丼", "ko": "포케 볼"}, "d": {"ja": "マグロとアボカドのポキボウル。", "en": "Tuna and avocado poke bowl.", "zh": "鮪魚與酪梨的生魚丼。", "ko": "참치와 아보카도 포케 볼."}}, {"id": "curry", "c": "lunch", "f": "F15", "p": 1380, "n": {"ja": "TJY 焼きチーズカリー", "en": "TJY Baked Cheese Curry", "zh": "TJY 焗烤起司咖哩", "ko": "TJY 구운 치즈 카레"}, "d": {"ja": "チーズをのせて焼き上げた、熱々のカレー。", "en": "Curry baked hot under a layer of cheese.", "zh": "鋪上起司烤得熱騰騰的咖哩。", "ko": "치즈를 올려 노릇하게 구운 따끈한 카레."}}, {"id": "avo", "c": "morning", "f": "F16", "p": 1280, "s": 1, "n": {"ja": "モーニングプレート（アボカド）", "en": "Morning Plate — Avocado", "zh": "早餐拼盤（酪梨）", "ko": "모닝 플레이트 (아보카도)"}, "d": {"ja": "アボカドのオープンサンドに、サラダとスープ。", "en": "Avocado open sandwich with salad and soup.", "zh": "酪梨開放式三明治，附沙拉與湯。", "ko": "아보카도 오픈 샌드에 샐러드와 수프."}}, {"id": "keema", "c": "morning", "f": "F17", "p": 1280, "s": 1, "n": {"ja": "モーニングプレート（キーマカレー）", "en": "Morning Plate — Keema Curry", "zh": "早餐拼盤（肉末咖哩）", "ko": "모닝 플레이트 (키마 카레)"}, "d": {"ja": "キーマカレーのオープンサンドに、サラダとスープ。", "en": "Keema curry open sandwich with salad and soup.", "zh": "肉末咖哩開放式三明治，附沙拉與湯。", "ko": "키마 카레 오픈 샌드에 샐러드와 수프."}}, {"id": "nutella", "c": "morning", "f": "F18", "p": 1280, "s": 1, "n": {"ja": "モーニングプレート（ヌテラ＆バナナ）", "en": "Morning Plate — Nutella & Banana", "zh": "早餐拼盤（Nutella與香蕉）", "ko": "모닝 플레이트 (누텔라 & 바나나)"}, "d": {"ja": "ヌテラとバナナの甘いオープンサンド。", "en": "Sweet open sandwich with Nutella and banana.", "zh": "Nutella與香蕉的甜味開放式三明治。", "ko": "누텔라와 바나나의 달콤한 오픈 샌드."}}, {"id": "omelette", "c": "morning", "f": "F19", "p": 1180, "s": 1, "n": {"ja": "Today's オムレツ", "en": "Today's Omelette", "zh": "Today's 歐姆蛋", "ko": "Today's 오믈렛"}, "d": {"ja": "ふんわり焼き上げた、その日のオムレツ。", "en": "A soft, fluffy omelette of the day.", "zh": "鬆軟的每日歐姆蛋。", "ko": "폭신하게 구운 오늘의 오믈렛."}}, {"id": "acaibowl", "c": "morning", "f": "F24", "p": 1380, "s": 1, "n": {"ja": "マキベリー／アサイーボウル", "en": "Maqui Berry / Açaí Bowl", "zh": "馬基莓／巴西莓果碗", "ko": "마키베리 / 아사이 볼"}, "d": {"ja": "バナナとグラノーラをのせたフルーツボウル。", "en": "Fruit bowl topped with banana and granola.", "zh": "鋪上香蕉與穀麥的水果碗。", "ko": "바나나와 그래놀라를 올린 과일 볼."}}, {"id": "satsuma", "c": "season", "f": "F20", "p": 1180, "s": 1, "tg": {"ja": "季節限定", "en": "Seasonal", "zh": "季節限定", "ko": "시즌 한정"}, "n": {"ja": "オープンサンド（さつまいもと黒ごま）", "en": "Open Sandwich — Sweet Potato & Black Sesame", "zh": "開放式三明治（地瓜與黑芝麻）", "ko": "오픈 샌드 (고구마 & 검은깨)"}, "d": {"ja": "秋冬の季節限定。さつまいもと黒ごまのやさしい甘さ。", "en": "Autumn–winter special: gentle sweetness of sweet potato and black sesame.", "zh": "秋冬限定，地瓜與黑芝麻的溫和甜味。", "ko": "가을·겨울 한정. 고구마와 검은깨의 은은한 단맛."}}, {"id": "kinoko", "c": "season", "f": "F21", "p": 1180, "s": 1, "tg": {"ja": "季節限定", "en": "Seasonal", "zh": "季節限定", "ko": "시즌 한정"}, "n": {"ja": "オープンサンド（きのこ・栗・豚）", "en": "Open Sandwich — Mushroom, Chestnut & Pork", "zh": "開放式三明治（菇類、栗子與豬肉）", "ko": "오픈 샌드 (버섯 · 밤 · 돼지고기)"}, "d": {"ja": "きのこと栗、豚肉を合わせた季節のオープンサンド。", "en": "Seasonal open sandwich with mushrooms, chestnut and pork.", "zh": "菇類、栗子與豬肉的季節開放式三明治。", "ko": "버섯, 밤, 돼지고기를 곁들인 계절 오픈 샌드."}}, {"id": "maqui", "c": "drink", "f": "F22", "p": 850, "s": 1, "n": {"ja": "マキベリースムージー", "en": "Maqui Berry Smoothie", "zh": "馬基莓果昔", "ko": "마키베리 스무디"}, "d": {"ja": "バナナを添えた、濃い紫のスムージー。", "en": "Deep purple smoothie with banana.", "zh": "搭配香蕉的深紫色果昔。", "ko": "바나나를 곁들인 진한 보라색 스무디."}}, {"id": "kiwi", "c": "drink", "f": "F23", "p": 850, "s": 1, "n": {"ja": "バナナ＆キウイスムージー", "en": "Banana & Kiwi Smoothie", "zh": "香蕉奇異果果昔", "ko": "바나나 & 키위 스무디"}, "d": {"ja": "バナナとキウイのさわやかなスムージー。", "en": "Refreshing banana and kiwi smoothie.", "zh": "香蕉與奇異果的清爽果昔。", "ko": "바나나와 키위의 상큼한 스무디."}}, {"id": "coffee", "c": "drink", "f": null, "p": 550, "s": 1, "n": {"ja": "コーヒー", "en": "Coffee", "zh": "咖啡", "ko": "커피"}, "d": {"ja": "食後にゆっくりと。", "en": "To enjoy slowly after your meal.", "zh": "餐後慢慢享用。", "ko": "식후에 천천히."}}, {"id": "suika", "c": "drink", "f": null, "p": 780, "s": 1, "tg": {"ja": "夏季限定 · 在庫はお店で", "en": "Summer only · ask today", "zh": "夏季限定 · 請洽店員", "ko": "여름 한정 · 매장 문의"}, "n": {"ja": "スイカジュース「ブラックジャック」", "en": "Watermelon Juice \"Black Jack\"", "zh": "西瓜汁「Black Jack」", "ko": "수박 주스 \"블랙잭\""}, "d": {"ja": "宮古島産の種なしスイカを絞った夏の看板ドリンク。", "en": "Pressed seedless Miyakojima watermelon — the summer signature.", "zh": "宮古島產無籽西瓜現榨的夏日招牌。", "ko": "미야코지마산 씨 없는 수박을 짠 여름 대표 음료."}}, {"id": "box", "c": "order", "f": null, "p": 1680, "tg": {"ja": "クリスマス限定", "en": "Christmas only", "zh": "聖誕限定", "ko": "크리스마스 한정"}, "n": {"ja": "TAJIYA BOX（テイクアウト）", "en": "TAJIYA BOX — Takeout", "zh": "TAJIYA BOX（外帶）", "ko": "TAJIYA BOX (테이크아웃)"}, "d": {"ja": "クラブハウスサンド4カット、県産鶏のグリルチキン2カット、ポテトフライ。", "en": "Clubhouse sandwich (4 cuts), Okinawan grilled chicken (2 cuts) and fries.", "zh": "總匯三明治4塊、沖繩產烤雞2塊與薯條。", "ko": "클럽하우스 샌드 4조각, 오키나와산 그릴 치킨 2조각, 감자튀김."}}, {"id": "pizza", "c": "order", "f": null, "p": 1480, "n": {"ja": "マルゲリータピザ（9インチ）", "en": "Margherita Pizza (9 inch)", "zh": "瑪格麗特披薩（9吋）", "ko": "마르게리타 피자 (9인치)"}, "d": {"ja": "テイクアウトのご予約も承ります。", "en": "Takeout reservations welcome.", "zh": "可預約外帶。", "ko": "테이크아웃 예약 가능."}}, {"id": "osechi", "c": "order", "f": null, "p": null, "tg": {"ja": "完全予約制 · 12/31お渡し", "en": "Reservation only · pickup 12/31", "zh": "需預約 · 12/31取貨", "ko": "예약제 · 12/31 수령"}, "n": {"ja": "お正月オードブル", "en": "New Year Platter", "zh": "新年拼盤", "ko": "새해 오르되브르"}, "d": {"ja": "12月31日お渡し・数量限定。価格・内容はご予約時にご案内します。", "en": "Limited, for pickup on Dec 31. Price and contents at reservation.", "zh": "限量，12月31日取貨，價格與內容於預約時告知。", "ko": "12월 31일 수령, 수량 한정. 가격과 구성은 예약 시 안내합니다."}}],OWN={"ja": "はじめまして。日本で小さな事業者さま向けのデジタルメニューを作っている、Everpeak Digital の Edson と申します。\n\nTAJIYAさまのInstagramを拝見しました。築50年の古民家で、島の旬のフルーツや野菜を使ったオープンサンド…とても素敵なお店ですね。\n\nひとつ気になったのが、メニューが投稿ごとに紹介されている点です。季節ごとに変わるメニューは魅力ですが、お客さまが「今日は何があるの？いくらなの？」を知るには、投稿をさかのぼる必要があると感じました。\n\nそこで、公開されている情報をもとに、TAJIYAさまのデジタルメニューを試作してみました（このページです）。写真・価格つきで、外国人のお客さまも自分の言語でメニューを選び、日本語の注文画面をスタッフに見せられます。ご予約はLINEにつながります。テーブルにQRコードを置くだけで、明日からでも使い始められます。\n\n費用は初期費用 ¥9,980＋月額 ¥1,980 で、想像よりずっと手軽に始められます。メニューの変更も、印刷し直す必要はありません。\n\nまずはこのプレビューをご覧いただけますか？気になるところがあれば直しますし、合わないと感じたらそのままで大丈夫です。ご負担のない形でご検討いただければ幸いです。\n\nEdson Carvalho\nEverpeak Digital", "en": "Hello, my name is Edson from Everpeak Digital. We build digital menus for small businesses here in Japan.\n\nI found TAJIYA on Instagram — a bistro in a renovated 50-year-old house, serving open sandwiches with the island's seasonal fruit and vegetables. It's a beautiful shop.\n\nOne thing I noticed: the menu is introduced post by post. Seasonal changes are part of the charm, but a customer who wants to know \"what's on today, and how much is it?\" has to scroll back through the feed.\n\nSo, using only your public information, I built a sample digital menu for TAJIYA (this page). Customers browse photos and prices in their own language and show a Japanese order screen to your staff; reservations connect to your LINE. Put a QR code on the tables, and it can be running as early as tomorrow.\n\nThe cost is a one-time ¥9,980 plus ¥1,980 per month — less than most people expect — and menu updates never need reprinting.\n\nWould you take a look at this preview? I'm happy to adjust anything, and if it doesn't feel right for your shop, no obligation at all.\n\nEdson Carvalho\nEverpeak Digital"},IMG={"F2": "tajiya/F2.jpg", "F3": "tajiya/F3.jpg", "F5": "tajiya/F5.jpg", "F7": "tajiya/F7.jpg", "F9": "tajiya/F9.jpg", "F10": "tajiya/F10.jpg", "F12": "tajiya/F12.jpg", "F13": "tajiya/F13.jpg", "F14": "tajiya/F14.jpg", "F15": "tajiya/F15.jpg", "F16": "tajiya/F16.jpg", "F17": "tajiya/F17.jpg", "F18": "tajiya/F18.jpg", "F19": "tajiya/F19.jpg", "F20": "tajiya/F20.jpg", "F21": "tajiya/F21.jpg", "F22": "tajiya/F22.jpg", "F23": "tajiya/F23.jpg", "F24": "tajiya/F24.jpg"};
+const CATS=['morning','lunch','season','drink','order'];
+let L='ja',cart={};
+const u=k=>U[L][k]!=null?U[L][k]:U.ja[k];
+const tr=o=>o[L]||o.ja;
+const yen=n=>'¥'+n.toLocaleString('ja-JP');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const q=id=>cart[id]?cart[id].q:0;
+const ph=it=>it.f?'<img src="'+IMG[it.f]+'" alt="" loading="lazy">':'<span>Today\'s…</span>';
+const preco=it=>it.p==null?'<span class="pr ask">'+esc(u('sob'))+'</span>':'<span class="pr">'+yen(it.p)+(it.s?'<sup>*</sup>':'')+'</span>';
+const btn=it=>it.p==null?'':'<button type="button" class="add'+(q(it.id)?' has':'')+'" data-add="'+it.id+'" aria-label="'+esc(u('add'))+': '+esc(tr(it.n))+'">'+(q(it.id)||'+')+'</button>';
+function toast(t){const e=document.getElementById('toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2200);}
 
-/* horário de funcionamento (JST) */
-var H=[[8*60,10*60,'morning'],[11*60,15*60,'lunch'],[17*60+30,21*60,'dinner']];
-function aberto(){
-  var d=new Date(Date.now()+9*3600e3),dw=d.getUTCDay(),mi=d.getUTCHours()*60+d.getUTCMinutes();
-  if(dw!==4)for(var i=0;i<H.length;i++){var h=H[i];if(h[2]==='dinner'&&[5,6,0].indexOf(dw)<0)continue;if(mi>=h[0]&&mi<h[1])return {on:1,p:h[2],ate:h[1]};}
-  for(var k=0;k<8;k++){var w=(dw+k)%7;if(w===4)continue;for(var j=0;j<H.length;j++){var g=H[j];if(g[2]==='dinner'&&[5,6,0].indexOf(w)<0)continue;if(k>0||g[0]>mi)return {on:0,p:g[2],de:g[0],dia:k};}}
-  return {on:0};
+function hoje(){
+  const d=new Date(Date.now()+9*3600e3),w=d.getUTCDay();
+  document.getElementById('hoje').innerHTML='<b>'+esc(u('hoje_t').replace('{d}',u('dias')[w]))+'</b> '+esc(u('hoje_h'))+'<br><span style="color:var(--soft);font-size:.82rem">'+esc(u('hoje_n'))+' <a href="https://www.instagram.com/tajiya666" target="_blank" rel="noopener">Instagram →</a></span>';
 }
-function hm(m){return Math.floor(m/60)+':'+('0'+m%60).slice(-2);}
-function status(){
-  var s=aberto(),el=document.getElementById('status');el.classList.toggle('on',!!s.on);
-  document.getElementById('stT').textContent=s.on?u('aberto')+' · '+u('p_'+s.p):u('fechado');
-  document.getElementById('stS').textContent=s.on?u('ate').replace('{h}',hm(s.ate)):(s.p?u('abre').replace('{d}',s.dia===0?u('hoje'):s.dia===1?u('amanha'):u('dias')[(new Date(Date.now()+9*3600e3).getUTCDay()+s.dia)%7]).replace('{h}',hm(s.de)):'');
-}
-
 function desenha(){
-  document.querySelectorAll('[data-u]').forEach(function(el){el.innerHTML=u(el.dataset.u);});
-  document.getElementById('tabs').innerHTML=CATS.map(function(c){return '<a href="#c-'+c+'" data-cat="'+c+'">'+esc(u('cat_'+c))+'</a>';}).join('');
-  var h='';
-  CATS.forEach(function(c){
-    h+='<section class="cat" id="c-'+c+'"><div class="cat-h rv-in"><div class="lat it-lat">'+esc(U.en['cat_'+c])+'</div><h2>'+esc(u('cat_'+c))+'</h2><p>'+esc(u('catd_'+c))+'</p></div>';
-    M.filter(function(i){return i.c===c;}).forEach(function(it){
-      h+='<div class="it rv-in" data-det="'+it.id+'"><div class="th"><img src="tajiya/'+it.img+'.jpg" alt="'+esc(tr(it.n))+'" loading="lazy"></div><div class="tx">'+(it.tg?'<em>'+esc(tr(it.tg))+'</em>':'')+'<b>'+esc(tr(it.n))+'</b><small>'+esc(tr(it.d))+'</small></div><div class="rt">'+(it.p!=null?'<span class="pr">'+yen(it.p)+'</span>':'<span class="pr ask">'+esc(u('sob'))+'</span>')+btn(it)+'</div></div>';
-    });
-    h+='</section>';
-  });
-  document.getElementById('lista').innerHTML=h;
-  var dias=u('dias');
-  document.getElementById('horas').innerHTML=[['p_morning','8:00–10:00 (L.O. 9:30)'],['p_lunch','11:00–15:00 (L.O. 14:30)'],['p_dinner',u('din_h')],['folga',u('folga_d')]].map(function(r){return '<div class="hrow"><span>'+esc(u(r[0]))+'</span><span>'+esc(r[1])+'</span></div>';}).join('');
-  status();revela();abas();atualiza();
+  document.querySelectorAll('[data-u]').forEach(el=>{el.innerHTML=u(el.dataset.u);});
+  document.getElementById('tabs').innerHTML=CATS.map(c=>'<a href="#c-'+c+'" data-cat="'+c+'">'+esc(u('cat_'+c))+'</a>').join('');
+  const st=M.find(i=>i.star);
+  document.getElementById('destaque').innerHTML='<div class="star rv-in" data-det="'+st.id+'"><img src="'+IMG[st.f]+'" alt="'+esc(tr(st.n))+'"><div><em>'+esc(u('star'))+'</em><h3>'+esc(tr(st.n))+'</h3><p>'+esc(tr(st.d))+'</p><div class="row">'+preco(st)+btn(st)+'</div></div></div>';
+  document.getElementById('lista').innerHTML=CATS.map(c=>'<section class="cat" id="c-'+c+'"><h2 class="rv-in">'+esc(u('cat_'+c))+'</h2><p class="hr rv-in">'+esc(u('catd_'+c))+'</p>'+M.filter(i=>i.c===c).map(it=>'<div class="it rv-in" data-det="'+it.id+'"><div class="th">'+ph(it)+'</div><div class="tx">'+(it.tg?'<em>'+esc(tr(it.tg))+'</em>':'')+'<b>'+esc(tr(it.n))+'</b><small>'+esc(tr(it.d))+'</small></div><div class="rt">'+preco(it)+btn(it)+'</div></div>').join('')+'</section>').join('');
+  document.getElementById('horas').innerHTML=[['p_m','8:00–10:00'],['p_l','11:00–15:00'],['p_d',u('din')],['folga',u('folga_d')]].map(r=>'<div class="hrow"><span>'+esc(u(r[0]))+'</span><span>'+esc(r[1])+'</span></div>').join('');
+  hoje();revela();abas();atualiza();
 }
-
-/* detalhe do item */
-var ovD=document.getElementById('ovDet');
 function abreDet(id){
-  var it=M.find(function(i){return i.id===id;});
-  document.getElementById('det').innerHTML='<button type="button" class="x" id="fxDet" aria-label="✕">✕</button><img src="tajiya/'+it.img+'.jpg" alt="'+esc(tr(it.n))+'"><div class="bd">'+(it.tg?'<em style="font-style:normal;font-size:.72rem;font-weight:700;color:var(--hibi)">'+esc(tr(it.tg))+'</em>':'')+'<h3>'+esc(tr(it.n))+'</h3><p>'+esc(tr(it.d))+'</p><div class="row"><span class="pr">'+(it.p!=null?yen(it.p):esc(u('sob')))+'</span>'+(it.p!=null?'<button type="button" class="go" data-add="'+it.id+'" data-fecha="1">'+esc(u('add_cesta'))+'</button>':'<a class="go" href="tel:+818044005131" style="text-decoration:none">'+esc(u('reservar'))+'</a>')+'</div></div>';
-  ovD.classList.add('on');document.body.classList.add('modal');
-  document.getElementById('fxDet').onclick=fechaDet;
+  const it=M.find(i=>i.id===id);
+  document.getElementById('det').innerHTML='<button type="button" class="x" data-fecha="ovDet" aria-label="✕">✕</button>'+(it.f?'<img src="'+IMG[it.f]+'" alt="'+esc(tr(it.n))+'">':'')+'<div class="pad">'+(it.tg?'<span class="tag">'+esc(tr(it.tg))+'</span>':'')+'<h3>'+esc(tr(it.n))+'</h3><p lang="ja" style="font-size:.82rem;margin-bottom:6px">'+esc(it.n.ja)+'</p><p>'+esc(tr(it.d))+'</p><div class="row">'+preco(it)+(it.p==null?'<a class="go" href="#reservas" data-fecha="ovDet">'+esc(u('n_res'))+'</a>':'<button type="button" class="go" data-add="'+it.id+'" data-fecha="ovDet">'+esc(u('add_ped'))+'</button>')+'</div></div>';
+  abre('ovDet');
 }
-function fechaDet(){ovD.classList.remove('on');document.body.classList.remove('modal');}
-ovD.addEventListener('click',function(e){if(e.target===ovD)fechaDet();});
-
-/* cestinha */
-function add(id){var it=M.find(function(i){return i.id===id;});var k=id;if(!cart[k])cart[k]={id:id,q:0,obs:'',p:it.p,n:it.n};cart[k].q++;atualiza();var b=document.getElementById('bar');b.classList.add('bump');setTimeout(function(){b.classList.remove('bump');},700);}
-function tot(){var s=0,n=0;for(var k in cart){s+=cart[k].q*cart[k].p;n+=cart[k].q;}return {s:s,n:n};}
-function atualiza(){var t=tot();document.getElementById('bar').classList.toggle('on',t.n>0);document.getElementById('bn').textContent=t.n;document.getElementById('bt').textContent=yen(t.s);document.querySelectorAll('.add[data-add]').forEach(function(b){var n=q(b.dataset.add);b.classList.toggle('has',n>0);b.innerHTML=n?'<span class="n">'+n+'</span>':'+';});}
-function cupom(){
-  if(!ordem)ordem=100+Math.floor(Math.random()*900);
-  var d=new Date();document.getElementById('cNum').textContent=u('pedido')+' #'+ordem;
-  document.getElementById('cData').textContent=d.toLocaleDateString('ja-JP')+' '+('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2);
-  var ks=Object.keys(cart),h='';if(!ks.length)h='<div class="vazio">'+esc(u('vazio'))+'</div>';
-  ks.forEach(function(k){var c=cart[k];h+='<div class="ln"><div class="t"><span>'+c.q+' × '+esc(tr(c.n))+'</span><span>'+yen(c.q*c.p)+'</span></div><div class="q"><button type="button" data-m="'+k+'">−</button><button type="button" data-p="'+k+'">+</button><input data-o="'+k+'" value="'+esc(c.obs)+'" placeholder="'+esc(u('obs'))+'"></div></div>';});
-  document.getElementById('cLin').innerHTML=h;document.getElementById('cTot').textContent=yen(tot().s);document.getElementById('envia').style.display=ks.length?'':'none';
+function abre(id){document.getElementById(id).classList.add('on');document.body.classList.add('modal');}
+function fecha(id){document.getElementById(id).classList.remove('on');if(!document.querySelector('.ov.on'))document.body.classList.remove('modal');}
+function add(id){const it=M.find(i=>i.id===id);if(!cart[id])cart[id]={id,q:0,p:it.p,n:it.n,s:it.s};cart[id].q++;atualiza();const b=document.getElementById('bar');b.classList.remove('bump');void b.offsetWidth;b.classList.add('bump');}
+function tot(){let s=0,n=0;for(const k in cart){s+=cart[k].q*cart[k].p;n+=cart[k].q;}return {s,n};}
+function atualiza(){const t=tot();document.getElementById('bar').classList.toggle('on',t.n>0);document.getElementById('bn').textContent=u('n_itens').replace('{n}',t.n);document.getElementById('bt').textContent=u('tot_est')+' '+yen(t.s);document.querySelectorAll('.add[data-add]').forEach(b=>{const n=q(b.dataset.add);b.classList.toggle('has',n>0);b.textContent=n||'+';});}
+function pedido(){
+  const ks=Object.keys(cart);
+  document.getElementById('pedLin').innerHTML=ks.length?ks.map(k=>{const c=cart[k];return '<div class="ln2"><div class="n">'+esc(tr(c.n))+'<small lang="ja">'+esc(c.n.ja)+'</small></div><div class="q"><button type="button" data-m="'+k+'" aria-label="−">−</button><b>'+c.q+'</b><button type="button" data-p="'+k+'" aria-label="+">+</button></div></div>';}).join(''):'<p class="small">'+esc(u('vazio'))+'</p>';
+  document.getElementById('pedTot').textContent=yen(tot().s);document.getElementById('mostra').style.display=ks.length?'':'none';
 }
-function msgJA(){
-  var l=['【ご注文 #'+ordem+'】Shima Bistro TAJIYA',''];
-  for(var k in cart){var c=cart[k];l.push(c.n.ja+' × '+c.q+'　'+yen(c.q*c.p));if(c.obs)l.push('　メモ：'+c.obs);}
-  l.push('','合計：'+yen(tot().s));
-  if(L!=='ja')l.push('','（お客さまの表示言語：'+{en:'英語',zh:'中国語',ko:'韓国語'}[L]+'）');
-  return l.join('\n');
+function staff(){
+  const lng={ja:'',en:'英語',zh:'中国語（繁体字）',ko:'韓国語'}[L];
+  document.getElementById('staff').innerHTML='<div class="hd" lang="ja">この内容で注文をお願いします。</div>'+Object.keys(cart).map(k=>{const c=cart[k];return '<div class="l" lang="ja"><span>'+c.q+' × '+esc(c.n.ja)+'</span><span>'+yen(c.q*c.p)+'</span></div>';}).join('')+'<div class="tt" lang="ja"><span>合計（目安）</span><span>'+yen(tot().s)+'</span></div>'+(lng?'<p class="ft" lang="ja">お客さまの言語：'+lng+'</p>':'')+'<button type="button" class="back" id="volta">← '+esc(u('voltar'))+'</button>';
+  abre('ovStaff');document.getElementById('volta').onclick=()=>fecha('ovStaff');
 }
-document.addEventListener('click',function(e){
-  var a=e.target.closest('[data-add]');if(a){e.stopPropagation();add(a.dataset.add);if(a.dataset.fecha)fechaDet();return;}
-  var dt=e.target.closest('[data-det]');if(dt&&!e.target.closest('a')){abreDet(dt.dataset.det);return;}
-  var m=e.target.closest('[data-m]');if(m){cart[m.dataset.m].q--;if(cart[m.dataset.m].q<=0)delete cart[m.dataset.m];cupom();atualiza();return;}
-  var p=e.target.closest('[data-p]');if(p){cart[p.dataset.p].q++;cupom();atualiza();}
+document.addEventListener('click',e=>{
+  const a=e.target.closest('[data-add]');if(a){e.stopPropagation();add(a.dataset.add);if(a.dataset.fecha)fecha(a.dataset.fecha);return;}
+  const f=e.target.closest('[data-fecha]');if(f){fecha(f.dataset.fecha);return;}
+  const d=e.target.closest('[data-det]');if(d){abreDet(d.dataset.det);return;}
+  const m=e.target.closest('[data-m]');if(m){cart[m.dataset.m].q--;if(cart[m.dataset.m].q<=0)delete cart[m.dataset.m];pedido();atualiza();return;}
+  const p=e.target.closest('[data-p]');if(p){cart[p.dataset.p].q++;pedido();atualiza();return;}
+  const ov=e.target.classList&&e.target.classList.contains('ov')?e.target:null;if(ov&&ov.id!=='ovStaff')fecha(ov.id);
 });
-document.addEventListener('input',function(e){if(e.target.dataset.o!=null&&cart[e.target.dataset.o])cart[e.target.dataset.o].obs=e.target.value;});
-var ovC=document.getElementById('ovCupom');
-document.getElementById('abreCupom').onclick=function(){cupom();document.getElementById('sim').classList.remove('on');ovC.classList.add('on');document.body.classList.add('modal');};
-function fechaC(){ovC.classList.remove('on');document.body.classList.remove('modal');}
-document.getElementById('fechaCupom').onclick=fechaC;ovC.addEventListener('click',function(e){if(e.target===ovC)fechaC();});
-document.getElementById('envia').onclick=function(){var d=new Date();document.getElementById('bub').innerHTML=esc(msgJA())+'<small>'+('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2)+' 既読</small>';var s=document.getElementById('sim');s.classList.add('on');s.scrollIntoView({behavior:calmo?'auto':'smooth',block:'center'});};
-
-/* dono */
-var ovO=document.getElementById('ovOwn'),ml='ja';
-function msg(){document.getElementById('msg').textContent=OWN[ml];document.querySelectorAll('[data-msg]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.msg===ml);});}
-document.querySelectorAll('[data-msg]').forEach(function(b){b.onclick=function(){ml=b.dataset.msg;msg();};});
-document.getElementById('abreOwn').onclick=function(){msg();ovO.classList.add('on');document.body.classList.add('modal');};
-function fechaO(){ovO.classList.remove('on');document.body.classList.remove('modal');}
-document.getElementById('fechaOwn').onclick=fechaO;document.getElementById('fechaOwn2').onclick=fechaO;ovO.addEventListener('click',function(e){if(e.target===ovO)fechaO();});
-document.getElementById('copia').onclick=function(){var b=this;try{navigator.clipboard.writeText(OWN[ml]).then(function(){b.textContent='コピーしました ✓';setTimeout(function(){b.textContent='メッセージをコピー';},2000);});}catch(e){}};
-document.addEventListener('keydown',function(e){if(e.key==='Escape'){fechaDet();fechaC();fechaO();}});
-
-/* abas e revelar */
-var ao;function abas(){if(ao)ao.disconnect();if(!('IntersectionObserver' in window))return;var t=document.querySelectorAll('#tabs a');ao=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){var id=en.target.id.slice(2);t.forEach(function(a){a.classList.toggle('on',a.dataset.cat===id);});}});},{rootMargin:'-120px 0px -65% 0px'});document.querySelectorAll('.cat').forEach(function(s){ao.observe(s);});}
-var ro;function revela(){var els=document.querySelectorAll('.rv-in:not(.vis)');if(calmo||!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('vis');});return;}if(!ro)ro=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('vis');ro.unobserve(e.target);}});},{threshold:.1});els.forEach(function(e){ro.observe(e);});}
-
-/* fotos do topo */
-var sl=document.querySelectorAll('.hero .sl img'),si=0;if(!calmo)setInterval(function(){sl[si].classList.remove('on');si=(si+1)%sl.length;sl[si].classList.add('on');},8000);
-setInterval(status,60000);
-
-/* idioma */
-function setLang(l){L=l;document.documentElement.lang={ja:'ja',en:'en',zh:'zh-Hans',ko:'ko'}[l];document.querySelectorAll('.lang button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.lang===l);});try{localStorage.setItem('tajiya-lang',l);}catch(e){}desenha();}
-document.querySelectorAll('.lang button').forEach(function(b){b.onclick=function(){setLang(b.dataset.lang);};});
-var ini=null;try{ini=localStorage.getItem('tajiya-lang');}catch(e){}
-if(!ini||!U[ini]){var nl=(navigator.language||'').slice(0,2);ini=U[nl]?nl:'ja';}
-setLang(U[ini]?ini:'ja');
-})();
+document.getElementById('abrePed').onclick=()=>{pedido();abre('ovPed');};
+document.getElementById('mostra').onclick=()=>{fecha('ovPed');staff();};
+document.getElementById('lineBtn').onclick=()=>toast(u('line_toast'));
+document.getElementById('copiaEnd').onclick=()=>{try{navigator.clipboard.writeText('〒906-0108 沖縄県宮古島市城辺砂川1168-2').then(()=>toast(u('copiado')),()=>toast('〒906-0108 沖縄県宮古島市城辺砂川1168-2'));}catch(er){toast('〒906-0108 沖縄県宮古島市城辺砂川1168-2');}};
+let ml='ja';const msg=()=>{document.getElementById('msg').textContent=OWN[ml];document.querySelectorAll('[data-msg]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.msg===ml));};
+document.querySelectorAll('[data-msg]').forEach(b=>b.onclick=()=>{ml=b.dataset.msg;msg();});
+document.getElementById('abreOwn').onclick=()=>{msg();abre('ovOwn');};
+document.getElementById('copiaMsg').onclick=()=>{try{navigator.clipboard.writeText(OWN[ml]).then(()=>toast('コピーしました ✓'),()=>toast('長押しでコピーしてください'));}catch(er){}};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')['ovDet','ovPed','ovStaff','ovOwn'].forEach(fecha);});
+let ao;function abas(){if(ao)ao.disconnect();if(!('IntersectionObserver' in window))return;const t=document.querySelectorAll('#tabs a');ao=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){const id=en.target.id.slice(2);t.forEach(a=>a.classList.toggle('on',a.dataset.cat===id));}}),{rootMargin:'-120px 0px -65% 0px'});document.querySelectorAll('.cat').forEach(s=>ao.observe(s));}
+let ro;function revela(){const els=document.querySelectorAll('.rv-in:not(.vis)');if(calmo||!('IntersectionObserver' in window)){els.forEach(e=>e.classList.add('vis'));return;}if(!ro)ro=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');ro.unobserve(e.target);}}),{threshold:.08});els.forEach(e=>ro.observe(e));}
+const sl=document.querySelectorAll('.hero .sl img');let si=0;if(!calmo)setInterval(()=>{sl[si].classList.remove('on');si=(si+1)%sl.length;sl[si].classList.add('on');},7000);
+function setLang(l){L=l;document.documentElement.lang={ja:'ja',en:'en',zh:'zh-Hant',ko:'ko'}[l];document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===l));try{localStorage.setItem('tajiya-lang',l);}catch(er){}desenha();}
+document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
+let ini=null;try{ini=localStorage.getItem('tajiya-lang');}catch(er){}
+if(!ini||!U[ini]){const nl=(navigator.language||'').slice(0,2);ini=U[nl]?nl:'ja';}
+setLang(ini);
+}
 </script>
 </body>
 </html>
